@@ -1,27 +1,13 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="argos">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b5532d">
+<meta name="theme-color" content="#0b0b0f">
 <title>GISELA Codex</title>
 <style>
   /* ---------- Farbwelten ---------- */
-  :root, [data-theme="kueche"] {
-    --bg: #fbf7f0; --bg-image: none;
-    --card: #ffffff; --input: #ffffff;
-    --ink: #2e2a25; --muted: #7a7065;
-    --accent: #b5532d; --accent-dark: #8f3d1f; --on-accent: #ffffff;
-    --title: #8f3d1f; --line: #e6ddd0;
-    --header-bg: #b5532d; --header-ink: #ffffff; --header-title: #ffffff;
-    --tag-bg: #f3e6dc; --tag-ink: #8f3d1f;
-    --soft: #fdf6ef; --hover: #fdf0ea;
-    --rec: #c62828; --rec-soft: #fdeaea;
-    --notice-bg: #fff4d6; --notice-line: #e8cf86;
-    --ai: #6b3fa0; --ai-soft: #f4eefb;
-    --font-head: "Segoe UI", system-ui, sans-serif;
-  }
-  [data-theme="argos"] {
+  :root, [data-theme="argos"] {
     --bg: #0b0b0f;
     --bg-image: radial-gradient(ellipse at top, rgba(132,50,155,.30), transparent 60%);
     --card: #141119; --input: #1c1723;
@@ -29,13 +15,29 @@
     --accent: #84329b; --accent-dark: #a855c4; --on-accent: #ffffff;
     --title: #d4af37; --line: #3a2f46;
     --header-bg: linear-gradient(90deg, #0b0b0f 0%, #2a1233 55%, #5e2370 100%);
-    --header-ink: #ecd27a; --header-title: #d4af37;
+    --header-ink: #ecd27a; --header-title: #d4af37; --header-initial: #ffd75e; --header-line: #d4af37;
     --tag-bg: #251e2e; --tag-ink: #ecd27a;
     --soft: #1c1723; --hover: #251e2e;
     --rec: #e5534b; --rec-soft: #2a1618;
     --notice-bg: #251e2e; --notice-line: #d4af37;
-    --ai: #d4af37; --ai-soft: #221c12;
+    --ai: #d4af37; --ai-ink: #0b0b0f; --ai-soft: #1d1810;
+    --ok: #3fbf74;
     --font-head: "Cinzel", "Trajan Pro", Georgia, serif;
+  }
+  [data-theme="kueche"] {
+    --bg: #fbf7f0; --bg-image: none;
+    --card: #ffffff; --input: #ffffff;
+    --ink: #2e2a25; --muted: #7a7065;
+    --accent: #b5532d; --accent-dark: #8f3d1f; --on-accent: #ffffff;
+    --title: #8f3d1f; --line: #e6ddd0;
+    --header-bg: #b5532d; --header-ink: #ffffff; --header-title: #ffffff; --header-initial: #ffe0b8; --header-line: #8f3d1f;
+    --tag-bg: #f3e6dc; --tag-ink: #8f3d1f;
+    --soft: #fdf6ef; --hover: #fdf0ea;
+    --rec: #c62828; --rec-soft: #fdeaea;
+    --notice-bg: #fff4d6; --notice-line: #e8cf86;
+    --ai: #6b3fa0; --ai-ink: #ffffff; --ai-soft: #f4eefb;
+    --ok: #2e7d32;
+    --font-head: "Segoe UI", system-ui, sans-serif;
   }
   [data-theme="hell"] {
     --bg: #f4f5f7; --bg-image: none;
@@ -43,12 +45,13 @@
     --ink: #1d1d1f; --muted: #6b6b70;
     --accent: #2f6db5; --accent-dark: #1f4f8a; --on-accent: #ffffff;
     --title: #1f4f8a; --line: #dcdfe5;
-    --header-bg: #ffffff; --header-ink: #2f6db5; --header-title: #1d1d1f;
+    --header-bg: #ffffff; --header-ink: #2f6db5; --header-title: #1d1d1f; --header-initial: #2f6db5; --header-line: #dcdfe5;
     --tag-bg: #e7eef8; --tag-ink: #1f4f8a;
     --soft: #f1f5fb; --hover: #eef3fa;
     --rec: #c62828; --rec-soft: #fdeaea;
     --notice-bg: #fff4d6; --notice-line: #e8cf86;
-    --ai: #6b3fa0; --ai-soft: #f4eefb;
+    --ai: #6b3fa0; --ai-ink: #ffffff; --ai-soft: #f4eefb;
+    --ok: #2e7d32;
     --font-head: "Segoe UI", system-ui, sans-serif;
   }
   [data-theme="gross"] {
@@ -57,12 +60,13 @@
     --ink: #000000; --muted: #333333;
     --accent: #1b5e20; --accent-dark: #0d3d12; --on-accent: #ffffff;
     --title: #0d3d12; --line: #555555;
-    --header-bg: #1b5e20; --header-ink: #ffffff; --header-title: #ffffff;
+    --header-bg: #1b5e20; --header-ink: #ffffff; --header-title: #ffffff; --header-initial: #ffeb3b; --header-line: #0d3d12;
     --tag-bg: #e3f1e4; --tag-ink: #0d3d12;
     --soft: #f1f8f1; --hover: #e3f1e4;
     --rec: #b71c1c; --rec-soft: #fdeaea;
     --notice-bg: #fff4d6; --notice-line: #b08900;
-    --ai: #4a148c; --ai-soft: #f3e5f5;
+    --ai: #4a148c; --ai-ink: #ffffff; --ai-soft: #f3e5f5;
+    --ok: #1b5e20;
     --font-head: "Segoe UI", system-ui, sans-serif;
   }
   [data-theme="gross"] body { font-size: 23px; }
@@ -73,18 +77,37 @@
     color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     font-size: 19px; line-height: 1.5; min-height: 100vh;
   }
+
+  /* ---------- Kopfzeile ---------- */
   header {
-    background: var(--header-bg); color: var(--header-ink); padding: 12px 20px;
+    background: var(--header-bg); color: var(--header-ink); padding: 10px 18px;
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    border-bottom: 2px solid var(--line);
+    border-bottom: 2px solid var(--header-line); position: relative;
   }
-  [data-theme="argos"] header { border-bottom-color: #d4af37; }
-  header h1 {
-    margin: 0; font-size: 1.45em; font-weight: 600; flex: 1; cursor: pointer;
-    color: var(--header-title); font-family: var(--font-head); letter-spacing: .02em;
+  .brand { flex: 1; min-width: 260px; cursor: pointer; }
+  .brand .nm { font-family: var(--font-head); font-size: 1.55em; font-weight: 700; color: var(--header-title); letter-spacing: .03em; line-height: 1.1; }
+  .brand .nm span { font-weight: 400; }
+  .brand .atlas { font-family: var(--font-head); font-style: italic; font-size: .82em; opacity: .9; margin: 1px 0 4px; }
+  .acro { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .78em; }
+  .acro .w { display: inline-flex; flex-direction: column; line-height: 1.15; }
+  .acro .w b { color: var(--header-initial); font-size: 1.3em; line-height: 1; }
+  .acro .w small { opacity: .75; font-size: .82em; }
+  .hbtns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .menuwrap { position: relative; }
+  .menu {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 230px;
+    background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); padding: 6px; display: none;
   }
-  header h1 small { display: block; font-size: .5em; font-weight: 400; opacity: .8; letter-spacing: .12em; font-family: "Segoe UI", system-ui, sans-serif; }
-  main { max-width: 900px; margin: 0 auto; padding: 18px; }
+  .menu.open { display: block; }
+  .menu button { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: transparent; color: var(--ink); padding: 8px 10px; border-radius: 8px; }
+  .menu button:hover { background: var(--hover); }
+  .menu button.on { outline: 2px solid var(--accent); }
+  .menu .sw { display: inline-flex; width: 42px; height: 18px; border-radius: 4px; overflow: hidden; flex: none; }
+  .menu .sw span { flex: 1; }
+  .menu b.code { display: inline-block; min-width: 30px; color: var(--title); }
+
+  main { max-width: 920px; margin: 0 auto; padding: 18px; }
 
   button {
     font: inherit; border: none; border-radius: 10px; padding: 10px 18px;
@@ -93,14 +116,14 @@
   button:hover { background: var(--accent-dark); }
   button:disabled { opacity: .5; cursor: default; }
   button.light { background: var(--card); color: var(--accent); border: 2px solid var(--accent); }
-  [data-theme="argos"] button.light { color: var(--ink); border-color: var(--accent); }
+  [data-theme="argos"] button.light { color: var(--ink); }
   button.light:hover { background: var(--hover); }
-  header button.light { background: transparent; border-color: var(--header-ink); color: var(--header-ink); }
+  header button.light { background: transparent; border-color: var(--header-ink); color: var(--header-ink); padding: 8px 14px; }
   header button.light:hover { background: rgba(255,255,255,.12); }
   button.danger { background: var(--card); color: var(--rec); border: 2px solid var(--rec); }
   button.big { font-size: 1.12em; padding: 14px 24px; }
-  button.ai { background: var(--ai); color: #fff; }
-  [data-theme="argos"] button.ai { color: #0b0b0f; }
+  button.small { font-size: .85em; padding: 6px 12px; }
+  button.ai { background: var(--ai); color: var(--ai-ink); }
   button.ai:hover { filter: brightness(1.1); background: var(--ai); }
 
   input[type=text], input[type=search], input[type=password], textarea, select {
@@ -128,10 +151,12 @@
   .list { display: grid; gap: 12px; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 14px 18px; cursor: pointer;
+    padding: 14px 18px; cursor: pointer; display: flex; gap: 14px; align-items: flex-start;
   }
   .card:hover { border-color: var(--accent); }
   [data-theme="argos"] .card:hover { border-color: #d4af37; }
+  .card img.thumb { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; flex: none; }
+  .card .cbody { flex: 1; min-width: 0; }
   .card h3 { margin: 0 0 4px; font-size: 1.15em; color: var(--title); }
   .meta { color: var(--muted); font-size: .85em; }
   .tag {
@@ -150,7 +175,7 @@
   .catbox label.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
   .row { display: flex; gap: 14px; flex-wrap: wrap; }
-  .row > div { flex: 1; min-width: 180px; }
+  .row > div { flex: 1; min-width: 170px; }
 
   .dictate { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
   .mic {
@@ -180,12 +205,29 @@
   .recipe ul { padding-left: 22px; margin: 0; }
   .recipe ol { padding-left: 26px; margin: 0; }
   .recipe li { margin-bottom: 6px; }
+  .hero { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .fact { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: .88em; }
+  .fact small { display: block; color: var(--muted); font-size: .78em; }
   .variants { margin-top: 22px; padding: 12px 16px; background: var(--soft); border-radius: 10px; }
-  .variants a { color: var(--title); cursor: pointer; text-decoration: underline; }
+  .variants a { cursor: pointer; }
+  details.orig { margin-top: 18px; background: var(--soft); border-radius: 10px; padding: 10px 14px; }
+  details.orig summary { cursor: pointer; font-weight: 600; }
+
+  .reports { display: grid; gap: 12px; margin-top: 10px; }
+  .report { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; }
+  .report img { width: 140px; height: 140px; object-fit: cover; border-radius: 10px; cursor: zoom-in; flex: none; }
+  .report .who { font-weight: 600; color: var(--title); }
+  .stars { color: #d4af37; letter-spacing: 2px; }
+  .starpick button { background: transparent; color: #d4af37; font-size: 1.6em; padding: 0 4px; }
 
   .notice { background: var(--notice-bg); border: 1px solid var(--notice-line); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .9em; }
+  .ok { color: var(--ok); font-weight: 600; }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin-bottom: 16px; }
   .panel h3 { margin-top: 0; color: var(--title); }
+  .radio { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+  .radio.on { border-color: var(--accent); }
+  .radio input { margin-top: 6px; }
 
   .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
   .theme-card { border: 3px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--card); color: var(--ink); padding: 0; text-align: left; }
@@ -195,20 +237,27 @@
   .theme-card .sw span { flex: 1; }
   .theme-card .nm { padding: 8px 12px; font-weight: 600; }
 
-  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
-  .modal { background: var(--card); color: var(--ink); border-radius: 14px; padding: 20px 22px; max-width: 480px; width: 100%; border: 1px solid var(--line); }
-  .modal h3 { margin-top: 0; color: var(--title); }
-  .modal .catbox { margin: 10px 0; }
-
   .namecard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; }
   .namecard.sel { border: 2px solid var(--title); }
   .namecard h3 { margin: 0 0 8px; color: var(--title); }
   .pill { font-family: "Segoe UI", system-ui, sans-serif; font-size: .6em; vertical-align: middle; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 2px 10px; }
-  .acr { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 6px; }
-  .acr b { color: var(--title); font-size: 1.15em; }
-  .ptable { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
-  .ptable th, .ptable td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-  .ptable th { background: var(--soft); color: var(--title); }
+  .nacro { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 6px; }
+  .nacro b { color: var(--title); font-size: 1.15em; }
+  .ptable { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; font-size: .92em; }
+  .ptable th, .ptable td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: top; }
+  .ptable th { background: var(--soft); color: var(--title); cursor: pointer; white-space: nowrap; }
+  .ptable td:last-child, .ptable th:last-child { border-right: 0; }
+  .st-done { color: var(--ok); font-weight: 600; }
+  .st-next { color: var(--title); font-weight: 600; }
+  .scrollx { overflow-x: auto; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 30; }
+  .modal { background: var(--card); color: var(--ink); border-radius: 14px; padding: 20px 22px; max-width: 520px; width: 100%; border: 1px solid var(--line); max-height: 92vh; overflow: auto; }
+  .modal h3 { margin-top: 0; color: var(--title); }
+  .modal .catbox { margin: 10px 0; }
+  .modal img.preview { max-width: 100%; max-height: 240px; border-radius: 10px; margin-top: 8px; }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 40; display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+  .zoom img { max-width: 96vw; max-height: 96vh; border-radius: 8px; }
 
   #printArea { display: none; }
 
@@ -217,8 +266,10 @@
     body { background: #fff !important; color: #000; font-size: 12pt; }
     header, main, .noprint, .modal-bg { display: none !important; }
     #printArea { display: block; }
-    .p-cover { text-align: center; padding-top: 30vh; page-break-after: always; }
-    .p-cover h1 { font-size: 32pt; margin: 0 0 10px; color: #5e2370; font-family: Georgia, serif; }
+    .p-cover { text-align: center; padding-top: 26vh; page-break-after: always; }
+    .p-cover h1 { font-size: 34pt; margin: 0 0 6px; color: #5e2370; font-family: Georgia, serif; }
+    .p-cover .pa { display: inline-flex; flex-direction: column; margin: 0 8px; font-size: 11pt; }
+    .p-cover .pa b { color: #b08900; font-size: 16pt; }
     .p-toc { page-break-after: always; }
     .p-toc h2 { color: #5e2370; }
     .p-toc h3 { margin: 16px 0 4px; }
@@ -227,160 +278,393 @@
     .p-recipe h2 { font-size: 22pt; margin: 0 0 4px; color: #5e2370; font-family: Georgia, serif; }
     .p-recipe h4 { font-size: 13pt; margin: 16px 0 6px; border-bottom: 1px solid #999; }
     .p-recipe li { margin-bottom: 4px; }
+    .p-recipe img { max-width: 60%; max-height: 7cm; border-radius: 6px; margin: 6px 0; }
     .p-meta { color: #555; font-size: 10.5pt; }
     .p-cols { display: flex; gap: 24px; }
     .p-cols .p-ing { flex: 0 0 36%; }
     .p-cols .p-steps { flex: 1; }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     body { font-size: 18px; }
     .recipe { padding: 18px; }
-    header h1 { font-size: 1.2em; flex-basis: 100%; }
+    .brand .nm { font-size: 1.3em; }
+    .acro { font-size: .7em; gap: 2px 10px; }
+    .report { flex-direction: column; }
+    .report img { width: 100%; height: 200px; }
+    .card img.thumb { width: 70px; height: 70px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1 onclick="showList()"><span id="appName">📜 GISELA Codex</span><small id="appSub">Atlas Culinarius · Gustus · Ingredientia · Sapor · Esca · Liber · Ars</small></h1>
-  <button class="light" onclick="showSettings()" title="Einstellungen">⚙️</button>
-  <button class="light" onclick="showHelp()">Hilfe</button>
-  <button class="light" onclick="showForm()">＋ Neues Rezept</button>
+  <div class="brand" onclick="showList()">
+    <div class="nm">📜 GISELA <span>Codex</span></div>
+    <div class="atlas">Atlas Culinarius</div>
+    <div class="acro" id="acro"></div>
+  </div>
+  <div class="hbtns">
+    <div class="menuwrap">
+      <button class="light" id="themeBtn" onclick="toggleMenu('themeMenu')" title="Design">🎨 ▾</button>
+      <div class="menu" id="themeMenu"></div>
+    </div>
+    <div class="menuwrap">
+      <button class="light" id="langBtn" onclick="toggleMenu('langMenu')" title="Sprache / Language">DE ▾</button>
+      <div class="menu" id="langMenu">
+        <button onclick="setLang('de')"><b class="code">DE</b>Deutsch</button>
+        <button onclick="setLang('en')"><b class="code">EN</b>English</button>
+      </div>
+    </div>
+    <button class="light" onclick="view(showSettings)" title="⚙️">⚙️</button>
+    <button class="light" onclick="showHelp()" id="helpBtn">Hilfe</button>
+    <button class="light" onclick="showForm()" id="newBtn">＋ Neues Rezept</button>
+  </div>
 </header>
 
-<main id="app"></main>
+<main id="app"><div class="empty"><span class="busy"></span></div></main>
 <div id="printArea"></div>
 
 <script>
 /* =========================================================
-   App-Name (hier zentral änderbar)
+   Name & Kürzel
    ========================================================= */
-const APP = {
-  name: 'GISELA Codex',
-  sub: 'Atlas Culinarius · Gustus · Ingredientia · Sapor · Esca · Liber · Ars',
-  icon: '📜'
-};
+const APP = { name: 'GISELA Codex', atlas: 'Atlas Culinarius', version: 'v2' };
+const ACRO = [
+  ['Gustus', 'Geschmack', 'taste'],
+  ['Ingredientia', 'Zutaten', 'ingredients'],
+  ['Sapor', 'Würze', 'seasoning'],
+  ['Esca', 'Speise', 'dish'],
+  ['Liber', 'Buch', 'book'],
+  ['Ars', 'Kunst', 'art']
+];
 
-/* Programmname: gewählter Name + alle Vorschläge (wie beim ARGOS-Tracker) */
+/* =========================================================
+   Sprache (DE / EN) – Wörterbuch wie beim ARGOS-Tracker
+   ========================================================= */
+let LANG = localStorage.getItem('gisela-lang') || 'de';
+const EN = {
+  'Hilfe': 'Help', '＋ Neues Rezept': '＋ New recipe', 'Design': 'Theme',
+  'Normal (Erwachsene)': 'Regular (adults)', 'Für Kinder': 'For kids', 'Vegetarisch': 'Vegetarian', 'Vegan': 'Vegan', 'Koscher': 'Kosher',
+  'Wenig Salz': 'Low salt', 'Bio / natürlich': 'Organic / natural', 'Glutenfrei': 'Gluten-free', 'Laktosefrei': 'Lactose-free',
+  'Vorspeise': 'Starter', 'Suppe': 'Soup', 'Hauptgericht': 'Main course', 'Beilage': 'Side dish', 'Salat': 'Salad', 'Kuchen & Gebäck': 'Cakes & pastries',
+  'Dessert': 'Dessert', 'Brot': 'Bread', 'Getränk': 'Drink', 'Feiertag': 'Holiday', 'Ohne Kategorie': 'No category',
+  'Argos (Schwarz · Violett · Gold)': 'Argos (black · violet · gold)', 'Küche (warm)': 'Kitchen (warm)', 'Klassisch hell': 'Classic light', 'Große Schrift (für Oma)': 'Large print (for grandma)',
+  '🔍 Rezept oder Zutat suchen …': '🔍 Search recipe or ingredient …', '🖨️ Sammlung drucken': '🖨️ Print collection', 'Alle': 'All', 'Von:': 'By:', 'Allen': 'Everyone',
+  '💾 Sicherung speichern': '💾 Save backup', '📂 Sicherung laden': '📂 Load backup', '📜 Programmname': '📜 Program name', '🗺 Geplant': '🗺 Planned', '👪 Familien-Sammlung': '👪 Family collection',
+  'Noch keine Rezepte.': 'No recipes yet.', '🎤 Erstes Rezept diktieren': '🎤 Dictate first recipe', 'Kein Rezept passt zu dieser Auswahl.': 'No recipe matches this selection.',
+  'Variante von': 'Variant of', 'von': 'by', 'Variante': 'variant', 'Varianten': 'variants', 'mal gekocht': 'times cooked', '1× gekocht': 'cooked once',
+  'Familien-Sammlung verbunden': 'Family collection connected',
+  '← Zurück': '← Back', '🖨️ Drucken': '🖨️ Print', '✏️ Bearbeiten': '✏️ Edit', '➕ Eigene Version / Variante': '➕ Own version / variant', '✨ KI-Variante': '✨ AI variant', '🗑 Löschen': '🗑 Delete',
+  'Zutaten': 'Ingredients', 'Zubereitung': 'Preparation', 'Tipps & Notizen': 'Tips & notes', 'Original': 'Original',
+  'Vorbereitung': 'Prep', 'Koch-/Backzeit': 'Cook/bake time', 'Gesamtzeit': 'Total time', 'Portionen': 'Servings', 'Schwierigkeit': 'Difficulty',
+  'Kosten (geschätzt)': 'Cost (estimate)', 'Kalorien pro Portion (geschätzt)': 'Calories per serving (estimate)',
+  'leicht': 'easy', 'mittel': 'medium', 'schwer': 'hard',
+  '🎙 Original-Erzählung': '🎙 Original narration', '👩‍🍳 Gekocht von …': '👩‍🍳 Cooked by …', '📷 Ich hab’s gekocht': '📷 I cooked it',
+  'Noch keine Kochberichte. Wer es nachkocht, kann hier ein Foto und ein paar Worte dazu schreiben.': 'No cooking reports yet. Whoever cooks it can add a photo and a few words here.',
+  'Bericht löschen?': 'Delete report?', 'Rezept wirklich löschen?': 'Really delete this recipe?',
+  'Rezept bearbeiten': 'Edit recipe', 'Neue Variante / eigene Version': 'New variant / own version', 'Neues Rezept': 'New recipe',
+  '🎙 Ganzes Rezept frei erzählen': '🎙 Tell the whole recipe freely',
+  'Einfach drauflos erzählen, so wie man es jemandem in der Küche erklärt – Name, Zutaten, wie es gemacht wird, Tipps. Danach auf „Ordnen“ tippen, dann wird alles in die Felder unten verteilt.': 'Just talk, the way you would explain it to someone in the kitchen – name, ingredients, how it is made, tips. Then tap “Sort” and everything is filled into the fields below.',
+  '🎤 Erzählen starten': '🎤 Start telling', '⏹ Fertig erzählt': '⏹ Done telling', '🎤 Diktieren': '🎤 Dictate', '⏹ Stopp': '⏹ Stop',
+  'Hier erscheint das Erzählte (man kann auch tippen oder Text einfügen) …': 'What you say appears here (you can also type or paste text) …',
+  '✨ Mit KI ordnen': '✨ Sort with AI', 'Ohne KI aufteilen': 'Split without AI', '📝 Beispiel-Erzählung einfügen': '📝 Insert example narration',
+  '– oder Feld für Feld –': '– or field by field –', 'Name des Rezepts': 'Recipe name', 'z. B. „Omas Apfelkuchen“': 'e.g. “Grandma’s apple pie”',
+  'Von wem?': 'By whom?', '+ andere Person …': '+ other person …', 'Name der Person:': 'Name of the person:',
+  'Kategorien': 'Categories', '(mehrere möglich)': '(several possible)', '+ eigene Kategorie': '+ own category',
+  'Ist das eine Variante eines anderen Rezepts?': 'Is this a variant of another recipe?', '(z. B. Kinder-Version, vegane Version)': '(e.g. kids’ version, vegan version)',
+  '— Nein, eigenständiges Rezept —': '— No, standalone recipe —',
+  'Eine Zutat pro Zeile. Beim Diktieren „neue Zeile“ sagen.': 'One ingredient per line. Say “neue Zeile” (new line) while dictating.',
+  'Ein Schritt pro Zeile. Beim Diktieren „nächster Schritt“ oder „neue Zeile“ sagen.': 'One step per line. Say “nächster Schritt” or “neue Zeile” while dictating.',
+  'z. B. Was man anders machen kann, woher das Rezept stammt …': 'e.g. what can be done differently, where the recipe comes from …',
+  'z. B. 4 Personen': 'e.g. 4 people', 'z. B. 20 Minuten': 'e.g. 20 minutes', 'z. B. 1 Stunde': 'e.g. 1 hour', 'z. B. ca. 12 €': 'e.g. approx. €12', 'z. B. ca. 450 kcal': 'e.g. approx. 450 kcal',
+  '📷 Foto vom Gericht': '📷 Photo of the dish', 'Foto entfernen': 'Remove photo',
+  '✔ Speichern': '✔ Save', 'Abbrechen': 'Cancel',
+  'Bitte einen Namen für das Rezept eingeben.': 'Please enter a name for the recipe.',
+  'Name der neuen Kategorie (z. B. „Weihnachten“, „Ohne Zucker“):': 'Name of the new category (e.g. “Christmas”, “No sugar”):',
+  'Es wurde noch nichts erzählt.': 'Nothing has been told yet.',
+  'Die Spracheingabe wird in diesem Browser nicht unterstützt. Bitte Google Chrome oder Microsoft Edge verwenden – oder das Mikrofon der Handy-Tastatur bzw. unter Windows Windows-Taste + H zum Diktieren benutzen.': 'Voice input is not supported in this browser. Please use Google Chrome or Microsoft Edge – or the microphone on your phone keyboard, or Windows key + H on Windows.',
+  'Für „Mit KI ordnen“ bitte einmal in den ⚙️ Einstellungen eine KI auswählen.': 'For “Sort with AI”, please set up an AI once in ⚙️ Settings.',
+  'Ich höre zu …': 'Listening …',
+  'Das Mikrofon ist nicht freigegeben. Bitte oben in der Adresszeile auf das Mikrofon-Symbol klicken und „Zulassen“ wählen.': 'The microphone is blocked. Click the microphone icon in the address bar and choose “Allow”.',
+  'Für die Spracherkennung wird eine Internetverbindung benötigt.': 'Speech recognition needs an internet connection.',
+  '📷 Ich hab’s gekocht!': '📷 I cooked it!', 'Wer hat gekocht?': 'Who cooked?', 'Foto (optional)': 'Photo (optional)', 'Wie war’s? (optional)': 'How was it? (optional)',
+  'z. B. „Mit weniger Zucker gemacht, Kinder fanden es super“': 'e.g. “Made it with less sugar, the kids loved it”', 'Bewertung': 'Rating', 'Bericht speichern': 'Save report',
+  'Bild wird verkleinert …': 'Shrinking picture …', 'Das Bild konnte nicht gelesen werden.': 'The picture could not be read.',
+  'KI ordnet …': 'AI is sorting …', 'KI schreibt um …': 'AI is rewriting …', 'Variante erstellen': 'Create variant',
+  '✨ KI-Variante von': '✨ AI variant of', 'Was soll anders sein? (mehrere möglich)': 'What should be different? (several possible)',
+  'Eigener Wunsch, z. B. „ohne Pilze, Kinder mögen keine“': 'Own wish, e.g. “no mushrooms, the kids don’t like them”', 'Bitte mindestens einen Wunsch auswählen.': 'Please choose at least one wish.',
+  'Für Kinder (mild, wenig Salz)': 'For kids (mild, low salt)', 'Bio / natürliche Zutaten, nichts Fertiges': 'Organic / natural, nothing ready-made', 'Weniger Zucker': 'Less sugar',
+  'Die KI hat diese Anfrage abgelehnt. Bitte den Text prüfen oder „Ohne KI aufteilen“ benutzen.': 'The AI declined this request. Please check the text or use “Split without AI”.',
+  'Die Antwort der KI war zu lang und wurde abgeschnitten. Bitte nochmal versuchen.': 'The AI answer was too long and got cut off. Please try again.',
+  'Der KI-Schlüssel ist ungültig. Bitte in den Einstellungen prüfen.': 'The AI key is invalid. Please check it in Settings.',
+  'Der KI-Schlüssel hat keine Berechtigung (evtl. kein Guthaben im Konto).': 'The AI key has no permission (maybe no credit in the account).',
+  'Zu viele Anfragen gerade. Bitte in einer Minute nochmal versuchen.': 'Too many requests right now. Please try again in a minute.',
+  'Keine Verbindung zur KI. Bitte Internet prüfen.': 'No connection to the AI. Please check the internet.',
+  'Die Antwort der KI konnte nicht gelesen werden. Bitte nochmal versuchen.': 'The AI answer could not be read. Please try again.',
+  'Fehler bei der KI:': 'AI error:', 'Fehler:': 'Error:',
+  'Für die KI fehlt noch ein Schlüssel. Jetzt die Einstellungen öffnen?': 'The AI still needs a key. Open Settings now?',
+  'Die Chrome-KI ist auf diesem Gerät nicht verfügbar (nur Chrome am PC mit genug Leistung). Bitte in den Einstellungen Google Gemini wählen.': 'Chrome AI is not available on this device (only Chrome on a powerful PC). Please choose Google Gemini in Settings.',
+  'Die Chrome-KI wird einmalig heruntergeladen (mehrere GB). Das kann ein paar Minuten dauern …': 'Chrome AI is downloaded once (several GB). This can take a few minutes …',
+  '🎨 Aussehen': '🎨 Appearance', 'Die Auswahl gilt nur für dieses Gerät – Gisela kann „Große Schrift“ nehmen, du „Argos“.': 'The choice only applies to this device – Gisela can use “Large print”, you “Argos”.',
+  '✨ Welche KI ordnet die Rezepte?': '✨ Which AI sorts the recipes?',
+  'Google Gemini – kostenlos': 'Google Gemini – free', 'Chrome-KI – kostenlos, ohne Schlüssel': 'Chrome AI – free, no key', 'Claude (Anthropic) – beste Qualität, kostet': 'Claude (Anthropic) – best quality, paid',
+  'Empfohlen. Braucht einen kostenlosen Schlüssel von aistudio.google.com (mit Google-Konto anmelden → „Get API key“). Kein Guthaben nötig. Hinweis: Google darf kostenlose Anfragen zur Verbesserung nutzen – Rezepte sind dafür unkritisch.': 'Recommended. Needs a free key from aistudio.google.com (sign in with Google → “Get API key”). No credit needed. Note: Google may use free requests to improve its products – fine for recipes.',
+  'Läuft direkt im Chrome-Browser am PC, ganz ohne Schlüssel und Internet-Kosten. Nur Windows/Mac mit starkem PC (16 GB RAM oder gute Grafikkarte, 22 GB frei), nicht am Handy. Etwas schwächer.': 'Runs directly in Chrome on a PC, no key and no cost. Only Windows/Mac with a strong PC (16 GB RAM or a good graphics card, 22 GB free), not on phones. Somewhat weaker.',
+  'Schlüssel von console.anthropic.com, Guthaben nötig (ca. 1–5 Cent pro Rezept).': 'Key from console.anthropic.com, needs credit (about 1–5 cents per recipe).',
+  'Gemini-Schlüssel': 'Gemini key', 'Claude-Schlüssel': 'Claude key', 'Schlüssel speichern': 'Save keys', 'Schlüssel gespeichert.': 'Keys saved.',
+  'Kommt aus der Familien-Sammlung ✓': 'Comes from the family collection ✓',
+  'Schlüssel werden nur auf diesem Gerät gespeichert und direkt an Google bzw. Anthropic geschickt.': 'Keys are only stored on this device and sent directly to Google or Anthropic.',
+  'Verfügbarkeit prüfen': 'Check availability', 'Chrome-KI: verfügbar ✓': 'Chrome AI: available ✓', 'Chrome-KI: wird beim ersten Benutzen heruntergeladen': 'Chrome AI: will be downloaded on first use', 'Chrome-KI: nicht verfügbar auf diesem Gerät': 'Chrome AI: not available on this device',
+  'Warum „GISELA Codex“? Bedeutung der Buchstaben und alle anderen Namensvorschläge.': 'Why “GISELA Codex”? Meaning of the letters and all other name ideas.',
+  'Programmname ansehen': 'View program name', '← Zur Rezeptsammlung': '← Back to the collection',
+  '👪 Familien-Sammlung (online)': '👪 Family collection (online)',
+  'So funktioniert’s': 'How it works',
+  'Alle Rezepte der Familie liegen verschlüsselt auf GitHub. Wer das Familien-Passwort kennt, sieht sie auf jedem Gerät – auch der Bruder in den USA. Ohne Passwort sieht niemand etwas.': 'All family recipes are stored encrypted on GitHub. Anyone with the family password can see them on any device – even the brother in the USA. Without the password nobody can see anything.',
+  'Neue Rezepte, Fotos und Kochberichte schickt jeder als „💾 Sicherung“ an den Verwalter (z. B. per WhatsApp). Der lädt sie mit „📂 Sicherung laden“ und tippt auf „⬆ Hochladen“ – fertig, alle haben sie beim nächsten Öffnen.': 'Everyone sends new recipes, photos and reports as a “💾 backup” to the admin (e.g. via WhatsApp). The admin loads them with “📂 Load backup” and taps “⬆ Upload” – done, everyone gets them next time they open the app.',
+  'Familien-Passwort': 'Family password', 'Verbinden & laden': 'Connect & load', 'Jetzt aktualisieren': 'Refresh now', 'Trennen': 'Disconnect',
+  'Verbunden. Zuletzt geladen:': 'Connected. Last loaded:', 'Rezepte in der Sammlung': 'recipes in the collection', 'Noch nicht verbunden.': 'Not connected yet.',
+  'Falsches Familien-Passwort.': 'Wrong family password.', 'Es gibt noch keine Familien-Sammlung online. Der Verwalter muss sie zuerst hochladen.': 'There is no family collection online yet. The admin must upload it first.',
+  'neue/aktualisierte Rezepte aus der Familien-Sammlung übernommen.': 'new/updated recipes taken from the family collection.',
+  '🔑 Für den Verwalter (Hochladen)': '🔑 For the admin (upload)',
+  'Zum Hochladen braucht es einen GitHub-Schlüssel (Fine-grained token) nur für das Projekt „GISELA-Codex“ mit dem Recht „Contents: Read and write“. Er bleibt nur auf diesem Gerät.': 'Uploading needs a GitHub key (fine-grained token) only for the “GISELA-Codex” project with “Contents: Read and write”. It stays on this device only.',
+  'GitHub-Schlüssel': 'GitHub key', 'Gemini-Schlüssel mit der Familie teilen (verschlüsselt) – dann muss sonst niemand einen eintragen': 'Share Gemini key with the family (encrypted) – then nobody else has to enter one',
+  '⬆ Alles in die Familien-Sammlung hochladen': '⬆ Upload everything to the family collection',
+  'Bitte zuerst das Familien-Passwort eintragen.': 'Please enter the family password first.', 'Bitte den GitHub-Schlüssel eintragen.': 'Please enter the GitHub key.',
+  'Lädt hoch …': 'Uploading …', 'Hochgeladen ✓ – in 1–2 Minuten für alle sichtbar.': 'Uploaded ✓ – visible to everyone in 1–2 minutes.',
+  'Der GitHub-Schlüssel ist ungültig oder hat keine Schreibrechte.': 'The GitHub key is invalid or has no write permission.',
+  'Das Familien-Passwort passt nicht zur Sammlung online. Mit falschem Passwort wird nicht hochgeladen.': 'The family password does not match the online collection. Nothing is uploaded with a wrong password.',
+  'Neues Familien-Passwort festlegen? Es gibt noch keine Sammlung online – das eingegebene Passwort wird ab jetzt für alle gelten.': 'Set a new family password? There is no collection online yet – the password entered will apply to everyone from now on.',
+  'Rezepte in der Datei gefunden.': 'recipes found in the file.', 'Zu den vorhandenen Rezepten hinzufügen?': 'Add them to the existing recipes?',
+  'Rezepte hinzugefügt bzw. aktualisiert.': 'recipes added or updated.', 'Die Datei konnte nicht gelesen werden.': 'The file could not be read.', 'Keine Rezepte zum Drucken.': 'No recipes to print.',
+  'Rezepte': 'recipes', 'Stand': 'as of', 'Inhalt': 'Contents', 'Alle Rezepte': 'All recipes', 'Nr.': 'No.',
+  'Speichern fehlgeschlagen:': 'Saving failed:',
+  'Programmname': 'Program name', 'gewählt': 'chosen', 'Frühere Vorschläge (ohne Kürzel)': 'Earlier suggestions (no acronym)', 'Name': 'Name', 'Übersetzung': 'Translation',
+  'Geplant für später': 'Planned for later', 'Bereich': 'Area', 'Funktion': 'Feature', 'Beschreibung': 'Description', 'Status': 'Status', 'Idee von': 'Idea by',
+  'Ideen und nächste Schritte. Spalten per Klick sortierbar.': 'Ideas and next steps. Click a column to sort.',
+  'Latein': 'Latin', 'Griechisch/Latein': 'Greek/Latin'
+};
+function T(s) { return LANG === 'en' && EN[s] !== undefined ? EN[s] : s; }
+
+/* =========================================================
+   Programmname (wie Reiter beim ARGOS-Tracker)
+   ========================================================= */
 const NAMES = {
   hinweis: 'Name aus lateinischen und griechischen Wörtern; die Anfangsbuchstaben ergeben das Kürzel – wie beim ARGOS-Tracker (Augur · Radar · Gold · Omen · Signal) und bei der ABEM Vault (Aeternum · Blackbox · Echo · Mnemos · Vault).',
+  hinweis_en: 'Name made of Latin and Greek words; the first letters form the acronym – like the ARGOS-Tracker (Augur · Radar · Gold · Omen · Signal) and the ABEM Vault (Aeternum · Blackbox · Echo · Mnemos · Vault).',
   kuerzel: [
     { name: 'GISELA Codex · Atlas Culinarius', gewaehlt: true,
-      woerter: [['Gustus','Latein','Geschmack'],['Ingredientia','Latein','Zutaten'],['Sapor','Latein','Würze'],['Esca','Latein','Speise'],['Liber','Latein','Buch'],['Ars','Latein','Kunst']],
-      bedeutung: 'Giselas Name wird selbst zum Kürzel. „Codex“ = handgeschriebenes, gebundenes Buch; „Atlas Culinarius“ = großes Sammelwerk der Küche.' },
+      woerter: [['Gustus','Latein','Geschmack','taste'],['Ingredientia','Latein','Zutaten','ingredients'],['Sapor','Latein','Würze','seasoning'],['Esca','Latein','Speise','dish'],['Liber','Latein','Buch','book'],['Ars','Latein','Kunst','art']],
+      bedeutung: 'Giselas Name wird selbst zum Kürzel. „Codex“ = handgeschriebenes, gebundenes Buch; „Atlas Culinarius“ = großes Sammelwerk der Küche.',
+      bedeutung_en: 'Gisela’s name itself becomes the acronym. “Codex” = handwritten bound book; “Atlas Culinarius” = great collection of the kitchen.' },
     { name: 'HESTIA Rezeptus',
-      woerter: [['Hospitium','Latein','Gastfreundschaft'],['Esca','Latein','Speise'],['Sapor','Latein','Würze'],['Traditio','Latein','Überlieferung'],['Ingredientia','Latein','Zutaten'],['Ars','Latein','Kunst']],
-      bedeutung: 'Hestia ist die griechische Göttin des Herdes.' },
+      woerter: [['Hospitium','Latein','Gastfreundschaft','hospitality'],['Esca','Latein','Speise','dish'],['Sapor','Latein','Würze','seasoning'],['Traditio','Latein','Überlieferung','tradition'],['Ingredientia','Latein','Zutaten','ingredients'],['Ars','Latein','Kunst','art']],
+      bedeutung: 'Hestia ist die griechische Göttin des Herdes.', bedeutung_en: 'Hestia is the Greek goddess of the hearth.' },
     { name: 'MENSA Gisela',
-      woerter: [['Memoria','Latein','Erinnerung'],['Esca','Latein','Speise'],['Nutrimentum','Latein','Nahrung'],['Sapor','Latein','Würze'],['Ars','Latein','Kunst']],
-      bedeutung: 'Mensa = lateinisch „Tisch“.' },
+      woerter: [['Memoria','Latein','Erinnerung','memory'],['Esca','Latein','Speise','dish'],['Nutrimentum','Latein','Nahrung','nourishment'],['Sapor','Latein','Würze','seasoning'],['Ars','Latein','Kunst','art']],
+      bedeutung: 'Mensa = lateinisch „Tisch“.', bedeutung_en: 'Mensa = Latin for “table”.' },
     { name: 'VOX CULINA',
-      woerter: [['Verba','Latein','Worte'],['Ollae','Latein','Töpfe'],['Xenia','Griechisch/Latein','Gastgeschenke']],
-      bedeutung: '„Stimme der Küche“ – weil die Rezepte eingesprochen werden.' },
+      woerter: [['Verba','Latein','Worte','words'],['Ollae','Latein','Töpfe','pots'],['Xenia','Griechisch/Latein','Gastgeschenke','guest gifts']],
+      bedeutung: '„Stimme der Küche“ – weil die Rezepte eingesprochen werden.', bedeutung_en: '“Voice of the kitchen” – because the recipes are spoken.' },
     { name: 'ATLAS Culinarius',
-      woerter: [['Ars','Latein','Kunst'],['Traditio','Latein','Überlieferung'],['Liber','Latein','Buch'],['Alimentum','Latein','Nahrung'],['Sapor','Latein','Würze']],
-      bedeutung: '„Atlas der Küche“ – ohne Gisela, für die ganze Familie. Jetzt Untertitel des gewählten Namens.' },
+      woerter: [['Ars','Latein','Kunst','art'],['Traditio','Latein','Überlieferung','tradition'],['Liber','Latein','Buch','book'],['Alimentum','Latein','Nahrung','food'],['Sapor','Latein','Würze','seasoning']],
+      bedeutung: '„Atlas der Küche“ – ohne Gisela, für die ganze Familie. Jetzt Untertitel des gewählten Namens.', bedeutung_en: '“Atlas of the kitchen” – without Gisela, for the whole family. Now the subtitle of the chosen name.' },
     { name: 'ECHO Culina',
-      woerter: [['Esca','Latein','Speise'],['Coquina','Latein','Küche'],['Herba','Latein','Kraut'],['Olla','Latein','Topf']],
-      bedeutung: 'Echo = Widerhall der Stimme (wie bei der ABEM Vault).' },
+      woerter: [['Esca','Latein','Speise','dish'],['Coquina','Latein','Küche','kitchen'],['Herba','Latein','Kraut','herb'],['Olla','Latein','Topf','pot']],
+      bedeutung: 'Echo = Widerhall der Stimme (wie bei der ABEM Vault).', bedeutung_en: 'Echo = the voice resounding (as in ABEM Vault).' },
     { name: 'DICTA Codex',
-      woerter: [['Dictum','Latein','das Gesagte'],['Ingredientia','Latein','Zutaten'],['Coquina','Latein','Küche'],['Traditio','Latein','Überlieferung'],['Ars','Latein','Kunst']],
-      bedeutung: '„Buch des Gesagten“ – passt zum Diktieren.' },
+      woerter: [['Dictum','Latein','das Gesagte','what was said'],['Ingredientia','Latein','Zutaten','ingredients'],['Coquina','Latein','Küche','kitchen'],['Traditio','Latein','Überlieferung','tradition'],['Ars','Latein','Kunst','art']],
+      bedeutung: '„Buch des Gesagten“ – passt zum Diktieren.', bedeutung_en: '“Book of what was said” – fits dictation.' },
     { name: 'LOGOS Culina',
-      woerter: [['Liber','Latein','Buch'],['Olla','Latein','Topf'],['Gustus','Latein','Geschmack'],['Opus','Latein','Werk'],['Sapor','Latein','Würze']],
-      bedeutung: 'Logos = griechisch „Wort, Rede“.' },
+      woerter: [['Liber','Latein','Buch','book'],['Olla','Latein','Topf','pot'],['Gustus','Latein','Geschmack','taste'],['Opus','Latein','Werk','work'],['Sapor','Latein','Würze','seasoning']],
+      bedeutung: 'Logos = griechisch „Wort, Rede“.', bedeutung_en: 'Logos = Greek for “word, speech”.' },
     { name: 'PENUS',
-      woerter: [['Panis','Latein','Brot'],['Esca','Latein','Speise'],['Nutrimentum','Latein','Nahrung'],['Uva','Latein','Traube'],['Sapor','Latein','Würze']],
-      bedeutung: 'Penus = lateinisch „Vorratskammer“.' },
+      woerter: [['Panis','Latein','Brot','bread'],['Esca','Latein','Speise','dish'],['Nutrimentum','Latein','Nahrung','nourishment'],['Uva','Latein','Traube','grape'],['Sapor','Latein','Würze','seasoning']],
+      bedeutung: 'Penus = lateinisch „Vorratskammer“.', bedeutung_en: 'Penus = Latin for “pantry”.' },
     { name: 'ARCA Recepta',
-      woerter: [['Ars','Latein','Kunst'],['Recepta','Latein','Rezepte'],['Coquina','Latein','Küche'],['Alimentum','Latein','Nahrung']],
-      bedeutung: '„Rezept-Truhe“.' }
+      woerter: [['Ars','Latein','Kunst','art'],['Recepta','Latein','Rezepte','recipes'],['Coquina','Latein','Küche','kitchen'],['Alimentum','Latein','Nahrung','food']],
+      bedeutung: '„Rezept-Truhe“.', bedeutung_en: '“Recipe chest”.' }
   ],
   weitere: [
-    ['GISELA Vox Codex', 'Giselas gesprochenes Buch'],
-    ['Codex Giselae', 'Giselas Buch (Giselae = „von Gisela“)'],
-    ['Thesaurus Giselae', 'Giselas Schatzkammer'],
-    ['GISELA Atlas', 'Giselas großes Sammelwerk'],
-    ['Dicta Giselae', 'Was Gisela gesagt hat'],
-    ['VOX CODEX', 'Das Buch der Stimme'],
-    ['Florilegium Familiae', 'Die schönsten Rezepte der Familie („Blütenlese“)'],
-    ['Thesaurus Culinae', 'Schatzkammer der Küche'],
-    ['Compendium', 'Sammlung des Wichtigsten'],
-    ['Collectanea', 'Gesammeltes'],
-    ['Promptuarium', 'Vorratskammer, Nachschlagewerk'],
-    ['Index', 'Verzeichnis'],
-    ['Archivum', 'Archiv']
+    ['GISELA Vox Codex', 'Giselas gesprochenes Buch', 'Gisela’s spoken book'],
+    ['Codex Giselae', 'Giselas Buch (Giselae = „von Gisela“)', 'Gisela’s book (Giselae = “of Gisela”)'],
+    ['Thesaurus Giselae', 'Giselas Schatzkammer', 'Gisela’s treasury'],
+    ['GISELA Atlas', 'Giselas großes Sammelwerk', 'Gisela’s great collection'],
+    ['Dicta Giselae', 'Was Gisela gesagt hat', 'What Gisela said'],
+    ['VOX CODEX', 'Das Buch der Stimme', 'The book of the voice'],
+    ['Florilegium Familiae', 'Die schönsten Rezepte der Familie („Blütenlese“)', 'The family’s finest recipes (“anthology”)'],
+    ['Thesaurus Culinae', 'Schatzkammer der Küche', 'Treasury of the kitchen'],
+    ['Compendium', 'Sammlung des Wichtigsten', 'Collection of the essentials'],
+    ['Collectanea', 'Gesammeltes', 'Collected things'],
+    ['Promptuarium', 'Vorratskammer, Nachschlagewerk', 'Storeroom, reference work'],
+    ['Index', 'Verzeichnis', 'Register'],
+    ['Archivum', 'Archiv', 'Archive']
   ]
 };
 
 /* =========================================================
-   Daten & Speicher
+   Geplant für später (wie beim ARGOS-Tracker / ABEM Vault)
    ========================================================= */
-const STORE_KEY = 'gisela-rezepte-v1';
-const SETTINGS_KEY = 'gisela-einstellungen-v1';
+const PLANNED = [
+  { bereich: 'Als Nächstes', funktion: 'Eigener Online-Server mit Anmeldung (Supabase)', status: 'Als Nächstes', idee: 'Nutzer',
+    beschreibung: 'Wie bei Chefkoch: Jeder meldet sich an und lädt Rezepte, Fotos und Kochberichte direkt hoch – sofort für alle sichtbar, ohne dass der Verwalter Sicherungen sammeln muss. Supabase ist ein Online-Dienst (läuft rund um die Uhr, nicht auf dem eigenen PC), der kostenlose Tarif reicht. Braucht einmal ein Supabase-Konto.',
+    en: ['Next', 'Own online server with login (Supabase)', 'Next', 'User', 'Like Chefkoch: everyone signs in and uploads recipes, photos and reports directly – instantly visible to all, no need for the admin to collect backups. Supabase is an online service (runs 24/7, not on your own PC); the free plan is enough. Needs a Supabase account once.'] },
+  { bereich: 'Als Nächstes', funktion: 'Kommentare & Bewertungen live', status: 'Geplant', idee: 'Nutzer',
+    beschreibung: 'Berichte, Sterne und Fragen zu einem Rezept direkt von jedem Gerät aus (kommt mit dem eigenen Server).',
+    en: ['Next', 'Live comments & ratings', 'Planned', 'User', 'Reports, stars and questions on a recipe directly from any device (comes with the own server).'] },
+  { bereich: 'Später', funktion: 'App aufs Handy installieren', status: 'Geplant', idee: 'Claude',
+    beschreibung: 'Symbol auf dem Startbildschirm, öffnet ohne Browser-Leiste, funktioniert auch offline (PWA).',
+    en: ['Later', 'Install the app on the phone', 'Planned', 'Claude', 'Icon on the home screen, opens without the browser bar, also works offline (PWA).'] },
+  { bereich: 'Später', funktion: 'Einkaufsliste', status: 'Idee', idee: 'Claude',
+    beschreibung: 'Rezepte auswählen → Zutaten werden zu einer Einkaufsliste zusammengefasst (zum Abhaken oder Drucken).',
+    en: ['Later', 'Shopping list', 'Idea', 'Claude', 'Pick recipes → ingredients are combined into a shopping list (to tick off or print).'] },
+  { bereich: 'Später', funktion: 'Portionen umrechnen', status: 'Idee', idee: 'Claude',
+    beschreibung: 'Aus 4 Personen 6 machen – Mengen werden automatisch umgerechnet.',
+    en: ['Later', 'Scale servings', 'Idea', 'Claude', 'Turn 4 servings into 6 – amounts are recalculated automatically.'] },
+  { bereich: 'Später', funktion: 'Genauere Nährwerte', status: 'Idee', idee: 'Claude',
+    beschreibung: 'Kalorien und Nährwerte aus einer Lebensmittel-Datenbank statt KI-Schätzung.',
+    en: ['Later', 'More accurate nutrition', 'Idea', 'Claude', 'Calories and nutrition from a food database instead of an AI estimate.'] },
+  { bereich: 'Später', funktion: 'Fotos als eigene Dateien', status: 'Idee', idee: 'Claude',
+    beschreibung: 'Wenn es sehr viele Fotos werden: Fotos getrennt speichern, damit die Familien-Sammlung schnell lädt.',
+    en: ['Later', 'Photos as separate files', 'Idea', 'Claude', 'If there are very many photos: store them separately so the family collection loads quickly.'] },
+  { bereich: 'Später', funktion: 'Zusammenlegen mit „Resteverwertung“', status: 'Idee', idee: 'Nutzer',
+    beschreibung: 'Rezepte aus Resten (eigenes Projekt) mit dem GISELA Codex verbinden: „Was kann ich aus dem kochen, was noch da ist?“',
+    en: ['Later', 'Merge with “leftovers” project', 'Idea', 'User', 'Connect leftover recipes (separate project) with GISELA Codex: “What can I cook with what is left?”'] },
+  { bereich: 'Fertig', funktion: 'Familien-Sammlung verschlüsselt auf GitHub', status: 'Fertig (v2)', idee: 'Nutzer',
+    beschreibung: 'Alle Rezepte mit Familien-Passwort online, auch für den Bruder in den USA.',
+    en: ['Done', 'Encrypted family collection on GitHub', 'Done (v2)', 'User', 'All recipes online with a family password, also for the brother in the USA.'] },
+  { bereich: 'Fertig', funktion: 'Fotos & „Gekocht von …“', status: 'Fertig (v2)', idee: 'Nutzer',
+    beschreibung: 'Zu jedem Rezept Kochberichte mit Foto, Name, Sternen und Text.',
+    en: ['Done', 'Photos & “Cooked by …”', 'Done (v2)', 'User', 'Cooking reports with photo, name, stars and text for every recipe.'] },
+  { bereich: 'Fertig', funktion: 'KI-Auswahl: Gemini (gratis), Chrome-KI, Claude', status: 'Fertig (v2)', idee: 'Nutzer',
+    beschreibung: 'Standard ist Google Gemini mit kostenlosem Schlüssel.',
+    en: ['Done', 'AI choice: Gemini (free), Chrome AI, Claude', 'Done (v2)', 'User', 'Default is Google Gemini with a free key.'] },
+  { bereich: 'Fertig', funktion: 'Sprachumschalter DE / EN, Design-Schalter', status: 'Fertig (v2)', idee: 'Nutzer',
+    beschreibung: 'Wie beim ARGOS-Tracker und der ABEM Vault.',
+    en: ['Done', 'Language switch DE / EN, theme switch', 'Done (v2)', 'User', 'Like the ARGOS-Tracker and the ABEM Vault.'] }
+];
 
+/* =========================================================
+   Konstanten
+   ========================================================= */
 const CATEGORIES = [
   'Normal (Erwachsene)', 'Für Kinder', 'Vegetarisch', 'Vegan', 'Koscher',
   'Wenig Salz', 'Bio / natürlich', 'Glutenfrei', 'Laktosefrei',
   'Vorspeise', 'Suppe', 'Hauptgericht', 'Beilage', 'Salat', 'Kuchen & Gebäck',
   'Dessert', 'Brot', 'Getränk', 'Feiertag'
 ];
-const AUTHORS = ['Gisela', 'Schwester'];
-
 const THEMES = [
-  { id: 'kueche', name: 'Küche (warm)', colors: ['#fbf7f0', '#b5532d', '#f3e6dc'] },
-  { id: 'argos',  name: 'Argos (Schwarz · Violett · Gold)', colors: ['#0b0b0f', '#84329b', '#d4af37'] },
-  { id: 'hell',   name: 'Klassisch hell', colors: ['#f4f5f7', '#2f6db5', '#ffffff'] },
-  { id: 'gross',  name: 'Große Schrift (für Oma)', colors: ['#fffdf5', '#1b5e20', '#000000'] }
+  { id: 'argos',  name: 'Argos (Schwarz · Violett · Gold)', colors: ['#0b0b0f', '#84329b', '#d4af37'], meta: '#0b0b0f' },
+  { id: 'kueche', name: 'Küche (warm)', colors: ['#fbf7f0', '#b5532d', '#f3e6dc'], meta: '#b5532d' },
+  { id: 'hell',   name: 'Klassisch hell', colors: ['#f4f5f7', '#2f6db5', '#ffffff'], meta: '#ffffff' },
+  { id: 'gross',  name: 'Große Schrift (für Oma)', colors: ['#fffdf5', '#1b5e20', '#000000'], meta: '#1b5e20' }
 ];
+const DIFFICULTIES = ['leicht', 'mittel', 'schwer'];
+const FAM_FILE = 'sammlung.enc.json';
+const GH_REPO = 'VrilyaSSLuxion/GISELA-Codex';
 
-function loadData() {
-  try {
-    const d = JSON.parse(localStorage.getItem(STORE_KEY));
-    if (d && Array.isArray(d.recipes)) return d;
-  } catch (e) {}
-  return { recipes: exampleRecipes(), authors: AUTHORS.slice() };
-}
-function saveData() { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
-let data = loadData();
-if (!data.authors) data.authors = AUTHORS.slice();
-
+/* =========================================================
+   Einstellungen (klein → localStorage)
+   ========================================================= */
+const SETTINGS_KEY = 'gisela-einstellungen-v1';
 function loadSettings() {
-  try { return Object.assign({ theme: 'kueche', apiKey: '' }, JSON.parse(localStorage.getItem(SETTINGS_KEY))); }
-  catch (e) { return { theme: 'kueche', apiKey: '' }; }
+  const def = { theme: 'argos', aiProvider: 'gemini', apiKey: '', geminiKey: '', famPass: '', ghToken: '', shareKey: true, famLast: 0 };
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) {}
+  if (!s.v2) { s.theme = 'argos'; s.v2 = true; }   // Argos ist ab v2 Standard
+  return Object.assign(def, s);
 }
 let settings = loadSettings();
 function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
 
-function applyTheme() {
-  document.documentElement.dataset.theme = settings.theme;
-  const meta = document.querySelector('meta[name=theme-color]');
-  const t = { kueche: '#b5532d', argos: '#0b0b0f', hell: '#ffffff', gross: '#1b5e20' }[settings.theme];
-  if (meta && t) meta.content = t;
+/* =========================================================
+   Datenspeicher (IndexedDB – genug Platz für Fotos)
+   ========================================================= */
+const IDB = {
+  db: null,
+  open() {
+    return this.db || (this.db = new Promise((res, rej) => {
+      const r = indexedDB.open('gisela-codex', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    }));
+  },
+  async get(k) {
+    const db = await this.open();
+    return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+  },
+  async set(k, v) {
+    const db = await this.open();
+    return new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+  }
+};
+
+let data = null;
+async function loadData() {
+  let d = null;
+  try { d = await IDB.get('data'); } catch (e) {}
+  if (!d) {
+    // Umzug aus der ersten Version (localStorage)
+    try { const old = JSON.parse(localStorage.getItem('gisela-rezepte-v1')); if (old && Array.isArray(old.recipes)) d = old; } catch (e) {}
+  }
+  if (!d) d = { recipes: exampleRecipes(), authors: ['Gisela'] };
+  if (!d.authors) d.authors = ['Gisela'];
+  if (!d.flags) d.flags = {};
+  if (!d.flags.beispiel3) { if (!d.recipes.some(r => r.id === 'beispiel3')) d.recipes.push(exampleNarrated()); d.flags.beispiel3 = true; }
+  d.recipes.forEach(r => { if (!r.reports) r.reports = []; });
+  data = d;
+  await saveData();
+}
+async function saveData() {
+  try { await IDB.set('data', data); }
+  catch (e) { alert(T('Speichern fehlgeschlagen:') + ' ' + e.message); }
 }
 
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function live() { return data.recipes.filter(r => !r.deleted); }
+function liveReports(r) { return (r.reports || []).filter(p => !p.deleted); }
 
+/* =========================================================
+   Beispiele
+   ========================================================= */
 function exampleRecipes() {
   const base = {
     id: 'beispiel1', title: 'Kartoffelsuppe (Beispiel)', author: 'Gisela',
     categories: ['Normal (Erwachsene)', 'Suppe', 'Vegetarisch'],
-    servings: '4 Personen', time: '45 Minuten', variantOf: '',
-    ingredients: '1 kg mehligkochende Kartoffeln\n2 Möhren\n1 Stange Lauch\n1 Zwiebel\n1 Liter Gemüsebrühe\n200 ml Sahne\nSalz, Pfeffer, Muskat\nPetersilie',
+    servings: '4 Personen', prepTime: '15 Minuten', cookTime: '30 Minuten', time: '45 Minuten', difficulty: 'leicht',
+    cost: 'ca. 6 €', calories: 'ca. 320 kcal', variantOf: '',
+    ingredients: '1 kg mehligkochende Kartoffeln\n2 Möhren\n1 Stange Lauch\n1 Zwiebel\n1 l Gemüsebrühe\n200 ml Sahne\nSalz, Pfeffer, Muskat\nPetersilie',
     steps: 'Kartoffeln, Möhren und Zwiebel schälen und würfeln, Lauch in Ringe schneiden.\nZwiebel in etwas Butter glasig anschwitzen, restliches Gemüse dazugeben.\nMit Brühe ablöschen und ca. 25 Minuten köcheln lassen.\nEtwa die Hälfte pürieren, Sahne einrühren.\nMit Salz, Pfeffer und Muskat abschmecken, mit Petersilie bestreuen.',
-    notes: 'Dies ist ein Beispielrezept – es kann gelöscht werden.',
-    created: Date.now()
+    notes: 'Dies ist ein Beispielrezept – es kann gelöscht werden.', reports: [],
+    created: 1, updated: 1
   };
   const kids = {
     id: 'beispiel2', title: 'Kartoffelsuppe für Kinder (Beispiel)', author: 'Schwester',
     categories: ['Für Kinder', 'Wenig Salz', 'Bio / natürlich', 'Suppe', 'Vegetarisch'],
-    servings: '4 Kinderportionen', time: '40 Minuten', variantOf: 'beispiel1',
+    servings: '4 Kinderportionen', prepTime: '15 Minuten', cookTime: '25 Minuten', time: '40 Minuten', difficulty: 'leicht',
+    cost: 'ca. 7 €', calories: 'ca. 220 kcal', variantOf: 'beispiel1',
     ingredients: '800 g Bio-Kartoffeln\n2 Bio-Möhren\n1 kleine Zwiebel\n800 ml Wasser + 1 TL selbstgemachte Gemüsepaste (salzarm)\n150 ml Bio-Vollmilch\nPrise Muskat, frische Petersilie',
     steps: 'Gemüse schälen und klein würfeln.\nIn Wasser mit der Gemüsepaste weich kochen (ca. 20 Minuten).\nAlles fein pürieren und die Milch einrühren.\nNur ganz wenig Muskat, kein zusätzliches Salz.',
-    notes: 'Statt Sahne Milch, statt gekaufter Brühe salzarme Paste. Lauch weggelassen, weil die Kinder ihn nicht mögen.',
-    created: Date.now() + 1
+    notes: 'Statt Sahne Milch, statt gekaufter Brühe salzarme Paste. Lauch weggelassen, weil die Kinder ihn nicht mögen.', reports: [],
+    created: 2, updated: 2
   };
   return [base, kids];
+}
+
+const EXAMPLE_NARRATION = 'Also, das sind meine Rinderrouladen, so wie ich die schon immer mache, für vier Personen. Man braucht vier Rouladen vom Rind, die dünnen, äh, so ungefähr 150 Gramm jede. Dann mittelscharfen Senf, ein paar Scheiben durchwachsenen Speck, vier Stück, zwei Gewürzgurken, nein, besser drei, und zwei Zwiebeln. Für die Soße noch eine Möhre, ein Stück Sellerie, Tomatenmark, einen Esslöffel, und Rotwein, so ein Viertel Liter, und Rinderbrühe einen halben Liter. Salz und Pfeffer natürlich. Also zuerst die Rouladen flach hinlegen und salzen und pfeffern, dann mit Senf bestreichen. Dann kommt da der Speck drauf, die Zwiebel in Streifen und die Gurke in Streifen. Dann aufrollen, die Seiten einschlagen und mit Rouladennadeln oder Küchengarn feststecken. Dann im Bräter von allen Seiten scharf anbraten und wieder rausnehmen. Dann das Gemüse, also Möhre, Sellerie und die zweite Zwiebel, klein schneiden und anrösten, Tomatenmark dazu, kurz mitrösten, und dann mit dem Rotwein ablöschen. Brühe dazu, Rouladen wieder rein, Deckel drauf und dann so anderthalb Stunden, eher zwei, schmoren lassen bei kleiner Hitze. Zum Schluss die Soße durch ein Sieb streichen und abschmecken. Dazu gibt es bei uns immer Rotkohl und Kartoffelklöße. Tipp: Die schmecken am nächsten Tag aufgewärmt noch besser. Das Rezept hab ich von meiner Mutter.';
+
+function exampleNarrated() {
+  return {
+    id: 'beispiel3', title: 'Omas Rinderrouladen (Beispiel: so wird aus Erzählung ein Rezept)', author: 'Gisela',
+    categories: ['Normal (Erwachsene)', 'Hauptgericht', 'Feiertag'],
+    servings: '4 Personen', prepTime: '30 Minuten', cookTime: '2 Stunden', time: '2 Stunden 30 Minuten', difficulty: 'mittel',
+    cost: 'ca. 22 €', calories: 'ca. 520 kcal', variantOf: '',
+    ingredients: '4 Rinderrouladen (dünn, je ca. 150 g)\nMittelscharfer Senf\n4 Scheiben durchwachsener Speck\n3 Gewürzgurken\n2 Zwiebeln\n1 Möhre\n1 Stück Sellerie\n1 EL Tomatenmark\n250 ml Rotwein\n500 ml Rinderbrühe\nSalz, Pfeffer',
+    steps: 'Rouladen flach auslegen, salzen, pfeffern und mit Senf bestreichen.\nMit Speck, einer Zwiebel in Streifen und den Gurken in Streifen belegen.\nAufrollen, die Seiten einschlagen und mit Rouladennadeln oder Küchengarn feststecken.\nIm Bräter von allen Seiten scharf anbraten, herausnehmen.\nMöhre, Sellerie und die zweite Zwiebel klein schneiden und im Bräter anrösten.\nTomatenmark kurz mitrösten, mit Rotwein ablöschen.\nBrühe angießen, Rouladen zurück in den Bräter geben.\nZugedeckt bei kleiner Hitze 1,5–2 Stunden schmoren.\nSoße durch ein Sieb streichen und abschmecken.',
+    notes: 'Dazu gibt es bei uns immer Rotkohl und Kartoffelklöße. Die Rouladen schmecken am nächsten Tag aufgewärmt noch besser. Das Rezept habe ich von meiner Mutter.\n\n(Beispiel: Unten unter „🎙 Original-Erzählung“ steht, was erzählt wurde – daraus macht die KI so ein Rezept. Kosten und Kalorien sind geschätzt. Kann gelöscht werden.)',
+    transcript: EXAMPLE_NARRATION, reports: [],
+    created: 3, updated: 3
+  };
 }
 
 /* =========================================================
@@ -388,12 +672,65 @@ function exampleRecipes() {
    ========================================================= */
 const $ = (sel) => document.querySelector(sel);
 function esc(s) {
-  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function lines(s) { return String(s || '').split('\n').map(l => l.trim()).filter(Boolean); }
-function byId(id) { return data.recipes.find(r => r.id === id); }
-function variantsOf(id) { return data.recipes.filter(r => r.variantOf === id); }
+function byId(id) { return data.recipes.find(r => r.id === id && !r.deleted); }
+function variantsOf(id) { return live().filter(r => r.variantOf === id); }
 function sortedRecipes(list) { return list.slice().sort((a, b) => a.title.localeCompare(b.title, 'de')); }
+function fmtDate(ts) { return new Date(ts).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'de-DE'); }
+function fmtDateTime(ts) { return new Date(ts).toLocaleString(LANG === 'en' ? 'en-GB' : 'de-DE', { dateStyle: 'short', timeStyle: 'short' }); }
+function stars(n) { return n ? '★'.repeat(n) + '☆'.repeat(5 - n) : ''; }
+function allAuthors() { return [...new Set((data.authors || []).concat(live().map(r => r.author), live().flatMap(r => liveReports(r).map(p => p.by))).filter(Boolean))]; }
+function heroPhoto(r) { if (r.photo) return r.photo; const p = liveReports(r).slice().reverse().find(x => x.photo); return p ? p.photo : ''; }
+
+function resizeImage(file, max = 1280, q = 0.75) {
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error(T('Das Bild konnte nicht gelesen werden.'))); };
+    img.src = url;
+  });
+}
+function zoomImg(src) {
+  const z = document.createElement('div'); z.className = 'zoom';
+  z.innerHTML = `<img src="${src}">`; z.onclick = () => z.remove(); document.body.appendChild(z);
+}
+
+/* =========================================================
+   Kopfzeile, Design- & Sprachumschalter
+   ========================================================= */
+function renderHeader() {
+  $('#acro').innerHTML = ACRO.map(([w, de, en]) => `<span class="w"><span><b>${w[0]}</b>${w.slice(1)}</span><small>${LANG === 'en' ? en : de}</small></span>`).join('');
+  $('#langBtn').textContent = LANG.toUpperCase() + ' ▾';
+  $('#helpBtn').textContent = T('Hilfe');
+  $('#newBtn').textContent = T('＋ Neues Rezept');
+  $('#themeBtn').title = T('Design');
+  document.documentElement.lang = LANG;
+  $('#themeMenu').innerHTML = THEMES.map(t => `<button class="${settings.theme === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')"><span class="sw">${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}</span>${esc(T(t.name))}</button>`).join('');
+}
+function closeMenus() { document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); }
+function toggleMenu(id) {
+  const m = $('#' + id), open = m.classList.contains('open');
+  closeMenus(); if (!open) m.classList.add('open');
+}
+document.addEventListener('click', e => { if (!e.target.closest('.menuwrap')) closeMenus(); });
+
+function applyTheme() {
+  document.documentElement.dataset.theme = settings.theme;
+  const t = THEMES.find(x => x.id === settings.theme);
+  if (t) document.querySelector('meta[name=theme-color]').content = t.meta;
+}
+let currentView = () => showList();
+function setTheme(id) { settings.theme = id; saveSettings(); applyTheme(); renderHeader(); closeMenus(); if ($('.themes')) showSettings(); }
+function setLang(l) { LANG = l; localStorage.setItem('gisela-lang', l); renderHeader(); closeMenus(); currentView(); }
+function view(fn) { currentView = fn; fn(); }
 
 /* =========================================================
    Liste / Startseite
@@ -402,11 +739,11 @@ let filter = { q: '', cats: [], author: '' };
 
 function filteredRecipes() {
   const q = filter.q.trim().toLowerCase();
-  return sortedRecipes(data.recipes.filter(r => {
+  return sortedRecipes(live().filter(r => {
     if (filter.cats.length && !filter.cats.every(c => (r.categories || []).includes(c))) return false;
     if (filter.author && r.author !== filter.author) return false;
     if (q) {
-      const hay = [r.title, r.ingredients, r.steps, r.notes, r.author, (r.categories || []).join(' ')].join(' ').toLowerCase();
+      const hay = [r.title, r.ingredients, r.steps, r.notes, r.author, (r.categories || []).map(c => c + ' ' + T(c)).join(' '), liveReports(r).map(p => p.by + ' ' + p.text).join(' ')].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -414,32 +751,36 @@ function filteredRecipes() {
 }
 
 function showList() {
+  currentView = showList;
   stopDictation();
-  const used = CATEGORIES.filter(c => data.recipes.some(r => (r.categories || []).includes(c)));
-  const extra = [...new Set(data.recipes.flatMap(r => r.categories || []))].filter(c => !CATEGORIES.includes(c));
+  const used = CATEGORIES.filter(c => live().some(r => (r.categories || []).includes(c)));
+  const extra = [...new Set(live().flatMap(r => r.categories || []))].filter(c => !CATEGORIES.includes(c));
   const cats = used.concat(extra);
-  const authors = [...new Set(data.recipes.map(r => r.author).filter(Boolean))];
+  const authors = [...new Set(live().map(r => r.author).filter(Boolean))];
 
   $('#app').innerHTML = `
+    ${settings.famPass && settings.famLast ? `<div class="hint" style="margin-bottom:8px">👪 ${T('Familien-Sammlung verbunden')} · ${fmtDateTime(settings.famLast)}</div>` : ''}
     <div class="toolbar">
-      <input type="search" id="q" placeholder="🔍 Rezept oder Zutat suchen …" value="${esc(filter.q)}">
-      <button class="light" onclick="printCollection()">🖨️ Sammlung drucken</button>
+      <input type="search" id="q" placeholder="${esc(T('🔍 Rezept oder Zutat suchen …'))}" value="${esc(filter.q)}">
+      <button class="light" onclick="printCollection()">${T('🖨️ Sammlung drucken')}</button>
     </div>
     ${cats.length ? `<div class="chips">
-      <button class="chip ${filter.cats.length ? '' : 'on'}" onclick="setCat('')">Alle</button>
-      ${cats.map(c => `<button class="chip ${filter.cats.includes(c) ? 'on' : ''}" onclick="setCat(${esc(JSON.stringify(c))})">${esc(c)}</button>`).join('')}
+      <button class="chip ${filter.cats.length ? '' : 'on'}" onclick="setCat('')">${T('Alle')}</button>
+      ${cats.map(c => `<button class="chip ${filter.cats.includes(c) ? 'on' : ''}" onclick="setCat(${esc(JSON.stringify(c))})">${esc(T(c))}</button>`).join('')}
     </div>` : ''}
     ${authors.length > 1 ? `<div class="chips">
-      <span class="meta" style="align-self:center">Von:</span>
-      <button class="chip ${filter.author ? '' : 'on'}" onclick="setAuthor('')">Allen</button>
+      <span class="meta" style="align-self:center">${T('Von:')}</span>
+      <button class="chip ${filter.author ? '' : 'on'}" onclick="setAuthor('')">${T('Allen')}</button>
       ${authors.map(a => `<button class="chip ${filter.author === a ? 'on' : ''}" onclick="setAuthor(${esc(JSON.stringify(a))})">${esc(a)}</button>`).join('')}
     </div>` : ''}
     <div class="list" id="list"></div>
     <div class="actions noprint">
-      <button class="light" onclick="exportData()">💾 Sicherung speichern</button>
-      <button class="light" onclick="$('#importFile').click()">📂 Sicherung laden</button>
+      <button class="light" onclick="exportData()">${T('💾 Sicherung speichern')}</button>
+      <button class="light" onclick="$('#importFile').click()">${T('📂 Sicherung laden')}</button>
       <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(this)">
-      <button class="light" onclick="showNames()">📜 Programmname</button>
+      <button class="light" onclick="view(showFamily)">${T('👪 Familien-Sammlung')}</button>
+      <button class="light" onclick="view(showNames)">${T('📜 Programmname')}</button>
+      <button class="light" onclick="view(showPlanned)">${T('🗺 Geplant')}</button>
     </div>`;
   $('#q').addEventListener('input', e => { filter.q = e.target.value; renderList(); });
   renderList();
@@ -447,19 +788,24 @@ function showList() {
 
 function renderList() {
   const list = filteredRecipes();
-  if (!data.recipes.length) {
-    $('#list').innerHTML = `<div class="empty">Noch keine Rezepte.<br><br><button class="big" onclick="showForm()">🎤 Erstes Rezept diktieren</button></div>`;
+  if (!live().length) {
+    $('#list').innerHTML = `<div class="empty">${T('Noch keine Rezepte.')}<br><br><button class="big" onclick="showForm()">${T('🎤 Erstes Rezept diktieren')}</button></div>`;
     return;
   }
-  if (!list.length) { $('#list').innerHTML = `<div class="empty">Kein Rezept passt zu dieser Auswahl.</div>`; return; }
+  if (!list.length) { $('#list').innerHTML = `<div class="empty">${T('Kein Rezept passt zu dieser Auswahl.')}</div>`; return; }
   $('#list').innerHTML = list.map(r => {
     const parent = r.variantOf && byId(r.variantOf);
     const nVar = variantsOf(r.id).length;
+    const nRep = liveReports(r).length;
+    const img = heroPhoto(r);
     return `<div class="card" onclick="showRecipe('${r.id}')">
-      <h3>${esc(r.title)}</h3>
-      ${parent ? `<div class="variant-of">Variante von „${esc(parent.title)}“</div>` : ''}
-      <div>${(r.categories || []).map(c => `<span class="tag">${esc(c)}</span>`).join('')}</div>
-      <div class="meta">${r.author ? 'von ' + esc(r.author) : ''}${r.time ? ' · ⏱ ' + esc(r.time) : ''}${nVar ? ` · ${nVar} Variante${nVar > 1 ? 'n' : ''}` : ''}</div>
+      ${img ? `<img class="thumb" src="${img}" alt="">` : ''}
+      <div class="cbody">
+        <h3>${esc(r.title)}</h3>
+        ${parent ? `<div class="variant-of">${T('Variante von')} „${esc(parent.title)}“</div>` : ''}
+        <div>${(r.categories || []).map(c => `<span class="tag">${esc(T(c))}</span>`).join('')}</div>
+        <div class="meta">${r.author ? T('von') + ' ' + esc(r.author) : ''}${r.time ? ' · ⏱ ' + esc(r.time) : ''}${nVar ? ` · ${nVar} ${nVar > 1 ? T('Varianten') : T('Variante')}` : ''}${nRep ? ` · 👩‍🍳 ${nRep === 1 ? T('1× gekocht') : nRep + ' ' + T('mal gekocht')}` : ''}</div>
+      </div>
     </div>`;
   }).join('');
 }
@@ -474,131 +820,246 @@ function setAuthor(a) { filter.author = a; showList(); }
 /* =========================================================
    Rezept ansehen
    ========================================================= */
+function factsHtml(r, forPrint) {
+  const f = [
+    ['🍽', 'Portionen', r.servings], ['🔪', 'Vorbereitung', r.prepTime], ['🔥', 'Koch-/Backzeit', r.cookTime], ['⏱', 'Gesamtzeit', r.time],
+    ['📊', 'Schwierigkeit', r.difficulty && T(r.difficulty)], ['💶', 'Kosten (geschätzt)', r.cost], ['⚡', 'Kalorien pro Portion (geschätzt)', r.calories]
+  ].filter(x => x[2]);
+  if (!f.length) return '';
+  if (forPrint) return `<div class="p-meta">${f.map(x => `${T(x[1])}: ${esc(x[2])}`).join(' · ')}</div>`;
+  return `<div class="facts">${f.map(x => `<div class="fact"><small>${x[0]} ${T(x[1])}</small>${esc(x[2])}</div>`).join('')}</div>`;
+}
+
 function recipeBody(r, forPrint) {
   const ing = lines(r.ingredients), steps = lines(r.steps);
   const parent = r.variantOf && byId(r.variantOf);
-  const meta = [r.author && 'von ' + esc(r.author), r.servings && '🍽 ' + esc(r.servings), r.time && '⏱ ' + esc(r.time)].filter(Boolean).join(' · ');
-  const ingHtml = ing.length ? `<h4>Zutaten</h4><ul>${ing.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '';
-  const stepHtml = steps.length ? `<h4>Zubereitung</h4><ol>${steps.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : '';
+  const img = heroPhoto(r);
+  const ingHtml = ing.length ? `<h4>${T('Zutaten')}</h4><ul>${ing.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '';
+  const stepHtml = steps.length ? `<h4>${T('Zubereitung')}</h4><ol>${steps.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : '';
   return `
+    ${img && !forPrint ? `<img class="hero" src="${img}" alt="" onclick="zoomImg(this.src)">` : ''}
     <h2>${esc(r.title)}</h2>
-    ${parent ? `<div class="variant-of">Variante von „${esc(parent.title)}“</div>` : ''}
-    <div class="${forPrint ? 'p-meta' : 'meta'}">${meta}</div>
-    <div>${(r.categories || []).map(c => forPrint ? esc(c) : `<span class="tag">${esc(c)}</span>`).join(forPrint ? ' · ' : '')}</div>
+    ${parent ? `<div class="variant-of">${T('Variante von')} „${esc(parent.title)}“</div>` : ''}
+    <div class="${forPrint ? 'p-meta' : 'meta'}">${r.author ? T('von') + ' ' + esc(r.author) : ''}</div>
+    <div>${(r.categories || []).map(c => forPrint ? esc(T(c)) : `<span class="tag">${esc(T(c))}</span>`).join(forPrint ? ' · ' : '')}</div>
+    ${factsHtml(r, forPrint)}
+    ${img && forPrint ? `<img src="${img}" alt="">` : ''}
     ${forPrint ? `<div class="p-cols"><div class="p-ing">${ingHtml}</div><div class="p-steps">${stepHtml}</div></div>` : ingHtml + stepHtml}
-    ${r.notes ? `<h4>Tipps & Notizen</h4><p style="white-space:pre-wrap;margin:0">${esc(r.notes)}</p>` : ''}`;
+    ${r.notes ? `<h4>${T('Tipps & Notizen')}</h4><p style="white-space:pre-wrap;margin:0">${esc(r.notes)}</p>` : ''}`;
 }
 
 function showRecipe(id) {
+  currentView = () => showRecipe(id);
   stopDictation();
   const r = byId(id); if (!r) return showList();
   const vars = variantsOf(id);
   const parent = r.variantOf && byId(r.variantOf);
+  const reps = liveReports(r).sort((a, b) => b.date - a.date);
   $('#app').innerHTML = `
     <div class="actions noprint" style="margin:0 0 14px">
-      <button class="light" onclick="showList()">← Zurück</button>
-      <button onclick="printRecipes(['${r.id}'])">🖨️ Drucken</button>
-      <button class="light" onclick="showForm('${r.id}')">✏️ Bearbeiten</button>
-      <button class="light" onclick="newVariant('${r.id}')">➕ Variante anlegen</button>
-      <button class="ai" onclick="aiVariantDialog('${r.id}')">✨ KI-Variante</button>
-      <button class="danger" onclick="deleteRecipe('${r.id}')">🗑 Löschen</button>
+      <button class="light" onclick="showList()">${T('← Zurück')}</button>
+      <button onclick="printRecipes(['${r.id}'])">${T('🖨️ Drucken')}</button>
+      <button class="light" onclick="showForm('${r.id}')">${T('✏️ Bearbeiten')}</button>
+      <button class="light" onclick="newVariant('${r.id}')">${T('➕ Eigene Version / Variante')}</button>
+      <button class="ai" onclick="aiVariantDialog('${r.id}')">${T('✨ KI-Variante')}</button>
+      <button class="danger" onclick="deleteRecipe('${r.id}')">${T('🗑 Löschen')}</button>
     </div>
     <div class="recipe">
       ${recipeBody(r, false)}
       ${parent || vars.length ? `<div class="variants">
-        ${parent ? `<div>Original: <a onclick="showRecipe('${parent.id}')">${esc(parent.title)}</a></div>` : ''}
-        ${vars.length ? `<div>Varianten: ${vars.map(v => `<a onclick="showRecipe('${v.id}')">${esc(v.title)}</a>`).join(' · ')}</div>` : ''}
+        ${parent ? `<div>${T('Original')}: <a onclick="showRecipe('${parent.id}')">${esc(parent.title)}</a></div>` : ''}
+        ${vars.length ? `<div>${LANG === 'en' ? 'Variants' : 'Varianten'}: ${vars.map(v => `<a onclick="showRecipe('${v.id}')">${esc(v.title)}</a>${v.author ? ` <span class="meta">(${esc(v.author)})</span>` : ''}`).join(' · ')}</div>` : ''}
       </div>` : ''}
+      ${r.transcript ? `<details class="orig"><summary>${T('🎙 Original-Erzählung')}</summary><p style="white-space:pre-wrap">${esc(r.transcript)}</p></details>` : ''}
+
+      <h4>${T('👩‍🍳 Gekocht von …')}</h4>
+      <button class="light" onclick="reportDialog('${r.id}')">${T('📷 Ich hab’s gekocht')}</button>
+      <div class="reports">
+        ${reps.length ? reps.map(p => `<div class="report">
+          ${p.photo ? `<img src="${p.photo}" alt="" onclick="zoomImg(this.src)">` : ''}
+          <div style="flex:1">
+            <div class="who">${esc(p.by || '?')} <span class="meta">· ${fmtDate(p.date)}</span></div>
+            ${p.rating ? `<div class="stars">${stars(p.rating)}</div>` : ''}
+            ${p.text ? `<div style="white-space:pre-wrap">${esc(p.text)}</div>` : ''}
+            <button class="light small noprint" style="margin-top:6px" onclick="deleteReport('${r.id}','${p.id}')">🗑</button>
+          </div>
+        </div>`).join('') : `<div class="hint">${T('Noch keine Kochberichte. Wer es nachkocht, kann hier ein Foto und ein paar Worte dazu schreiben.')}</div>`}
+      </div>
     </div>`;
   window.scrollTo(0, 0);
 }
 
-function deleteRecipe(id) {
+async function deleteRecipe(id) {
   const r = byId(id);
-  if (!confirm(`Rezept „${r.title}“ wirklich löschen?`)) return;
-  data.recipes = data.recipes.filter(x => x.id !== id);
-  data.recipes.forEach(x => { if (x.variantOf === id) x.variantOf = ''; });
-  saveData(); showList();
+  if (!confirm(T('Rezept wirklich löschen?') + '\n\n„' + r.title + '“')) return;
+  // „Grabstein“, damit das Löschen auch in der Familien-Sammlung ankommt
+  Object.keys(r).forEach(k => { if (!['id', 'title', 'created'].includes(k)) delete r[k]; });
+  r.deleted = true; r.updated = Date.now();
+  live().forEach(x => { if (x.variantOf === id) { x.variantOf = ''; x.updated = Date.now(); } });
+  await saveData(); showList();
 }
 
 function newVariant(id) {
   const r = byId(id);
   const copy = Object.assign({}, r, {
-    id: '', title: r.title + ' – Variante', variantOf: r.id, created: 0,
+    id: '', title: r.title + (LANG === 'en' ? ' – variant' : ' – Variante'), variantOf: r.id, created: 0, reports: [], transcript: '', photo: '',
+    author: localStorage.getItem('gisela-last-author') || r.author,
     categories: (r.categories || []).filter(c => c !== 'Normal (Erwachsene)')
   });
   showForm(null, copy);
 }
 
+/* ---------- Kochberichte („Gekocht von …“) ---------- */
+function reportDialog(id) {
+  const r = byId(id);
+  const authors = allAuthors();
+  const last = localStorage.getItem('gisela-last-author') || '';
+  let photo = '', rating = 0;
+  const bg = document.createElement('div');
+  bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal">
+    <h3>${T('📷 Ich hab’s gekocht!')}</h3>
+    <div class="meta">${esc(r.title)}</div>
+    <label class="field">${T('Wer hat gekocht?')}</label>
+    <select id="rp-by">${authors.map(a => `<option ${a === last ? 'selected' : ''}>${esc(a)}</option>`).join('')}<option value="__new">${T('+ andere Person …')}</option></select>
+    <label class="field">${T('Foto (optional)')}</label>
+    <input type="file" id="rp-photo" accept="image/*">
+    <div id="rp-prev"></div>
+    <label class="field">${T('Bewertung')}</label>
+    <div class="starpick" id="rp-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}">☆</button>`).join('')}</div>
+    <label class="field">${T('Wie war’s? (optional)')}</label>
+    <textarea id="rp-text" style="min-height:90px" placeholder="${esc(T('z. B. „Mit weniger Zucker gemacht, Kinder fanden es super“'))}"></textarea>
+    <div class="actions">
+      <button id="rp-save">${T('Bericht speichern')}</button>
+      <button class="light" id="rp-cancel">${T('Abbrechen')}</button>
+    </div>
+  </div>`;
+  document.body.appendChild(bg);
+  const by = bg.querySelector('#rp-by');
+  by.onchange = () => {
+    if (by.value !== '__new') return;
+    const n = (prompt(T('Name der Person:')) || '').trim();
+    if (n) { if (!data.authors.includes(n)) data.authors.push(n); by.insertBefore(new Option(n, n, true, true), by.lastElementChild); }
+    else by.selectedIndex = 0;
+  };
+  bg.querySelectorAll('#rp-stars button').forEach(b => b.onclick = () => {
+    rating = +b.dataset.n;
+    bg.querySelectorAll('#rp-stars button').forEach(x => x.textContent = +x.dataset.n <= rating ? '★' : '☆');
+  });
+  bg.querySelector('#rp-photo').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    bg.querySelector('#rp-prev').innerHTML = `<span class="hint">${T('Bild wird verkleinert …')}</span>`;
+    try { photo = await resizeImage(f); bg.querySelector('#rp-prev').innerHTML = `<img class="preview" src="${photo}">`; }
+    catch (err) { bg.querySelector('#rp-prev').innerHTML = ''; alert(err.message); }
+  };
+  bg.querySelector('#rp-cancel').onclick = () => bg.remove();
+  bg.querySelector('#rp-save').onclick = async () => {
+    const who = by.value === '__new' ? '' : by.value;
+    if (who) localStorage.setItem('gisela-last-author', who);
+    r.reports = r.reports || [];
+    r.reports.push({ id: uid(), by: who, date: Date.now(), photo, rating, text: bg.querySelector('#rp-text').value.trim() });
+    r.updated = Date.now();
+    await saveData(); bg.remove(); showRecipe(id);
+  };
+}
+async function deleteReport(rid, pid) {
+  if (!confirm(T('Bericht löschen?'))) return;
+  const r = byId(rid);
+  const p = (r.reports || []).find(x => x.id === pid);
+  if (p) { Object.keys(p).forEach(k => { if (k !== 'id') delete p[k]; }); p.deleted = true; }
+  r.updated = Date.now();
+  await saveData(); showRecipe(rid);
+}
+
 /* =========================================================
    Formular (neu / bearbeiten) mit Diktat
    ========================================================= */
-let editing = null;
+let editing = null, editPhoto = '';
 
 function showForm(id, preset) {
+  currentView = () => showForm(id, preset);
   stopDictation();
   editing = id ? Object.assign({}, byId(id)) : (preset || {
     id: '', title: '', author: localStorage.getItem('gisela-last-author') || 'Gisela', categories: [],
-    servings: '', time: '', ingredients: '', steps: '', notes: '', variantOf: ''
+    servings: '', prepTime: '', cookTime: '', time: '', difficulty: '', cost: '', calories: '',
+    ingredients: '', steps: '', notes: '', variantOf: '', reports: [], transcript: '', photo: ''
   });
-  const allCats = [...new Set(CATEGORIES.concat(data.recipes.flatMap(r => r.categories || [])))];
-  const others = sortedRecipes(data.recipes.filter(r => r.id !== editing.id));
-  const authors = [...new Set(data.authors.concat(data.recipes.map(r => r.author)).filter(Boolean))];
+  editPhoto = editing.photo || '';
+  const allCats = [...new Set(CATEGORIES.concat(live().flatMap(r => r.categories || [])))];
+  const others = sortedRecipes(live().filter(r => r.id !== editing.id));
+  const authors = allAuthors(); if (editing.author && !authors.includes(editing.author)) authors.push(editing.author);
   const isNew = !editing.id && !editing.variantOf;
 
   $('#app').innerHTML = `
-    ${speechSupported ? '' : `<div class="notice">Die Spracheingabe wird in diesem Browser nicht unterstützt. Bitte <b>Google Chrome</b> oder <b>Microsoft Edge</b> verwenden – oder das Mikrofon der Handy-Tastatur bzw. unter Windows <b>Windows-Taste + H</b> zum Diktieren benutzen.</div>`}
-    <h2 style="margin-top:0">${editing.id ? 'Rezept bearbeiten' : (editing.variantOf ? 'Neue Variante' : 'Neues Rezept')}</h2>
+    ${speechSupported ? '' : `<div class="notice">${T('Die Spracheingabe wird in diesem Browser nicht unterstützt. Bitte Google Chrome oder Microsoft Edge verwenden – oder das Mikrofon der Handy-Tastatur bzw. unter Windows Windows-Taste + H zum Diktieren benutzen.')}</div>`}
+    <h2 style="margin-top:0">${editing.id ? T('Rezept bearbeiten') : (editing.variantOf ? T('Neue Variante / eigene Version') : T('Neues Rezept'))}</h2>
 
     ${isNew ? `<div class="free">
-      <h3>🎙 Ganzes Rezept frei erzählen</h3>
-      <div class="hint">Einfach drauflos erzählen, so wie man es jemandem in der Küche erklärt – Name, Zutaten, wie es gemacht wird, Tipps. Danach auf „Ordnen“ tippen, dann wird alles in die Felder unten verteilt.</div>
+      <h3>${T('🎙 Ganzes Rezept frei erzählen')}</h3>
+      <div class="hint">${T('Einfach drauflos erzählen, so wie man es jemandem in der Küche erklärt – Name, Zutaten, wie es gemacht wird, Tipps. Danach auf „Ordnen“ tippen, dann wird alles in die Felder unten verteilt.')}</div>
       ${speechSupported ? `<div class="dictate" style="margin-top:10px">
-        <button type="button" class="mic huge" id="mic-raw" onclick="toggleDictation('raw')">🎤 Erzählen starten</button>
+        <button type="button" class="mic huge" id="mic-raw" onclick="toggleDictation('raw')">${T('🎤 Erzählen starten')}</button>
         <span class="interim" id="interim-raw"></span>
       </div>` : ''}
-      <textarea id="f-raw" placeholder="Hier erscheint das Erzählte (man kann auch tippen oder Text einfügen) …"></textarea>
+      <textarea id="f-raw" placeholder="${esc(T('Hier erscheint das Erzählte (man kann auch tippen oder Text einfügen) …'))}">${esc(editing.transcript || '')}</textarea>
       <div class="actions" style="margin-top:10px">
-        <button type="button" class="ai" id="btn-ai-sort" onclick="aiSortRaw()">✨ Mit KI ordnen</button>
-        <button type="button" class="light" onclick="simpleSortRaw()">Ohne KI aufteilen</button>
+        <button type="button" class="ai" id="btn-ai-sort" onclick="aiSortRaw()">${T('✨ Mit KI ordnen')}</button>
+        <button type="button" class="light" onclick="simpleSortRaw()">${T('Ohne KI aufteilen')}</button>
+        <button type="button" class="light small" onclick="$('#f-raw').value=EXAMPLE_NARRATION">${T('📝 Beispiel-Erzählung einfügen')}</button>
       </div>
-      ${settings.apiKey ? '' : `<div class="hint" style="margin-top:8px">Für „Mit KI ordnen“ muss einmal in den <a href="#" onclick="showSettings();return false">⚙️ Einstellungen</a> ein KI-Schlüssel eingetragen werden.</div>`}
+      <div class="hint" style="margin-top:8px">✨ ${esc(aiLabel())}${aiReady() ? '' : ` – <a href="#" onclick="view(showSettings);return false">${T('Für „Mit KI ordnen“ bitte einmal in den ⚙️ Einstellungen eine KI auswählen.')}</a>`}</div>
     </div>
-    <div class="hint" style="text-align:center;margin:6px 0 0">– oder Feld für Feld –</div>` : ''}
+    <div class="hint" style="text-align:center;margin:6px 0 0">${T('– oder Feld für Feld –')}</div>` : ''}
 
-    ${dictField('title', 'Name des Rezepts', 'input', 'z. B. „Omas Apfelkuchen“')}
+    ${dictField('title', T('Name des Rezepts'), 'input', T('z. B. „Omas Apfelkuchen“'))}
 
     <div class="row">
       <div>
-        <label class="field">Von wem?</label>
+        <label class="field">${T('Von wem?')}</label>
         <select id="f-author">
           ${authors.map(a => `<option ${a === editing.author ? 'selected' : ''}>${esc(a)}</option>`).join('')}
-          <option value="__new">+ andere Person …</option>
+          <option value="__new">${T('+ andere Person …')}</option>
         </select>
       </div>
-      <div>${dictField('servings', 'Portionen', 'input', 'z. B. 4 Personen')}</div>
-      <div>${dictField('time', 'Zeit', 'input', 'z. B. 1 Stunde')}</div>
+      <div>${dictField('servings', T('Portionen'), 'input', T('z. B. 4 Personen'))}</div>
+      <div>
+        <label class="field">${T('Schwierigkeit')}</label>
+        <select id="f-difficulty"><option value="">—</option>${DIFFICULTIES.map(d => `<option value="${d}" ${editing.difficulty === d ? 'selected' : ''}>${T(d)}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div class="row">
+      <div>${plainField('prepTime', T('Vorbereitung'), T('z. B. 20 Minuten'))}</div>
+      <div>${plainField('cookTime', T('Koch-/Backzeit'), T('z. B. 1 Stunde'))}</div>
+      <div>${plainField('time', T('Gesamtzeit'), T('z. B. 1 Stunde'))}</div>
+    </div>
+    <div class="row">
+      <div>${plainField('cost', T('Kosten (geschätzt)'), T('z. B. ca. 12 €'))}</div>
+      <div>${plainField('calories', T('Kalorien pro Portion (geschätzt)'), T('z. B. ca. 450 kcal'))}</div>
     </div>
 
-    <label class="field">Kategorien <span class="hint">(mehrere möglich)</span></label>
+    <label class="field">${T('Kategorien')} <span class="hint">${T('(mehrere möglich)')}</span></label>
     <div class="catbox" id="catbox">
       ${allCats.map(c => catLabel(c, (editing.categories || []).includes(c))).join('')}
-      <button type="button" class="chip" onclick="addCategory()">+ eigene Kategorie</button>
+      <button type="button" class="chip" onclick="addCategory()">${T('+ eigene Kategorie')}</button>
     </div>
 
-    <label class="field">Ist das eine Variante eines anderen Rezepts? <span class="hint">(z. B. Kinder-Version, vegane Version)</span></label>
+    <label class="field">${T('Ist das eine Variante eines anderen Rezepts?')} <span class="hint">${T('(z. B. Kinder-Version, vegane Version)')}</span></label>
     <select id="f-variantOf">
-      <option value="">— Nein, eigenständiges Rezept —</option>
+      <option value="">${T('— Nein, eigenständiges Rezept —')}</option>
       ${others.map(r => `<option value="${r.id}" ${r.id === editing.variantOf ? 'selected' : ''}>${esc(r.title)}</option>`).join('')}
     </select>
 
-    ${dictField('ingredients', 'Zutaten', 'textarea', 'Eine Zutat pro Zeile. Beim Diktieren „neue Zeile“ sagen.')}
-    ${dictField('steps', 'Zubereitung', 'textarea', 'Ein Schritt pro Zeile. Beim Diktieren „nächster Schritt“ oder „neue Zeile“ sagen.')}
-    ${dictField('notes', 'Tipps & Notizen', 'textarea', 'z. B. Was man anders machen kann, woher das Rezept stammt …')}
+    ${dictField('ingredients', T('Zutaten'), 'textarea', T('Eine Zutat pro Zeile. Beim Diktieren „neue Zeile“ sagen.'))}
+    ${dictField('steps', T('Zubereitung'), 'textarea', T('Ein Schritt pro Zeile. Beim Diktieren „nächster Schritt“ oder „neue Zeile“ sagen.'))}
+    ${dictField('notes', T('Tipps & Notizen'), 'textarea', T('z. B. Was man anders machen kann, woher das Rezept stammt …'))}
+
+    <label class="field">${T('📷 Foto vom Gericht')}</label>
+    <input type="file" id="f-photo" accept="image/*">
+    <div id="f-photo-prev">${editPhoto ? `<img class="hero" style="max-height:220px;margin-top:8px" src="${editPhoto}"><br><button class="light small" onclick="editPhoto='';$('#f-photo-prev').innerHTML=''">${T('Foto entfernen')}</button>` : ''}</div>
 
     <div class="actions">
-      <button class="big" onclick="saveForm()">✔ Speichern</button>
-      <button class="light big" onclick="${editing.id ? `showRecipe('${editing.id}')` : 'showList()'}">Abbrechen</button>
+      <button class="big" onclick="saveForm()">${T('✔ Speichern')}</button>
+      <button class="light big" onclick="${editing.id ? `showRecipe('${editing.id}')` : 'showList()'}">${T('Abbrechen')}</button>
     </div>`;
 
   $('#catbox').addEventListener('change', e => {
@@ -606,20 +1067,27 @@ function showForm(id, preset) {
   });
   $('#f-author').addEventListener('change', e => {
     if (e.target.value !== '__new') return;
-    const name = (prompt('Name der Person:') || '').trim();
+    const name = (prompt(T('Name der Person:')) || '').trim();
     if (name) {
-      if (!data.authors.includes(name)) { data.authors.push(name); saveData(); }
-      const opt = new Option(name, name, true, true);
-      e.target.insertBefore(opt, e.target.lastElementChild);
+      if (!data.authors.includes(name)) data.authors.push(name);
+      e.target.insertBefore(new Option(name, name, true, true), e.target.lastElementChild);
     } else e.target.selectedIndex = 0;
+  });
+  $('#f-photo').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    $('#f-photo-prev').innerHTML = `<span class="hint">${T('Bild wird verkleinert …')}</span>`;
+    try { editPhoto = await resizeImage(f); $('#f-photo-prev').innerHTML = `<img class="hero" style="max-height:220px;margin-top:8px" src="${editPhoto}">`; }
+    catch (err) { $('#f-photo-prev').innerHTML = ''; alert(err.message); }
   });
   window.scrollTo(0, 0);
 }
 
 function catLabel(c, on) {
-  return `<label class="${on ? 'on' : ''}"><input type="checkbox" value="${esc(c)}" ${on ? 'checked' : ''}>${esc(c)}</label>`;
+  return `<label class="${on ? 'on' : ''}"><input type="checkbox" value="${esc(c)}" ${on ? 'checked' : ''}>${esc(T(c))}</label>`;
 }
-
+function plainField(key, label, hint) {
+  return `<label class="field" for="f-${key}">${label}</label><input type="text" id="f-${key}" value="${esc(editing[key] || '')}" placeholder="${esc(hint)}">`;
+}
 function dictField(key, label, kind, hint) {
   const val = esc(editing[key] || '');
   const input = kind === 'input'
@@ -628,56 +1096,58 @@ function dictField(key, label, kind, hint) {
   return `
     <label class="field" for="f-${key}">${label}</label>
     ${speechSupported ? `<div class="dictate">
-      <button type="button" class="mic" id="mic-${key}" onclick="toggleDictation('${key}')">🎤 Diktieren</button>
+      <button type="button" class="mic" id="mic-${key}" onclick="toggleDictation('${key}')">${T('🎤 Diktieren')}</button>
       <span class="interim" id="interim-${key}"></span>
     </div>` : ''}
     ${input}`;
 }
 
 function addCategory() {
-  const name = (prompt('Name der neuen Kategorie (z. B. „Weihnachten“, „Ohne Zucker“):') || '').trim();
-  if (!name) return;
-  setCategoryChecked(name, true);
+  const name = (prompt(T('Name der neuen Kategorie (z. B. „Weihnachten“, „Ohne Zucker“):')) || '').trim();
+  if (name) setCategoryChecked(name, true);
 }
-
 function setCategoryChecked(name, on) {
   const box = $('#catbox');
-  let inp = [...box.querySelectorAll('input')].find(i => i.value === name);
+  const inp = [...box.querySelectorAll('input')].find(i => i.value === name);
   if (!inp) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = catLabel(name, on);
-    box.insertBefore(tmp.firstElementChild, box.lastElementChild);
-    return;
+    const tmp = document.createElement('div'); tmp.innerHTML = catLabel(name, on);
+    box.insertBefore(tmp.firstElementChild, box.lastElementChild); return;
   }
   inp.checked = on; inp.parentElement.classList.toggle('on', on);
 }
 
-function saveForm() {
+async function saveForm() {
   stopDictation();
-  const get = k => $('#f-' + k).value.trim();
+  const get = k => ($('#f-' + k) ? $('#f-' + k).value.trim() : '');
   const title = get('title');
-  if (!title) { alert('Bitte einen Namen für das Rezept eingeben.'); $('#f-title').focus(); return; }
+  if (!title) { alert(T('Bitte einen Namen für das Rezept eingeben.')); $('#f-title').focus(); return; }
   let author = $('#f-author').value;
   if (author === '__new') author = '';
   const r = Object.assign(editing, {
     title, author,
-    servings: get('servings'), time: get('time'),
+    servings: get('servings'), prepTime: get('prepTime'), cookTime: get('cookTime'), time: get('time'),
+    difficulty: $('#f-difficulty').value, cost: get('cost'), calories: get('calories'),
     ingredients: get('ingredients'), steps: get('steps'), notes: get('notes'),
-    variantOf: $('#f-variantOf').value,
-    categories: [...document.querySelectorAll('#catbox input:checked')].map(i => i.value)
+    variantOf: $('#f-variantOf').value, photo: editPhoto,
+    categories: [...document.querySelectorAll('#catbox input:checked')].map(i => i.value),
+    updated: Date.now()
   });
-  if (author) localStorage.setItem('gisela-last-author', author);
+  if ($('#f-raw') && $('#f-raw').value.trim()) r.transcript = $('#f-raw').value.trim();
+  if (author) { localStorage.setItem('gisela-last-author', author); if (!data.authors.includes(author)) data.authors.push(author); }
+  if (!r.reports) r.reports = [];
   if (!r.id) { r.id = uid(); r.created = Date.now(); data.recipes.push(r); }
   else { const i = data.recipes.findIndex(x => x.id === r.id); data.recipes[i] = r; }
-  saveData();
+  await saveData();
   showRecipe(r.id);
 }
 
 /* Felder aus einem strukturierten Rezept füllen */
 function fillForm(rec) {
-  const set = (k, v) => { if (v !== undefined && v !== null && $('#f-' + k)) $('#f-' + k).value = Array.isArray(v) ? v.join('\n') : v; };
-  set('title', rec.title); set('servings', rec.servings); set('time', rec.time);
+  const set = (k, v) => { if (v !== undefined && v !== null && v !== '' && $('#f-' + k)) $('#f-' + k).value = Array.isArray(v) ? v.join('\n') : v; };
+  set('title', rec.title); set('servings', rec.servings); set('prepTime', rec.prepTime); set('cookTime', rec.cookTime); set('time', rec.totalTime);
+  set('cost', rec.costEstimate); set('calories', rec.caloriesPerServing);
   set('ingredients', rec.ingredients); set('steps', rec.steps); set('notes', rec.notes);
+  if (rec.difficulty && $('#f-difficulty')) $('#f-difficulty').value = rec.difficulty;
   (rec.categories || []).forEach(c => setCategoryChecked(c, true));
   $('#f-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -688,7 +1158,7 @@ function fillForm(rec) {
 function simpleSortRaw() {
   stopDictation();
   const raw = $('#f-raw').value.trim();
-  if (!raw) { alert('Es wurde noch nichts erzählt.'); return; }
+  if (!raw) { alert(T('Es wurde noch nichts erzählt.')); return; }
   const text = applyVoiceCommands(raw, true);
   const low = text.toLowerCase();
   const find = (words) => {
@@ -697,16 +1167,17 @@ function simpleSortRaw() {
     return { i: best, len };
   };
   const z = find(['zutaten', 'man braucht', 'du brauchst', 'ihr braucht', 'dafür braucht']);
-  const s = find(['zubereitung', 'so geht', 'und dann', 'zuerst', 'als erstes']);
-  const t = find(['tipp', 'tip ', 'hinweis', 'übrigens']);
+  const s = find(['zubereitung', 'so geht', 'zuerst', 'als erstes']);
+  const t = find(['tipp', 'hinweis', 'übrigens']);
   const cut = (a, b) => text.slice(a, b < 0 ? undefined : b).replace(/^[\s:,.-]+/, '').trim();
   const marks = [z, s, t].filter(m => m.i >= 0).map(m => m.i).sort((a, b) => a - b);
   const endOf = (i) => { const n = marks.find(m => m > i); return n === undefined ? -1 : n; };
-
   const rec = {};
   const first = marks.length ? marks[0] : -1;
   const head = first > 0 ? text.slice(0, first) : text.split(/[.\n]/)[0];
-  rec.title = head.replace(/^.*?\brezept\s+(für|von)\s+/i, '').replace(/^(also|so|ja|okay|ok)[,\s]+/i, '').trim().replace(/[.:,!]+$/, '').trim().slice(0, 80);
+  rec.title = head.replace(/^.*?\brezept\s+(für|von)\s+/i, '').replace(/^.*?\bdas sind meine\s+/i, '').replace(/^(also|so|ja|okay|ok)[,\s]+/i, '')
+    .split(/[,.]/)[0].trim().replace(/[.:,!]+$/, '').trim().slice(0, 80);
+  if (rec.title) rec.title = rec.title.charAt(0).toUpperCase() + rec.title.slice(1);
   if (z.i >= 0) rec.ingredients = splitItems(cut(z.i + z.len, endOf(z.i)));
   if (s.i >= 0) rec.steps = splitSteps(cut(s.i + (/(zubereitung|so geht)/.test(low.substr(s.i, 12)) ? s.len : 0), endOf(s.i)));
   if (t.i >= 0) rec.notes = cut(t.i, endOf(t.i));
@@ -714,7 +1185,7 @@ function simpleSortRaw() {
   fillForm(rec);
 }
 function splitItems(s) {
-  return s.split(/\n|,|;|\bund dann\b|\bdann noch\b|\bdazu\b|\s+und\s+(?=\d|ein|eine|etwas|eine?n?\s+prise)/i).map(x => x.trim().replace(/^und\s+/i, '').replace(/[.]$/, '')).filter(Boolean)
+  return s.split(/\n|,|;|\bund dann\b|\bdann noch\b|\bdazu\b|\s+und\s+(?=\d|ein|eine|etwas)/i).map(x => x.trim().replace(/^und\s+/i, '').replace(/[.]$/, '')).filter(Boolean)
     .map(x => x.charAt(0).toUpperCase() + x.slice(1));
 }
 function splitSteps(s) {
@@ -723,42 +1194,123 @@ function splitSteps(s) {
 }
 
 /* =========================================================
-   KI (Claude) – Rezept ordnen & Varianten
+   KI – Gemini (Standard, gratis), Chrome-KI, Claude
    ========================================================= */
-const AI_MODEL = 'claude-opus-5-5';
-let anthropicModule = null;
+const CLAUDE_MODEL = 'claude-opus-5-5';
+const GEMINI_MODEL = 'gemini-flash-latest';
 
-async function getClient() {
-  if (!settings.apiKey) {
-    if (confirm('Für die KI-Funktion wird ein Schlüssel (API-Key) von Anthropic benötigt.\n\nJetzt die Einstellungen öffnen?')) showSettings();
-    return null;
-  }
-  if (!anthropicModule) anthropicModule = await import('https://esm.sh/@anthropic-ai/sdk');
-  const Anthropic = anthropicModule.default;
-  return { Anthropic, client: new Anthropic({ apiKey: settings.apiKey, dangerouslyAllowBrowser: true }) };
+function geminiKey() { return settings.geminiKey || (data && data.shared && data.shared.geminiKey) || ''; }
+function aiLabel() {
+  return { gemini: 'Google Gemini', chrome: 'Chrome-KI', claude: 'Claude (Anthropic)' }[settings.aiProvider] || 'Google Gemini';
+}
+function aiReady() {
+  if (settings.aiProvider === 'chrome') return 'LanguageModel' in window;
+  if (settings.aiProvider === 'claude') return !!settings.apiKey;
+  return !!geminiKey();
 }
 
 const RECIPE_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['title', 'servings', 'time', 'ingredients', 'steps', 'notes', 'categories'],
+  required: ['title', 'servings', 'prepTime', 'cookTime', 'totalTime', 'difficulty', 'ingredients', 'steps', 'notes', 'categories', 'costEstimate', 'caloriesPerServing'],
   properties: {
     title: { type: 'string', description: 'Kurzer, schöner Rezeptname' },
     servings: { type: 'string', description: 'z. B. "4 Personen", leer wenn unbekannt' },
-    time: { type: 'string', description: 'z. B. "1 Stunde", leer wenn unbekannt' },
-    ingredients: { type: 'array', items: { type: 'string' }, description: 'Eine Zutat pro Eintrag, mit Menge vorne' },
-    steps: { type: 'array', items: { type: 'string' }, description: 'Zubereitungsschritte in der richtigen Reihenfolge' },
-    notes: { type: 'string', description: 'Tipps, Herkunft, Hinweise; leer wenn keine' },
-    categories: { type: 'array', items: { type: 'string', enum: CATEGORIES } }
+    prepTime: { type: 'string', description: 'Vorbereitungszeit, z. B. "20 Minuten"' },
+    cookTime: { type: 'string', description: 'Koch-/Back-/Schmorzeit, z. B. "1 Stunde"' },
+    totalTime: { type: 'string', description: 'Gesamtzeit, z. B. "1 Stunde 20 Minuten"' },
+    difficulty: { type: 'string', enum: DIFFICULTIES },
+    ingredients: { type: 'array', items: { type: 'string' }, description: 'Eine Zutat pro Eintrag, Menge vorne' },
+    steps: { type: 'array', items: { type: 'string' }, description: 'Zubereitungsschritte in richtiger Reihenfolge' },
+    notes: { type: 'string', description: 'Tipps, Herkunft, Beilagen; leer wenn keine' },
+    categories: { type: 'array', items: { type: 'string', enum: CATEGORIES } },
+    costEstimate: { type: 'string', description: 'Geschätzte Kosten für alle Portionen in Deutschland, z. B. "ca. 12 €"' },
+    caloriesPerServing: { type: 'string', description: 'Geschätzte Kalorien pro Portion, z. B. "ca. 450 kcal"' }
   }
 };
 
+function aiFail(msg) { const e = new Error(msg); e.userMsg = true; return e; }
+
+async function askAI(system, userText) {
+  try {
+    if (settings.aiProvider === 'chrome') return await askChrome(system, userText);
+    if (settings.aiProvider === 'claude') return await askClaude(system, userText);
+    return await askGemini(system, userText);
+  } catch (e) {
+    if (e.userMsg) alert(e.message);
+    else if (e instanceof SyntaxError) alert(T('Die Antwort der KI konnte nicht gelesen werden. Bitte nochmal versuchen.'));
+    else if (e instanceof TypeError) alert(T('Keine Verbindung zur KI. Bitte Internet prüfen.'));
+    else alert(T('Fehler:') + ' ' + (e && e.message || e));
+    return null;
+  }
+}
+
+function needKey() {
+  if (confirm(T('Für die KI fehlt noch ein Schlüssel. Jetzt die Einstellungen öffnen?'))) view(showSettings);
+  return null;
+}
+
+/* --- Google Gemini (kostenloser Schlüssel) --- */
+async function askGemini(system, userText) {
+  const key = geminiKey(); if (!key) return needKey();
+  const call = (withSchema) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: withSchema ? system : system + '\n\nAntworte NUR mit JSON nach diesem Schema:\n' + JSON.stringify(RECIPE_SCHEMA) }] },
+      contents: [{ role: 'user', parts: [{ text: userText }] }],
+      generationConfig: withSchema ? { responseMimeType: 'application/json', responseJsonSchema: RECIPE_SCHEMA } : { responseMimeType: 'application/json' }
+    })
+  });
+  let res = await call(true);
+  if (res.status === 400) {
+    const t = await res.clone().text();
+    if (/responseJsonSchema|Unknown name|schema/i.test(t) && !/API key|API_KEY/i.test(t)) res = await call(false);
+  }
+  if (!res.ok) {
+    const t = await res.text();
+    if ((res.status === 400 && /API key|API_KEY/i.test(t)) || res.status === 401 || res.status === 403) throw aiFail(T('Der KI-Schlüssel ist ungültig. Bitte in den Einstellungen prüfen.'));
+    if (res.status === 429) throw aiFail(T('Zu viele Anfragen gerade. Bitte in einer Minute nochmal versuchen.'));
+    let msg = t; try { msg = JSON.parse(t).error.message; } catch (e) {}
+    throw aiFail(T('Fehler bei der KI:') + ' ' + msg);
+  }
+  const j = await res.json();
+  const cand = j.candidates && j.candidates[0];
+  if (!cand || cand.finishReason === 'SAFETY' || cand.finishReason === 'PROHIBITED_CONTENT') throw aiFail(T('Die KI hat diese Anfrage abgelehnt. Bitte den Text prüfen oder „Ohne KI aufteilen“ benutzen.'));
+  if (cand.finishReason === 'MAX_TOKENS') throw aiFail(T('Die Antwort der KI war zu lang und wurde abgeschnitten. Bitte nochmal versuchen.'));
+  const txt = ((cand.content && cand.content.parts) || []).map(p => p.text || '').join('');
+  return JSON.parse(txt.replace(/^```(json)?\s*|\s*```$/g, ''));
+}
+
+/* --- Chrome-KI (Gemini Nano im Browser, ohne Schlüssel) --- */
+async function chromeAvailability() {
+  if (!('LanguageModel' in window)) return 'unavailable';
+  try { return await LanguageModel.availability({ expectedInputs: [{ type: 'text', languages: ['de'] }], expectedOutputs: [{ type: 'text', languages: ['de'] }] }); }
+  catch (e) { return 'unavailable'; }
+}
+async function askChrome(system, userText) {
+  const av = await chromeAvailability();
+  if (av === 'unavailable') throw aiFail(T('Die Chrome-KI ist auf diesem Gerät nicht verfügbar (nur Chrome am PC mit genug Leistung). Bitte in den Einstellungen Google Gemini wählen.'));
+  if (av !== 'available') alert(T('Die Chrome-KI wird einmalig heruntergeladen (mehrere GB). Das kann ein paar Minuten dauern …'));
+  const session = await LanguageModel.create({
+    initialPrompts: [{ role: 'system', content: system }],
+    expectedInputs: [{ type: 'text', languages: ['de'] }],
+    expectedOutputs: [{ type: 'text', languages: ['de'] }]
+  });
+  try { return JSON.parse(await session.prompt(userText, { responseConstraint: RECIPE_SCHEMA })); }
+  finally { if (session.destroy) session.destroy(); }
+}
+
+/* --- Claude (Anthropic, kostenpflichtig) --- */
+let anthropicModule = null;
 async function askClaude(system, userText) {
-  const c = await getClient(); if (!c) return null;
-  const { Anthropic, client } = c;
+  if (!settings.apiKey) return needKey();
+  if (!anthropicModule) anthropicModule = await import('https://esm.sh/@anthropic-ai/sdk');
+  const Anthropic = anthropicModule.default;
+  const client = new Anthropic({ apiKey: settings.apiKey, dangerouslyAllowBrowser: true });
   try {
     const resp = await client.beta.messages.create({
-      model: AI_MODEL,
+      model: CLAUDE_MODEL,
       max_tokens: 16000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
@@ -766,19 +1318,17 @@ async function askClaude(system, userText) {
       system,
       messages: [{ role: 'user', content: userText }]
     });
-    if (resp.stop_reason === 'refusal') { alert('Die KI hat diese Anfrage abgelehnt. Bitte den Text prüfen oder „Ohne KI aufteilen“ benutzen.'); return null; }
-    if (resp.stop_reason === 'max_tokens') { alert('Die Antwort der KI war zu lang und wurde abgeschnitten. Bitte nochmal versuchen.'); return null; }
-    const txt = resp.content.filter(b => b.type === 'text').map(b => b.text).join('');
-    return JSON.parse(txt);
+    if (resp.stop_reason === 'refusal') throw aiFail(T('Die KI hat diese Anfrage abgelehnt. Bitte den Text prüfen oder „Ohne KI aufteilen“ benutzen.'));
+    if (resp.stop_reason === 'max_tokens') throw aiFail(T('Die Antwort der KI war zu lang und wurde abgeschnitten. Bitte nochmal versuchen.'));
+    return JSON.parse(resp.content.filter(b => b.type === 'text').map(b => b.text).join(''));
   } catch (e) {
-    if (e instanceof Anthropic.AuthenticationError) alert('Der KI-Schlüssel ist ungültig. Bitte in den Einstellungen prüfen.');
-    else if (e instanceof Anthropic.PermissionDeniedError) alert('Der KI-Schlüssel hat keine Berechtigung (evtl. kein Guthaben im Anthropic-Konto).');
-    else if (e instanceof Anthropic.RateLimitError) alert('Zu viele Anfragen gerade. Bitte in einer Minute nochmal versuchen.');
-    else if (e instanceof Anthropic.APIConnectionError) alert('Keine Verbindung zur KI. Bitte Internet prüfen.');
-    else if (e instanceof Anthropic.APIError) alert('Fehler bei der KI: ' + e.message);
-    else if (e instanceof SyntaxError) alert('Die Antwort der KI konnte nicht gelesen werden. Bitte nochmal versuchen.');
-    else alert('Fehler: ' + (e && e.message || e));
-    return null;
+    if (e.userMsg || e instanceof SyntaxError) throw e;
+    if (e instanceof Anthropic.AuthenticationError) throw aiFail(T('Der KI-Schlüssel ist ungültig. Bitte in den Einstellungen prüfen.'));
+    if (e instanceof Anthropic.PermissionDeniedError) throw aiFail(T('Der KI-Schlüssel hat keine Berechtigung (evtl. kein Guthaben im Konto).'));
+    if (e instanceof Anthropic.RateLimitError) throw aiFail(T('Zu viele Anfragen gerade. Bitte in einer Minute nochmal versuchen.'));
+    if (e instanceof Anthropic.APIConnectionError) throw aiFail(T('Keine Verbindung zur KI. Bitte Internet prüfen.'));
+    if (e instanceof Anthropic.APIError) throw aiFail(T('Fehler bei der KI:') + ' ' + e.message);
+    throw e;
   }
 }
 
@@ -787,17 +1337,21 @@ Mache daraus ein sauberes Rezept auf Deutsch:
 - Übernimm ihre Mengen und ihre Vorgehensweise. Erfinde keine Zutaten oder Schritte dazu; korrigiere nur offensichtliche Erkennungsfehler und übernimm bei Korrekturen die letzte Angabe.
 - Zutaten mit Menge vorne („200 g Zucker“), Zahlen als Ziffern, Einheiten abgekürzt (g, kg, ml, l, EL, TL).
 - Schritte kurz und klar, in der richtigen Reihenfolge, je ein Arbeitsschritt.
-- Persönliche Tipps, Herkunft oder Erinnerungen kommen in notes, in ihrem Ton.
-- Wähle passende Kategorien aus der Liste (z. B. Gerichtsart, vegetarisch/vegan wenn eindeutig). „Normal (Erwachsene)“ nur, wenn es kein spezielles Kinder- oder Diät-Rezept ist.
-- Unbekannte Felder als leeren Text.`;
+- Persönliche Tipps, Beilagen, Herkunft oder Erinnerungen kommen in notes, in ihrem Ton.
+- Vorbereitungs-, Koch- und Gesamtzeit: aus der Erzählung übernehmen, sonst realistisch schätzen.
+- Schwierigkeit: leicht, mittel oder schwer.
+- costEstimate: grobe Schätzung der Zutatenkosten für alle Portionen in Deutschland (Supermarktpreise), mit „ca.“.
+- caloriesPerServing: grobe Schätzung pro Portion, mit „ca.“.
+- Wähle passende Kategorien aus der Liste (Gerichtsart, vegetarisch/vegan nur wenn eindeutig). „Normal (Erwachsene)“, wenn es kein spezielles Kinder- oder Diät-Rezept ist.
+- Unbekannte Textfelder als leeren Text.`;
 
 async function aiSortRaw() {
   stopDictation();
   const raw = $('#f-raw').value.trim();
-  if (!raw) { alert('Es wurde noch nichts erzählt.'); return; }
+  if (!raw) { alert(T('Es wurde noch nichts erzählt.')); return; }
   const btn = $('#btn-ai-sort'); const old = btn.innerHTML;
-  btn.disabled = true; btn.innerHTML = '<span class="busy"></span> KI ordnet …';
-  const rec = await askClaude(SORT_SYSTEM, 'Mitschrift:\n\n' + raw);
+  btn.disabled = true; btn.innerHTML = `<span class="busy"></span> ${T('KI ordnet …')}`;
+  const rec = await askAI(SORT_SYSTEM, 'Mitschrift:\n\n' + raw);
   btn.disabled = false; btn.innerHTML = old;
   if (rec) fillForm(rec);
 }
@@ -812,13 +1366,13 @@ function aiVariantDialog(id) {
   const bg = document.createElement('div');
   bg.className = 'modal-bg';
   bg.innerHTML = `<div class="modal">
-    <h3>✨ KI-Variante von „${esc(r.title)}“</h3>
-    <div class="hint">Was soll anders sein? (mehrere möglich)</div>
-    <div class="catbox" id="vgoals">${VARIANT_GOALS.map(g => catLabel(g, false)).join('')}</div>
-    <input type="text" id="vextra" placeholder="Eigener Wunsch, z. B. „ohne Pilze, Kinder mögen keine“">
+    <h3>${T('✨ KI-Variante von')} „${esc(r.title)}“</h3>
+    <div class="hint">${T('Was soll anders sein? (mehrere möglich)')} · ✨ ${esc(aiLabel())}</div>
+    <div class="catbox" id="vgoals">${VARIANT_GOALS.map(g => `<label><input type="checkbox" value="${esc(g)}">${esc(T(g))}</label>`).join('')}</div>
+    <input type="text" id="vextra" placeholder="${esc(T('Eigener Wunsch, z. B. „ohne Pilze, Kinder mögen keine“'))}">
     <div class="actions">
-      <button class="ai" id="vgo">Variante erstellen</button>
-      <button class="light" id="vcancel">Abbrechen</button>
+      <button class="ai" id="vgo">${T('Variante erstellen')}</button>
+      <button class="light" id="vcancel">${T('Abbrechen')}</button>
     </div>
   </div>`;
   document.body.appendChild(bg);
@@ -828,18 +1382,19 @@ function aiVariantDialog(id) {
   bg.querySelector('#vgo').onclick = async () => {
     const goals = [...bg.querySelectorAll('#vgoals input:checked')].map(i => i.value);
     const extra = bg.querySelector('#vextra').value.trim();
-    if (!goals.length && !extra) { alert('Bitte mindestens einen Wunsch auswählen.'); return; }
+    if (!goals.length && !extra) { alert(T('Bitte mindestens einen Wunsch auswählen.')); return; }
     const btn = bg.querySelector('#vgo');
-    btn.disabled = true; btn.innerHTML = '<span class="busy"></span> KI schreibt um …';
-    const prompt = `Originalrezept:\nName: ${r.title}\nPortionen: ${r.servings || '-'}\nZeit: ${r.time || '-'}\nZutaten:\n${r.ingredients}\nZubereitung:\n${r.steps}\nNotizen: ${r.notes || '-'}\n\nGewünschte Abwandlung: ${goals.join(', ')}${extra ? '. Zusätzlich: ' + extra : ''}`;
-    const rec = await askClaude(`Du wandelst Familienrezepte ab. Behalte Charakter und Geschmack des Originals so weit wie möglich und ändere nur, was für die gewünschte Abwandlung nötig ist. Bei Kindern: mild, wenig Salz, kein Alkohol, keine ganzen Nüsse für Kleinkinder, kein Honig unter 1 Jahr. Bei koscher: kein Schwein/Meeresfrüchte, Fleisch und Milch nicht mischen. Schreibe in notes kurz, was gegenüber dem Original geändert wurde. Der Titel soll die Variante erkennen lassen (z. B. „… für Kinder“). Zutaten mit Menge vorne, Schritte kurz. Antworte auf Deutsch.`, prompt);
-    if (!rec) { btn.disabled = false; btn.textContent = 'Variante erstellen'; return; }
+    btn.disabled = true; btn.innerHTML = `<span class="busy"></span> ${T('KI schreibt um …')}`;
+    const prompt = `Originalrezept:\nName: ${r.title}\nPortionen: ${r.servings || '-'}\nZeiten: Vorbereitung ${r.prepTime || '-'}, Kochen ${r.cookTime || '-'}, gesamt ${r.time || '-'}\nZutaten:\n${r.ingredients}\nZubereitung:\n${r.steps}\nNotizen: ${r.notes || '-'}\n\nGewünschte Abwandlung: ${goals.join(', ')}${extra ? '. Zusätzlich: ' + extra : ''}`;
+    const rec = await askAI(`Du wandelst Familienrezepte ab. Behalte Charakter und Geschmack des Originals so weit wie möglich und ändere nur, was für die gewünschte Abwandlung nötig ist. Bei Kindern: mild, wenig Salz, kein Alkohol (z. B. Wein durch Traubensaft oder Brühe ersetzen), keine ganzen Nüsse für Kleinkinder, kein Honig unter 1 Jahr. Bei koscher: kein Schwein, keine Meeresfrüchte, Fleisch und Milch nicht mischen (z. B. Butter durch Öl ersetzen, wenn Fleisch dabei ist), koschere Zutaten verwenden. Schreibe in notes kurz, was gegenüber dem Original geändert wurde. Der Titel soll die Variante erkennen lassen (z. B. „… für Kinder“, „… koscher“). Zutaten mit Menge vorne, Schritte kurz. Schätze Zeiten, Schwierigkeit, Kosten (ca. €) und Kalorien pro Portion neu. Antworte auf Deutsch.`, prompt);
+    if (!rec) { btn.disabled = false; btn.textContent = T('Variante erstellen'); return; }
     bg.remove();
     showForm(null, {
       id: '', title: rec.title, author: localStorage.getItem('gisela-last-author') || r.author || '',
-      servings: rec.servings, time: rec.time,
+      servings: rec.servings, prepTime: rec.prepTime, cookTime: rec.cookTime, time: rec.totalTime, difficulty: rec.difficulty,
+      cost: rec.costEstimate, calories: rec.caloriesPerServing,
       ingredients: (rec.ingredients || []).join('\n'), steps: (rec.steps || []).join('\n'), notes: rec.notes,
-      categories: rec.categories || [], variantOf: r.id
+      categories: rec.categories || [], variantOf: r.id, reports: [], photo: ''
     });
   };
 }
@@ -851,12 +1406,9 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const speechSupported = !!SR;
 let rec = null, recKey = null, recWanted = false;
 
-// gesprochene Befehle → Zeichen
 function applyVoiceCommands(text, multiline) {
   let t = ' ' + text + ' ';
-  if (multiline) {
-    t = t.replace(/\s*\b(neue Zeile|nächste Zeile|neuer Absatz|nächster Schritt|nächste Zutat)\b\s*/gi, '\n');
-  }
+  if (multiline) t = t.replace(/\s*\b(neue Zeile|nächste Zeile|neuer Absatz|nächster Schritt|nächste Zutat)\b\s*/gi, '\n');
   t = t.replace(/\s*\bKomma\b/gi, ',')
        .replace(/\s*\b(Punkt Ende|Satzende)\b/gi, '.')
        .replace(/\s*\bFragezeichen\b/gi, '?')
@@ -868,7 +1420,6 @@ function applyVoiceCommands(text, multiline) {
 function appendText(key, text) {
   const el = $('#f-' + key); if (!el) return;
   const multiline = el.tagName === 'TEXTAREA';
-  // Beim freien Erzählen den Text roh lassen (die KI/Aufteilung kümmert sich darum)
   let add = key === 'raw' ? text.trim() : applyVoiceCommands(text, multiline);
   if (!add) return;
   if (multiline && add.startsWith('\n')) add = add.slice(1);
@@ -889,12 +1440,10 @@ function toggleDictation(key) {
   recKey = key; recWanted = true;
   startRec();
 }
-
 function micLabel(key, on) {
-  if (key === 'raw') return on ? '⏹ Fertig erzählt' : '🎤 Erzählen starten';
-  return on ? '⏹ Stopp' : '🎤 Diktieren';
+  if (key === 'raw') return on ? T('⏹ Fertig erzählt') : T('🎤 Erzählen starten');
+  return on ? T('⏹ Stopp') : T('🎤 Diktieren');
 }
-
 function startRec() {
   rec = new SR();
   rec.lang = 'de-DE';
@@ -903,7 +1452,6 @@ function startRec() {
   const key = recKey;
   const btn = $('#mic-' + key);
   if (btn) { btn.classList.add('rec'); btn.textContent = micLabel(key, true); }
-
   rec.onresult = (e) => {
     let interim = '';
     for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -911,33 +1459,25 @@ function startRec() {
       if (res.isFinal) appendText(key, res[0].transcript);
       else interim += res[0].transcript;
     }
-    const iel = $('#interim-' + key); if (iel) iel.textContent = interim ? '… ' + interim : 'Ich höre zu …';
+    const iel = $('#interim-' + key); if (iel) iel.textContent = interim ? '… ' + interim : T('Ich höre zu …');
   };
   rec.onerror = (e) => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-      recWanted = false;
-      alert('Das Mikrofon ist nicht freigegeben. Bitte oben in der Adresszeile auf das Mikrofon-Symbol klicken und „Zulassen“ wählen.');
-    } else if (e.error === 'network') {
-      recWanted = false;
-      alert('Für die Spracherkennung wird eine Internetverbindung benötigt.');
-    }
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { recWanted = false; alert(T('Das Mikrofon ist nicht freigegeben. Bitte oben in der Adresszeile auf das Mikrofon-Symbol klicken und „Zulassen“ wählen.')); }
+    else if (e.error === 'network') { recWanted = false; alert(T('Für die Spracherkennung wird eine Internetverbindung benötigt.')); }
   };
   rec.onend = () => {
-    // Chrome beendet nach Pausen automatisch – dann weiter zuhören, solange gewünscht
     if (recWanted && recKey === key && $('#f-' + key)) { try { startRec(); return; } catch (e) {} }
     resetMic(key);
   };
-  try { rec.start(); const iel = $('#interim-' + key); if (iel) iel.textContent = 'Ich höre zu …'; }
+  try { rec.start(); const iel = $('#interim-' + key); if (iel) iel.textContent = T('Ich höre zu …'); }
   catch (e) { resetMic(key); }
 }
-
 function resetMic(key) {
   const btn = $('#mic-' + key);
   if (btn) { btn.classList.remove('rec'); btn.textContent = micLabel(key, false); }
   const iel = $('#interim-' + key); if (iel) iel.textContent = '';
   if (recKey === key) { rec = null; recKey = null; }
 }
-
 function stopDictation() {
   recWanted = false;
   if (rec) { const k = recKey; try { rec.stop(); } catch (e) {} resetMic(k); }
@@ -951,10 +1491,9 @@ function printRecipes(ids) {
   $('#printArea').innerHTML = list.map(r => `<section class="p-recipe">${recipeBody(r, true)}</section>`).join('');
   window.print();
 }
-
 function printCollection() {
   const list = filteredRecipes();
-  if (!list.length) { alert('Keine Rezepte zum Drucken.'); return; }
+  if (!list.length) { alert(T('Keine Rezepte zum Drucken.')); return; }
   const groups = {};
   list.forEach(r => { const g = (r.categories && r.categories[0]) || 'Ohne Kategorie'; (groups[g] = groups[g] || []).push(r); });
   const order = Object.keys(groups).sort((a, b) => {
@@ -962,117 +1501,316 @@ function printCollection() {
     return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || a.localeCompare(b, 'de');
   });
   const ordered = order.flatMap(g => groups[g]);
-  let n = 0;
-  const pageNo = {}; ordered.forEach(r => pageNo[r.id] = ++n);
-  const sub = filter.cats.length ? filter.cats.join(', ') : 'Alle Rezepte';
+  let n = 0; const no = {}; ordered.forEach(r => no[r.id] = ++n);
+  const sub = filter.cats.length ? filter.cats.map(T).join(', ') : T('Alle Rezepte');
   $('#printArea').innerHTML = `
     <div class="p-cover">
-      <h1>${esc(APP.name)}</h1>
-      <p style="font-size:14pt">${esc(sub)}</p>
-      <p style="color:#777">${list.length} Rezepte · Stand ${new Date().toLocaleDateString('de-DE')}</p>
+      <h1>📜 GISELA Codex</h1>
+      <p style="font-style:italic;font-size:14pt;margin-top:0">Atlas Culinarius</p>
+      <div>${ACRO.map(([w, de, en]) => `<span class="pa"><span><b>${w[0]}</b>${w.slice(1)}</span><small>${LANG === 'en' ? en : de}</small></span>`).join('')}</div>
+      <p style="font-size:14pt;margin-top:30px">${esc(sub)}</p>
+      <p style="color:#777">${list.length} ${T('Rezepte')} · ${T('Stand')} ${fmtDate(Date.now())}</p>
     </div>
     <div class="p-toc">
-      <h2>Inhalt</h2>
-      ${order.map(g => `<h3>${esc(g)}</h3><ul>${groups[g].map(r => `<li>${pageNo[r.id]}. ${esc(r.title)}</li>`).join('')}</ul>`).join('')}
+      <h2>${T('Inhalt')}</h2>
+      ${order.map(g => `<h3>${esc(T(g))}</h3><ul>${groups[g].map(r => `<li>${no[r.id]}. ${esc(r.title)}</li>`).join('')}</ul>`).join('')}
     </div>
-    ${ordered.map(r => `<section class="p-recipe"><div class="p-meta">Nr. ${pageNo[r.id]}</div>${recipeBody(r, true)}</section>`).join('')}`;
+    ${ordered.map(r => `<section class="p-recipe"><div class="p-meta">${T('Nr.')} ${no[r.id]}</div>${recipeBody(r, true)}</section>`).join('')}`;
   window.print();
 }
 
 /* =========================================================
-   Sicherung (Export / Import)
+   Sicherung (Datei) & Zusammenführen
    ========================================================= */
 function exportData() {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const out = { format: 'gisela-codex', v: 2, exported: Date.now(), recipes: data.recipes, authors: data.authors };
+  const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Rezepte-Sicherung-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.download = 'GISELA-Codex-Sicherung-' + new Date().toISOString().slice(0, 10) + '.json';
   a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function mergeReports(a = [], b = []) {
+  const m = new Map(); a.concat(b).forEach(p => { const o = m.get(p.id); if (!o || (p.deleted && !o.deleted)) m.set(p.id, p); });
+  return [...m.values()];
+}
+/* Führt fremde Rezepte in die eigenen ein; neuere Änderung gewinnt, Kochberichte werden zusammengelegt. */
+function mergeData(remote) {
+  let changed = 0;
+  const map = new Map(data.recipes.map(r => [r.id, r]));
+  for (const r of remote.recipes || []) {
+    if (!r || !r.id) continue;
+    const l = map.get(r.id);
+    if (!l) { data.recipes.push(r); map.set(r.id, r); changed++; continue; }
+    const lu = l.updated || l.created || 0, ru = r.updated || r.created || 0;
+    const reps = mergeReports(l.reports, r.reports);
+    if (ru > lu) {
+      Object.keys(l).forEach(k => delete l[k]); Object.assign(l, r);
+      if (!l.deleted) l.reports = reps;
+      changed++;
+    } else if (!l.deleted && reps.length !== (l.reports || []).length) { l.reports = reps; changed++; }
+  }
+  (remote.authors || []).forEach(a => { if (a && !data.authors.includes(a)) data.authors.push(a); });
+  if (remote.shared) data.shared = Object.assign({}, data.shared, remote.shared);
+  return changed;
 }
 
 function importData(input) {
   const file = input.files[0]; if (!file) return;
   const reader = new FileReader();
-  reader.onload = () => {
+  reader.onload = async () => {
     try {
       const d = JSON.parse(reader.result);
       if (!d || !Array.isArray(d.recipes)) throw new Error();
-      if (!confirm(`${d.recipes.length} Rezepte in der Datei gefunden.\n\nZu den vorhandenen Rezepten hinzufügen?`)) return;
-      const have = new Set(data.recipes.map(r => r.id));
-      let added = 0;
-      d.recipes.forEach(r => { if (r && r.id && r.title && !have.has(r.id)) { data.recipes.push(r); added++; } });
-      (d.authors || []).forEach(a => { if (!data.authors.includes(a)) data.authors.push(a); });
-      saveData(); showList();
-      alert(added + ' Rezepte hinzugefügt.');
-    } catch (e) { alert('Die Datei konnte nicht gelesen werden.'); }
+      if (!confirm(`${d.recipes.filter(r => !r.deleted).length} ${T('Rezepte in der Datei gefunden.')}\n\n${T('Zu den vorhandenen Rezepten hinzufügen?')}`)) return;
+      const n = mergeData(d);
+      await saveData(); showList();
+      alert(n + ' ' + T('Rezepte hinzugefügt bzw. aktualisiert.'));
+    } catch (e) { alert(T('Die Datei konnte nicht gelesen werden.')); }
     input.value = '';
   };
   reader.readAsText(file);
 }
 
 /* =========================================================
-   Einstellungen
+   Familien-Sammlung: verschlüsselt (AES-256-GCM) auf GitHub
    ========================================================= */
-function showSettings() {
+const te = new TextEncoder(), td = new TextDecoder();
+function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+function unb64(s) { const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+async function famKey(pass, salt) {
+  const base = await crypto.subtle.importKey('raw', te.encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function famEncrypt(obj, pass) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await famKey(pass, salt);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(JSON.stringify(obj))));
+  return { format: 'gisela-codex-familie', v: 1, salt: b64(salt), iv: b64(iv), data: b64(ct) };
+}
+async function famDecrypt(file, pass) {
+  const key = await famKey(pass, unb64(file.salt));
+  try { return JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(file.iv) }, key, unb64(file.data)))); }
+  catch (e) { throw aiFail(T('Falsches Familien-Passwort.')); }
+}
+
+/* Für alle: Sammlung von der Webseite laden und einmischen */
+async function famPull(silent) {
+  if (!settings.famPass) return 0;
+  const res = await fetch(FAM_FILE + '?t=' + Date.now(), { cache: 'no-store' });
+  if (res.status === 404) { if (!silent) alert(T('Es gibt noch keine Familien-Sammlung online. Der Verwalter muss sie zuerst hochladen.')); return 0; }
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const remote = await famDecrypt(await res.json(), settings.famPass);
+  const n = mergeData(remote);
+  settings.famLast = Date.now(); saveSettings();
+  await saveData();
+  return n;
+}
+
+/* Für den Verwalter: zusammenführen und über die GitHub-Schnittstelle hochladen */
+async function famPush() {
+  const tok = settings.ghToken;
+  const api = `https://api.github.com/repos/${GH_REPO}/contents/${FAM_FILE}`;
+  const h = { Authorization: 'Bearer ' + tok, 'X-GitHub-Api-Version': '2022-11-28' };
+  let sha = null;
+  const meta = await fetch(api + '?ref=main&t=' + Date.now(), { headers: { ...h, Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+  if (meta.status === 401 || meta.status === 403) throw aiFail(T('Der GitHub-Schlüssel ist ungültig oder hat keine Schreibrechte.'));
+  if (meta.ok) {
+    sha = (await meta.json()).sha;
+    const raw = await fetch(api + '?ref=main&t=' + Date.now(), { headers: { ...h, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    let remote;
+    try { remote = await famDecrypt(await raw.json(), settings.famPass); }
+    catch (e) { throw aiFail(T('Das Familien-Passwort passt nicht zur Sammlung online. Mit falschem Passwort wird nicht hochgeladen.')); }
+    mergeData(remote);
+  } else if (meta.status === 404) {
+    if (!confirm(T('Neues Familien-Passwort festlegen? Es gibt noch keine Sammlung online – das eingegebene Passwort wird ab jetzt für alle gelten.'))) return false;
+  } else throw new Error('GitHub HTTP ' + meta.status);
+
+  const shared = Object.assign({}, data.shared);
+  if (settings.shareKey && settings.geminiKey) shared.geminiKey = settings.geminiKey;
+  if (!settings.shareKey) delete shared.geminiKey;
+  const payload = {
+    format: 'gisela-codex', v: 2, updated: Date.now(),
+    recipes: data.recipes.filter(r => !String(r.id).startsWith('beispiel')),
+    authors: data.authors, shared
+  };
+  const file = await famEncrypt(payload, settings.famPass);
+  const put = await fetch(api, {
+    method: 'PUT', headers: { ...h, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: 'Familien-Sammlung aktualisiert (' + new Date().toLocaleString('de-DE') + ')', content: btoa(JSON.stringify(file)), branch: 'main', ...(sha ? { sha } : {}) })
+  });
+  if (put.status === 401 || put.status === 403 || put.status === 404) throw aiFail(T('Der GitHub-Schlüssel ist ungültig oder hat keine Schreibrechte.'));
+  if (!put.ok) throw new Error('GitHub HTTP ' + put.status + ' ' + (await put.text()).slice(0, 200));
+  data.shared = shared;
+  settings.famLast = Date.now(); saveSettings();
+  await saveData();
+  return true;
+}
+
+function showFamily() {
+  currentView = showFamily;
   stopDictation();
+  const n = live().filter(r => !String(r.id).startsWith('beispiel')).length;
   $('#app').innerHTML = `
     <div class="panel">
-      <h3>🎨 Aussehen</h3>
-      <div class="themes">
-        ${THEMES.map(t => `<button class="theme-card ${settings.theme === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
-          <div class="sw">${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}</div>
-          <div class="nm">${esc(t.name)}</div>
-        </button>`).join('')}
-      </div>
-      <div class="hint" style="margin-top:8px">Die Auswahl gilt nur für dieses Gerät – Gisela kann „Große Schrift“ nehmen, du „Argos“.</div>
-    </div>
-
-    <div class="panel">
-      <h3>✨ KI-Schlüssel (für „Mit KI ordnen“ und „KI-Variante“)</h3>
-      <p class="hint" style="margin-top:0">Die KI (Claude von Anthropic) macht aus dem frei Erzählten ein ordentliches Rezept und kann Varianten vorschlagen. Dafür braucht man einen eigenen Schlüssel von <b>console.anthropic.com</b> (Konto anlegen → Guthaben aufladen → „API Keys“ → Schlüssel erstellen). Kosten: grob 1–5 Cent pro Rezept.</p>
-      <p class="hint">Der Schlüssel wird <b>nur auf diesem Gerät</b> gespeichert und direkt an Anthropic geschickt – nicht auf GitHub, nirgendwo sonst.</p>
-      <input type="password" id="apikey" placeholder="sk-ant-…" value="${esc(settings.apiKey)}" autocomplete="off">
+      <h3>${T('👪 Familien-Sammlung (online)')}</h3>
+      <p><b>${T('So funktioniert’s')}:</b> ${T('Alle Rezepte der Familie liegen verschlüsselt auf GitHub. Wer das Familien-Passwort kennt, sieht sie auf jedem Gerät – auch der Bruder in den USA. Ohne Passwort sieht niemand etwas.')}</p>
+      <p class="hint">${T('Neue Rezepte, Fotos und Kochberichte schickt jeder als „💾 Sicherung“ an den Verwalter (z. B. per WhatsApp). Der lädt sie mit „📂 Sicherung laden“ und tippt auf „⬆ Hochladen“ – fertig, alle haben sie beim nächsten Öffnen.')}</p>
+      <label class="field">${T('Familien-Passwort')}</label>
+      <input type="password" id="fam-pass" value="${esc(settings.famPass)}" autocomplete="off">
       <div class="actions" style="margin-top:10px">
-        <button onclick="saveKey()">Schlüssel speichern</button>
-        ${settings.apiKey ? `<button class="danger" onclick="settings.apiKey='';saveSettings();showSettings()">Schlüssel entfernen</button>` : ''}
+        <button id="fam-pull">${settings.famLast ? T('Jetzt aktualisieren') : T('Verbinden & laden')}</button>
+        ${settings.famPass ? `<button class="light" onclick="settings.famPass='';settings.famLast=0;saveSettings();showFamily()">${T('Trennen')}</button>` : ''}
       </div>
+      <p class="hint" id="fam-status">${settings.famLast ? `<span class="ok">✓</span> ${T('Verbunden. Zuletzt geladen:')} ${fmtDateTime(settings.famLast)} · ${n} ${T('Rezepte in der Sammlung')}` : T('Noch nicht verbunden.')}</p>
     </div>
 
-    <div class="panel">
-      <h3>📜 Programmname</h3>
-      <p class="hint" style="margin-top:0">Warum „GISELA Codex“? Bedeutung der Buchstaben und alle anderen Namensvorschläge.</p>
-      <button class="light" onclick="showNames()">Programmname ansehen</button>
-    </div>
+    <details class="panel" ${settings.ghToken ? 'open' : ''}>
+      <summary style="cursor:pointer;font-weight:600;color:var(--title)">${T('🔑 Für den Verwalter (Hochladen)')}</summary>
+      <p class="hint">${T('Zum Hochladen braucht es einen GitHub-Schlüssel (Fine-grained token) nur für das Projekt „GISELA-Codex“ mit dem Recht „Contents: Read and write“. Er bleibt nur auf diesem Gerät.')}
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></p>
+      <label class="field">${T('GitHub-Schlüssel')}</label>
+      <input type="password" id="gh-token" value="${esc(settings.ghToken)}" placeholder="github_pat_…" autocomplete="off">
+      <label style="display:flex;gap:8px;margin-top:10px;align-items:flex-start"><input type="checkbox" id="share-key" ${settings.shareKey ? 'checked' : ''} style="margin-top:6px">
+        <span>${T('Gemini-Schlüssel mit der Familie teilen (verschlüsselt) – dann muss sonst niemand einen eintragen')}</span></label>
+      <div class="actions" style="margin-top:12px">
+        <button class="ai" id="fam-push">${T('⬆ Alles in die Familien-Sammlung hochladen')}</button>
+      </div>
+      <p class="hint" id="push-status"></p>
+    </details>
+    <button class="light" onclick="showList()">${T('← Zur Rezeptsammlung')}</button>`;
 
-    <button class="light" onclick="showList()">← Zur Rezeptsammlung</button>`;
-}
-function setTheme(id) { settings.theme = id; saveSettings(); applyTheme(); showSettings(); }
-function saveKey() {
-  settings.apiKey = $('#apikey').value.trim();
-  saveSettings();
-  alert(settings.apiKey ? 'Schlüssel gespeichert.' : 'Kein Schlüssel eingetragen.');
-  showSettings();
+  $('#fam-pull').onclick = async () => {
+    settings.famPass = $('#fam-pass').value; saveSettings();
+    if (!settings.famPass) { alert(T('Bitte zuerst das Familien-Passwort eintragen.')); return; }
+    const b = $('#fam-pull'); b.disabled = true; b.innerHTML = '<span class="busy"></span>';
+    try { const k = await famPull(false); if (settings.famLast) alert(k + ' ' + T('neue/aktualisierte Rezepte aus der Familien-Sammlung übernommen.')); }
+    catch (e) { alert(e.userMsg ? e.message : T('Fehler:') + ' ' + e.message); if (e.userMsg) { settings.famLast = 0; saveSettings(); } }
+    showFamily();
+  };
+  $('#fam-push').onclick = async () => {
+    settings.famPass = $('#fam-pass').value; settings.ghToken = $('#gh-token').value.trim(); settings.shareKey = $('#share-key').checked; saveSettings();
+    if (!settings.famPass) { alert(T('Bitte zuerst das Familien-Passwort eintragen.')); return; }
+    if (!settings.ghToken) { alert(T('Bitte den GitHub-Schlüssel eintragen.')); return; }
+    const b = $('#fam-push'); b.disabled = true; b.innerHTML = `<span class="busy"></span> ${T('Lädt hoch …')}`;
+    try { if (await famPush()) { showFamily(); $('#push-status').innerHTML = `<span class="ok">${T('Hochgeladen ✓ – in 1–2 Minuten für alle sichtbar.')}</span>`; return; } }
+    catch (e) { alert(e.userMsg ? e.message : T('Fehler:') + ' ' + e.message); }
+    showFamily();
+  };
 }
 
 /* =========================================================
-   Programmname (wie Reiter beim ARGOS-Tracker)
+   Einstellungen
+   ========================================================= */
+function showSettings() {
+  currentView = showSettings;
+  stopDictation();
+  const prov = settings.aiProvider;
+  const famKeyOnly = !settings.geminiKey && data.shared && data.shared.geminiKey;
+  $('#app').innerHTML = `
+    <div class="panel">
+      <h3>${T('🎨 Aussehen')}</h3>
+      <div class="themes">
+        ${THEMES.map(t => `<button class="theme-card ${settings.theme === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
+          <div class="sw">${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}</div>
+          <div class="nm">${esc(T(t.name))}</div>
+        </button>`).join('')}
+      </div>
+      <div class="hint" style="margin-top:8px">${T('Die Auswahl gilt nur für dieses Gerät – Gisela kann „Große Schrift“ nehmen, du „Argos“.')}</div>
+    </div>
+
+    <div class="panel">
+      <h3>${T('✨ Welche KI ordnet die Rezepte?')}</h3>
+      <label class="radio ${prov === 'gemini' ? 'on' : ''}"><input type="radio" name="prov" value="gemini" ${prov === 'gemini' ? 'checked' : ''}>
+        <div><b>${T('Google Gemini – kostenlos')}</b><div class="hint">${T('Empfohlen. Braucht einen kostenlosen Schlüssel von aistudio.google.com (mit Google-Konto anmelden → „Get API key“). Kein Guthaben nötig. Hinweis: Google darf kostenlose Anfragen zur Verbesserung nutzen – Rezepte sind dafür unkritisch.')}
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></div></div></label>
+      <label class="radio ${prov === 'chrome' ? 'on' : ''}"><input type="radio" name="prov" value="chrome" ${prov === 'chrome' ? 'checked' : ''}>
+        <div><b>${T('Chrome-KI – kostenlos, ohne Schlüssel')}</b><div class="hint">${T('Läuft direkt im Chrome-Browser am PC, ganz ohne Schlüssel und Internet-Kosten. Nur Windows/Mac mit starkem PC (16 GB RAM oder gute Grafikkarte, 22 GB frei), nicht am Handy. Etwas schwächer.')}
+          <br><button type="button" class="light small" style="margin-top:6px" onclick="checkChrome()">${T('Verfügbarkeit prüfen')}</button> <span id="chrome-av"></span></div></div></label>
+      <label class="radio ${prov === 'claude' ? 'on' : ''}"><input type="radio" name="prov" value="claude" ${prov === 'claude' ? 'checked' : ''}>
+        <div><b>${T('Claude (Anthropic) – beste Qualität, kostet')}</b><div class="hint">${T('Schlüssel von console.anthropic.com, Guthaben nötig (ca. 1–5 Cent pro Rezept).')}</div></div></label>
+
+      <label class="field">${T('Gemini-Schlüssel')} ${famKeyOnly ? `<span class="hint ok">${T('Kommt aus der Familien-Sammlung ✓')}</span>` : ''}</label>
+      <input type="password" id="gemini-key" placeholder="AIza…" value="${esc(settings.geminiKey)}" autocomplete="off">
+      <label class="field">${T('Claude-Schlüssel')}</label>
+      <input type="password" id="apikey" placeholder="sk-ant-…" value="${esc(settings.apiKey)}" autocomplete="off">
+      <p class="hint">${T('Schlüssel werden nur auf diesem Gerät gespeichert und direkt an Google bzw. Anthropic geschickt.')}</p>
+      <button onclick="saveKeys()">${T('Schlüssel speichern')}</button>
+    </div>
+
+    <div class="panel">
+      <h3>${T('👪 Familien-Sammlung')}</h3>
+      <button class="light" onclick="view(showFamily)">${T('👪 Familien-Sammlung')}</button>
+    </div>
+
+    <div class="panel">
+      <h3>${T('📜 Programmname')}</h3>
+      <p class="hint" style="margin-top:0">${T('Warum „GISELA Codex“? Bedeutung der Buchstaben und alle anderen Namensvorschläge.')}</p>
+      <button class="light" onclick="view(showNames)">${T('Programmname ansehen')}</button>
+      <button class="light" onclick="view(showPlanned)">${T('🗺 Geplant')}</button>
+    </div>
+
+    <button class="light" onclick="showList()">${T('← Zur Rezeptsammlung')}</button>`;
+  document.querySelectorAll('input[name=prov]').forEach(i => i.onchange = () => {
+    settings.aiProvider = i.value; saveSettings();
+    document.querySelectorAll('.radio').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+  });
+}
+async function checkChrome() {
+  const av = await chromeAvailability();
+  $('#chrome-av').textContent = av === 'available' ? T('Chrome-KI: verfügbar ✓') : av === 'unavailable' ? T('Chrome-KI: nicht verfügbar auf diesem Gerät') : T('Chrome-KI: wird beim ersten Benutzen heruntergeladen');
+}
+function saveKeys() {
+  settings.geminiKey = $('#gemini-key').value.trim();
+  settings.apiKey = $('#apikey').value.trim();
+  saveSettings();
+  alert(T('Schlüssel gespeichert.'));
+}
+
+/* =========================================================
+   Programmname & Geplant
    ========================================================= */
 function showNames() {
+  currentView = showNames;
   stopDictation();
+  const en = LANG === 'en';
   const card = k => `<div class="namecard ${k.gewaehlt ? 'sel' : ''}">
-    <h3>${esc(k.name)} ${k.gewaehlt ? '<span class="pill">gewählt</span>' : ''}</h3>
-    <div class="acr">${k.woerter.map(([w, sp, de]) => `<span><b>${esc(w[0])}</b>${esc(w.slice(1))} <span class="meta">(${esc(sp)}: ${esc(de)})</span></span>`).join('')}</div>
-    <div class="meta">${esc(k.bedeutung || '')}</div></div>`;
+    <h3>${esc(k.name)} ${k.gewaehlt ? `<span class="pill">${T('gewählt')}</span>` : ''}</h3>
+    <div class="nacro">${k.woerter.map(([w, sp, de, enw]) => `<span><b>${esc(w[0])}</b>${esc(w.slice(1))} <span class="meta">(${esc(T(sp))}: ${esc(en ? enw : de)})</span></span>`).join('')}</div>
+    <div class="meta">${esc(en ? k.bedeutung_en : k.bedeutung)}</div></div>`;
   $('#app').innerHTML = `
-    <h2 style="margin-top:0">Programmname</h2>
-    <p class="hint">${esc(NAMES.hinweis)}</p>
+    <h2 style="margin-top:0">${T('Programmname')}</h2>
+    <p class="hint">${esc(en ? NAMES.hinweis_en : NAMES.hinweis)}</p>
     ${NAMES.kuerzel.map(card).join('')}
-    <h3 style="margin-top:22px;color:var(--title)">Frühere Vorschläge (ohne Kürzel)</h3>
-    <table class="ptable"><tr><th>Name</th><th>Übersetzung</th></tr>
-      ${NAMES.weitere.map(([n, u]) => `<tr><td>${esc(n)}</td><td>${esc(u)}</td></tr>`).join('')}
+    <h3 style="margin-top:22px;color:var(--title)">${T('Frühere Vorschläge (ohne Kürzel)')}</h3>
+    <table class="ptable"><tr><th>${T('Name')}</th><th>${T('Übersetzung')}</th></tr>
+      ${NAMES.weitere.map(([n, de, enx]) => `<tr><td>${esc(n)}</td><td>${esc(en ? enx : de)}</td></tr>`).join('')}
     </table>
-    <div class="actions"><button class="light" onclick="showList()">← Zur Rezeptsammlung</button></div>`;
+    <div class="actions"><button class="light" onclick="showList()">${T('← Zur Rezeptsammlung')}</button></div>`;
+  window.scrollTo(0, 0);
+}
+
+let planSort = { col: null, dir: 1 };
+function sortPlan(c) { planSort = { col: c, dir: planSort.col === c ? -planSort.dir : 1 }; showPlanned(); }
+function showPlanned() {
+  currentView = showPlanned;
+  stopDictation();
+  const en = LANG === 'en';
+  const cols = ['bereich', 'funktion', 'beschreibung', 'status', 'idee'];
+  const heads = { bereich: T('Bereich'), funktion: T('Funktion'), beschreibung: T('Beschreibung'), status: T('Status'), idee: T('Idee von') };
+  let rows = PLANNED.map(p => en ? { bereich: p.en[0], funktion: p.en[1], status: p.en[2], idee: p.en[3], beschreibung: p.en[4] } : p);
+  if (planSort.col) rows = rows.slice().sort((a, b) => String(a[planSort.col]).localeCompare(String(b[planSort.col]), LANG) * planSort.dir);
+  const stCls = s => /^(Fertig|Done)/.test(s) ? 'st-done' : /^(Als Nächstes|Next)/.test(s) ? 'st-next' : '';
+  $('#app').innerHTML = `
+    <h2 style="margin-top:0">${T('Geplant für später')}</h2>
+    <p class="hint">${T('Ideen und nächste Schritte. Spalten per Klick sortierbar.')}</p>
+    <div class="scrollx"><table class="ptable">
+      <tr>${cols.map(c => `<th onclick="sortPlan('${c}')">${heads[c]}${planSort.col === c ? (planSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr>
+      ${rows.map(r => `<tr>${cols.map(c => `<td class="${c === 'status' ? stCls(r.status) : ''}">${esc(r[c])}</td>`).join('')}</tr>`).join('')}
+    </table></div>
+    <div class="actions"><button class="light" onclick="showList()">${T('← Zur Rezeptsammlung')}</button></div>`;
   window.scrollTo(0, 0);
 }
 
@@ -1080,44 +1818,79 @@ function showNames() {
    Hilfe
    ========================================================= */
 function showHelp() {
+  currentView = showHelp;
   stopDictation();
-  $('#app').innerHTML = `
-    <div class="panel">
-      <h3>So geht's – Rezept frei erzählen (am einfachsten)</h3>
+  if (LANG === 'en') {
+    $('#app').innerHTML = `<div class="panel">
+      <h3>Telling a recipe (easiest)</h3>
       <ol>
-        <li>Oben auf <b>„＋ Neues Rezept“</b> tippen.</li>
-        <li>Im lila Kasten auf <b>🎤 Erzählen starten</b> tippen. Beim ersten Mal fragt der Browser nach dem Mikrofon → <b>Zulassen</b>.</li>
-        <li>Einfach erzählen, wie man es jemandem in der Küche erklären würde. Pausen sind kein Problem, es hört weiter zu. Versprecher kann man einfach korrigieren („nein, doch 300 Gramm“).</li>
-        <li>Auf <b>⏹ Fertig erzählt</b> tippen, dann auf <b>✨ Mit KI ordnen</b>. Die KI verteilt alles auf Name, Zutaten, Schritte und Tipps.</li>
-        <li>Kurz drüberschauen und auf <b>Speichern</b>.</li>
+        <li>Tap <b>“＋ New recipe”</b>.</li>
+        <li>In the dashed box tap <b>🎤 Start telling</b>. The first time, the browser asks for the microphone → <b>Allow</b>.</li>
+        <li>Just talk, as you would explain it in the kitchen. Pauses are fine. Corrections too (“no, 300 grams”).</li>
+        <li>Tap <b>⏹ Done telling</b>, then <b>✨ Sort with AI</b>. The AI fills in name, ingredients, steps, times, difficulty, estimated cost and calories.</li>
+        <li>Check it and tap <b>Save</b>. The original narration is kept with the recipe.</li>
       </ol>
-      <p class="hint">Ohne KI-Schlüssel gibt es „Ohne KI aufteilen“: Dann hilft es, die Wörter <b>„Zutaten“</b>, <b>„Zubereitung“</b> und <b>„Tipp“</b> beim Erzählen zu sagen.</p>
+      <p class="hint">Tip: “📝 Insert example narration” shows how it works. Speech recognition is German (de-DE).</p>
+      <h3>Photos & “Cooked by …”</h3>
+      <p>Open a recipe → <b>📷 I cooked it</b>: choose who cooked, add a photo, stars and a few words.</p>
+      <h3>Own versions & AI variants</h3>
+      <p><b>➕ Own version / variant</b> copies the recipe to change it yourself (e.g. a kids’ version). <b>✨ AI variant</b> lets the AI rewrite it (kids, low salt, organic, vegan, kosher …). Original and variant stay linked.</p>
+      <h3>Saving, PDF & the family collection</h3>
+      <p>Recipes are saved automatically in this browser on this device. <b>💾 Save backup</b> writes a file (.json) with all recipes, photos and reports – that is the backup, not a PDF. For a PDF use <b>🖨️ Print</b> → “Save as PDF”.</p>
+      <p><b>👪 Family collection</b>: everything encrypted online on GitHub, opened with the family password – on any device, anywhere.</p>
+      <h3>Which AI?</h3>
+      <p>⚙️ Settings: Google Gemini (free key, default), Chrome AI (no key, PC only) or Claude (paid, best quality).</p>
+      <button onclick="showList()">← Back to the collection</button></div>`;
+    return;
+  }
+  $('#app').innerHTML = `<div class="panel">
+    <h3>Rezept frei erzählen (am einfachsten)</h3>
+    <ol>
+      <li>Oben auf <b>„＋ Neues Rezept“</b> tippen.</li>
+      <li>Im gestrichelten Kasten auf <b>🎤 Erzählen starten</b> tippen. Beim ersten Mal fragt der Browser nach dem Mikrofon → <b>Zulassen</b>.</li>
+      <li>Einfach erzählen, wie man es jemandem in der Küche erklären würde. Pausen sind kein Problem, es hört weiter zu. Versprecher einfach korrigieren („nein, doch 300 Gramm“).</li>
+      <li>Auf <b>⏹ Fertig erzählt</b> tippen, dann auf <b>✨ Mit KI ordnen</b>. Die KI verteilt alles auf Name, Zutaten, Schritte und Tipps und schätzt Zeiten, Schwierigkeit, Kosten und Kalorien.</li>
+      <li>Kurz drüberschauen, ergänzen oder umstellen, dann <b>Speichern</b>. Die Original-Erzählung bleibt beim Rezept gespeichert.</li>
+    </ol>
+    <p class="hint">Tipp: „📝 Beispiel-Erzählung einfügen“ zeigt, wie das funktioniert. Ohne KI gibt es „Ohne KI aufteilen“ – dann hilft es, „Zutaten“, „Zubereitung“ und „Tipp“ beim Erzählen zu sagen.</p>
 
-      <h3>Feld für Feld diktieren</h3>
-      <p>Bei jedem Feld gibt es einen eigenen <b>🎤 Diktieren</b>-Knopf. Bei Zutaten und Zubereitung <b>„neue Zeile“</b> oder <b>„nächster Schritt“</b> sagen. „Komma“, „Doppelpunkt“ und „Satzende“ werden zu Satzzeichen.</p>
+    <h3>Feld für Feld diktieren</h3>
+    <p>Bei jedem Feld gibt es einen eigenen <b>🎤 Diktieren</b>-Knopf. Bei Zutaten und Zubereitung <b>„neue Zeile“</b> oder <b>„nächster Schritt“</b> sagen. „Komma“, „Doppelpunkt“ und „Satzende“ werden zu Satzzeichen.</p>
 
-      <h3>Varianten (z. B. für die Kinder)</h3>
-      <p>Rezept öffnen → <b>„➕ Variante anlegen“</b> (selbst abändern) oder <b>„✨ KI-Variante“</b> (z. B. „Für Kinder“, „Wenig Salz“, „Vegan“, „Koscher“ antippen – die KI schlägt die Änderungen vor). Original und Variante bleiben verknüpft.</p>
+    <h3>Fotos & „Gekocht von …“</h3>
+    <p>Rezept öffnen → <b>📷 Ich hab’s gekocht</b>: auswählen, wer gekocht hat, Foto machen oder hochladen, Sterne und ein paar Worte dazu. So sieht man später „gekocht von Gisela“, „gekocht von Juliane“ …</p>
 
-      <h3>Drucken</h3>
-      <p>Einzelnes Rezept über <b>🖨️ Drucken</b>. Die ganze Sammlung mit Titelblatt und Inhaltsverzeichnis über <b>„🖨️ Sammlung drucken“</b> – vorher kann man Kategorien antippen, z. B. nur „Für Kinder“. Im Druckfenster geht auch „Als PDF speichern“.</p>
+    <h3>Eigene Version & KI-Variante</h3>
+    <p><b>➕ Eigene Version / Variante</b> kopiert das Rezept zum selbst Abändern (z. B. eine Kinder-Version mit weniger Salz). <b>✨ KI-Variante</b> lässt die KI umschreiben (Kinder, wenig Salz, Bio, vegan, koscher …). Original und Variante bleiben verknüpft.</p>
 
-      <h3>Wichtig: Sicherung</h3>
-      <p>Die Rezepte werden in diesem Browser auf diesem Gerät gespeichert. Ab und zu <b>„💾 Sicherung speichern“</b>. Mit <b>„📂 Sicherung laden“</b> kommen die Rezepte auf ein anderes Gerät (z. B. von Gisela zur Schwester).</p>
-      <p class="meta">Die Spracheingabe funktioniert in Google Chrome und Microsoft Edge (PC und Android) und braucht Internet. Am iPhone das Mikrofon der Tastatur benutzen.</p>
-      <button onclick="showList()">← Zur Rezeptsammlung</button>
-    </div>`;
+    <h3>Drucken & PDF</h3>
+    <p>Einzelnes Rezept über <b>🖨️ Drucken</b>, die ganze Sammlung mit Titelblatt und Inhaltsverzeichnis über <b>„🖨️ Sammlung drucken“</b> (vorher z. B. nur „Für Kinder“ antippen). Im Druckfenster „Als PDF speichern“ wählen – dann hat man ein PDF.</p>
+
+    <h3>Wie wird gespeichert?</h3>
+    <p>Die Rezepte werden automatisch im Browser auf diesem Gerät gespeichert. <b>„💾 Sicherung speichern“</b> legt eine Datei (.json) mit allen Rezepten, Fotos und Berichten an – das ist die Sicherung zum Aufheben oder Verschicken, kein PDF. <b>„📂 Sicherung laden“</b> fügt so eine Datei wieder ein (auch die von jemand anderem – es wird zusammengeführt, nichts überschrieben).</p>
+    <p><b>👪 Familien-Sammlung:</b> alles verschlüsselt online auf GitHub, mit dem Familien-Passwort auf jedem Gerät und überall abrufbar.</p>
+
+    <h3>Welche KI?</h3>
+    <p>In ⚙️ Einstellungen: Google Gemini (kostenloser Schlüssel, Standard), Chrome-KI (ohne Schlüssel, nur am PC) oder Claude (kostet, beste Qualität).</p>
+    <p class="meta">Die Spracheingabe funktioniert in Google Chrome und Microsoft Edge (PC und Android) und braucht Internet. Am iPhone das Mikrofon der Tastatur benutzen.</p>
+    <button onclick="showList()">← Zur Rezeptsammlung</button>
+  </div>`;
 }
 
 /* =========================================================
    Start
    ========================================================= */
-document.title = APP.name;
-$('#appName').textContent = APP.icon + ' ' + APP.name;
-$('#appSub').textContent = APP.sub;
-applyTheme();
-window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
-showList();
+(async function start() {
+  applyTheme();
+  renderHeader();
+  window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
+  await loadData();
+  showList();
+  // Familien-Sammlung still im Hintergrund aktualisieren
+  if (settings.famPass) {
+    try { const n = await famPull(true); if (n && currentView === showList) showList(); } catch (e) { console.warn('Familien-Sammlung:', e.message); }
+  }
+})();
 </script>
 </body>
 </html>
