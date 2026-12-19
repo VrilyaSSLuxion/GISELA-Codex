@@ -422,6 +422,12 @@ const EN = {
   'So funktioniert’s': 'How it works',
   'Alle Rezepte der Familie liegen verschlüsselt auf GitHub. Wer das Familien-Passwort kennt, sieht sie auf jedem Gerät – auch der Bruder in den USA. Ohne Passwort sieht niemand etwas.': 'All family recipes are stored encrypted on GitHub. Anyone with the family password can see them on any device – even the brother in the USA. Without the password nobody can see anything.',
   'Neue Rezepte, Fotos und Kochberichte schickt jeder als „💾 Sicherung“ an den Verwalter (z. B. per WhatsApp). Der lädt sie mit „📂 Sicherung laden“ und tippt auf „⬆ Hochladen“ – fertig, alle haben sie beim nächsten Öffnen.': 'Everyone sends new recipes, photos and reports as a “💾 backup” to the admin (e.g. via WhatsApp). The admin loads them with “📂 Load backup” and taps “⬆ Upload” – done, everyone gets them next time they open the app.',
+  '🔗 Einladungs-Link für die Familie': '🔗 Invite link for the family',
+  'Einmal per WhatsApp schicken: Wer ihn antippt, ist sofort mit der Familien-Sammlung verbunden – ohne etwas einzutippen, die KI geht dann auch gleich. Der Link enthält das Familien-Passwort: nur an die Familie schicken, nicht öffentlich posten.': 'Send it once via WhatsApp: whoever taps it is connected to the family collection right away – nothing to type, and the AI works too. The link contains the family password: only send it to family, never post it publicly.',
+  '🔗 Einladungs-Link kopieren': '🔗 Copy invite link', 'Kopiert ✓ – jetzt in WhatsApp einfügen.': 'Copied ✓ – now paste it into WhatsApp.',
+  'Willkommen! Die Familien-Sammlung ist verbunden.': 'Welcome! The family collection is connected.',
+  'Rezepte geladen. Ab jetzt einfach diese Seite öffnen – alles ist eingerichtet.': 'recipes loaded. From now on just open this page – everything is set up.',
+  'Der Einladungs-Link hat nicht funktioniert. Bitte Frederic fragen.': 'The invite link did not work. Please ask Frederic.',
   'Familien-Passwort': 'Family password', 'Verbinden & laden': 'Connect & load', 'Jetzt aktualisieren': 'Refresh now', 'Trennen': 'Disconnect',
   'Verbunden. Zuletzt geladen:': 'Connected. Last loaded:', 'Rezepte in der Sammlung': 'recipes in the collection', 'Noch nicht verbunden.': 'Not connected yet.',
   'Falsches Familien-Passwort.': 'Wrong family password.', 'Es gibt noch keine Familien-Sammlung online. Der Verwalter muss sie zuerst hochladen.': 'There is no family collection online yet. The admin must upload it first.',
@@ -1598,6 +1604,21 @@ async function famDecrypt(file, pass) {
 }
 
 /* Für alle: Sammlung von der Webseite laden und einmischen */
+/* Einladungs-Link: Passwort steht hinter dem # – dieser Teil wird nie an einen Server geschickt */
+function inviteLink(pw) {
+  const b = btoa(unescape(encodeURIComponent(pw))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return location.origin + location.pathname + '#familie=' + b;
+}
+function readInvite() {
+  const m = location.hash.match(/familie=([A-Za-z0-9_-]+)/);
+  if (!m) return false;
+  history.replaceState(null, '', location.pathname + location.search);   // Passwort sofort aus der Adresszeile entfernen
+  try {
+    let b = m[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+    settings.famPass = decodeURIComponent(escape(atob(b))); settings.famLast = 0; saveSettings(); return true;
+  } catch (e) { return false; }
+}
+
 async function famPull(silent) {
   if (!settings.famPass) return 0;
   const res = await fetch(FAM_FILE + '?t=' + Date.now(), { cache: 'no-store' });
@@ -1680,6 +1701,10 @@ function showFamily() {
         <button class="ai" id="fam-push">${T('⬆ Alles in die Familien-Sammlung hochladen')}</button>
       </div>
       <p class="hint" id="push-status"></p>
+      <h4 style="margin:16px 0 4px">${T('🔗 Einladungs-Link für die Familie')}</h4>
+      <p class="hint">${T('Einmal per WhatsApp schicken: Wer ihn antippt, ist sofort mit der Familien-Sammlung verbunden – ohne etwas einzutippen, die KI geht dann auch gleich. Der Link enthält das Familien-Passwort: nur an die Familie schicken, nicht öffentlich posten.')}</p>
+      <div class="actions"><button id="fam-invite">${T('🔗 Einladungs-Link kopieren')}</button></div>
+      <p class="hint" id="invite-out" style="word-break:break-all"></p>
     </details>
     <button class="light" onclick="showList()">${T('← Zur Rezeptsammlung')}</button>`;
 
@@ -1690,6 +1715,13 @@ function showFamily() {
     try { const k = await famPull(false); if (settings.famLast) alert(k + ' ' + T('neue/aktualisierte Rezepte aus der Familien-Sammlung übernommen.')); }
     catch (e) { alert(e.userMsg ? e.message : T('Fehler:') + ' ' + e.message); if (e.userMsg) { settings.famLast = 0; saveSettings(); } }
     showFamily();
+  };
+  $('#fam-invite').onclick = async () => {
+    const pw = $('#fam-pass').value || settings.famPass;
+    if (!pw) { alert(T('Bitte zuerst das Familien-Passwort eintragen.')); return; }
+    const link = inviteLink(pw);
+    try { await navigator.clipboard.writeText(link); $('#invite-out').innerHTML = `<span class="ok">${T('Kopiert ✓ – jetzt in WhatsApp einfügen.')}</span><br>${esc(link)}`; }
+    catch (e) { $('#invite-out').textContent = link; }
   };
   $('#fam-push').onclick = async () => {
     settings.famPass = $('#fam-pass').value; settings.ghToken = $('#gh-token').value.trim(); settings.shareKey = $('#share-key').checked; saveSettings();
@@ -1901,6 +1933,11 @@ function showHelp() {
   window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
   await loadData();
   showList();
+  if (readInvite()) {
+    try { const n = await famPull(false); showList(); alert(T('Willkommen! Die Familien-Sammlung ist verbunden.') + ' ' + n + ' ' + T('Rezepte geladen. Ab jetzt einfach diese Seite öffnen – alles ist eingerichtet.')); }
+    catch (e) { alert(e.userMsg ? e.message : T('Der Einladungs-Link hat nicht funktioniert. Bitte Frederic fragen.')); settings.famPass = ''; saveSettings(); }
+    return;
+  }
   // Familien-Sammlung still im Hintergrund aktualisieren
   if (settings.famPass) {
     try { const n = await famPull(true); if (n && currentView === showList) showList(); } catch (e) { console.warn('Familien-Sammlung:', e.message); }
