@@ -1766,7 +1766,7 @@ function showSettings() {
         <div><b>${T('Claude (Anthropic) – beste Qualität, kostet')}</b><div class="hint">${T('Schlüssel von console.anthropic.com, Guthaben nötig (ca. 1–5 Cent pro Rezept).')}</div></div></label>
 
       <label class="field">${T('Gemini-Schlüssel')} ${famKeyOnly ? `<span class="hint ok">${T('Kommt aus der Familien-Sammlung ✓')}</span>` : ''}</label>
-      <input type="password" id="gemini-key" placeholder="AIza…" value="${esc(settings.geminiKey)}" autocomplete="off">
+      <input type="password" id="gemini-key" placeholder="AIza… oder AQ.…" value="${esc(settings.geminiKey)}" autocomplete="off">
       <label class="field">${T('Claude-Schlüssel')}</label>
       <input type="password" id="apikey" placeholder="sk-ant-…" value="${esc(settings.apiKey)}" autocomplete="off">
       <p class="hint">${T('Schlüssel werden nur auf diesem Gerät gespeichert und direkt an Google bzw. Anthropic geschickt.')}</p>
