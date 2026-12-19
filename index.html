@@ -294,6 +294,7 @@
     .card img.thumb { width: 70px; height: 70px; }
   }
 .easy{border:1px solid var(--accent,#c9a24a);border-radius:12px;padding:6px 14px;margin:6px 0 14px}.easy p{margin:10px 0;line-height:1.55}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;transition:.25s;background:#1f6f3a;color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;z-index:999;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.4);max-width:90vw;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}#toast.warn{background:#8a5a00}
 </style>
 </head>
 <body>
@@ -421,13 +422,18 @@ const EN = {
   '👪 Familien-Sammlung (online)': '👪 Family collection (online)',
   'So funktioniert’s': 'How it works',
   'Alle Rezepte der Familie liegen verschlüsselt auf GitHub. Wer das Familien-Passwort kennt, sieht sie auf jedem Gerät – auch der Bruder in den USA. Ohne Passwort sieht niemand etwas.': 'All family recipes are stored encrypted on GitHub. Anyone with the family password can see them on any device – even the brother in the USA. Without the password nobody can see anything.',
-  'Neue Rezepte, Fotos und Kochberichte schickt jeder als „💾 Sicherung“ an den Verwalter (z. B. per WhatsApp). Der lädt sie mit „📂 Sicherung laden“ und tippt auf „⬆ Hochladen“ – fertig, alle haben sie beim nächsten Öffnen.': 'Everyone sends new recipes, photos and reports as a “💾 backup” to the admin (e.g. via WhatsApp). The admin loads them with “📂 Load backup” and taps “⬆ Upload” – done, everyone gets them next time they open the app.',
+  'Wer verbunden ist, speichert ganz normal – neue Rezepte, Fotos und Kochberichte kommen automatisch in die Sammlung, alle haben sie beim nächsten Öffnen.': 'When connected, just save as usual – new recipes, photos and reports go into the collection automatically; everyone gets them next time.',
   '🔗 Einladungs-Link für die Familie': '🔗 Invite link for the family',
   'Einmal per WhatsApp schicken: Wer ihn antippt, ist sofort mit der Familien-Sammlung verbunden – ohne etwas einzutippen, die KI geht dann auch gleich. Der Link enthält das Familien-Passwort: nur an die Familie schicken, nicht öffentlich posten.': 'Send it once via WhatsApp: whoever taps it is connected to the family collection right away – nothing to type, and the AI works too. The link contains the family password: only send it to family, never post it publicly.',
   '🔗 Einladungs-Link kopieren': '🔗 Copy invite link', 'Kopiert ✓ – jetzt in WhatsApp einfügen.': 'Copied ✓ – now paste it into WhatsApp.',
   'Willkommen! Die Familien-Sammlung ist verbunden.': 'Welcome! The family collection is connected.',
   'Rezepte geladen. Ab jetzt einfach diese Seite öffnen – alles ist eingerichtet.': 'recipes loaded. From now on just open this page – everything is set up.',
   'Der Einladungs-Link hat nicht funktioniert. Bitte Frederic fragen.': 'The invite link did not work. Please ask Frederic.',
+  '☁ Für die ganze Familie gespeichert': '☁ Saved for the whole family',
+  '⚠ Noch nicht in der Familien-Sammlung – wird beim nächsten Öffnen nachgeholt.': '⚠ Not in the family collection yet – will be retried next time.',
+  'Speichern für die Familie freischalten (verschlüsselt) – dann landet jedes neue Rezept von jedem automatisch in der Sammlung': 'Enable saving for the family (encrypted) – then every new recipe from anyone goes into the collection automatically',
+  'Automatisch an: Jedes gespeicherte Rezept kommt von selbst in die Familien-Sammlung.': 'Automatic: every saved recipe goes into the family collection by itself.',
+  '(Etwas wartet noch aufs Hochladen.)': '(Something is still waiting to be uploaded.)',
   'Familien-Passwort': 'Family password', 'Verbinden & laden': 'Connect & load', 'Jetzt aktualisieren': 'Refresh now', 'Trennen': 'Disconnect',
   'Verbunden. Zuletzt geladen:': 'Connected. Last loaded:', 'Rezepte in der Sammlung': 'recipes in the collection', 'Noch nicht verbunden.': 'Not connected yet.',
   'Falsches Familien-Passwort.': 'Wrong family password.', 'Es gibt noch keine Familien-Sammlung online. Der Verwalter muss sie zuerst hochladen.': 'There is no family collection online yet. The admin must upload it first.',
@@ -574,7 +580,7 @@ const GH_REPO = 'VrilyaSSLuxion/GISELA-Codex';
    ========================================================= */
 const SETTINGS_KEY = 'gisela-einstellungen-v1';
 function loadSettings() {
-  const def = { theme: 'argos', aiProvider: 'gemini', apiKey: '', geminiKey: '', famPass: '', ghToken: '', shareKey: true, famLast: 0 };
+  const def = { theme: 'argos', aiProvider: 'gemini', apiKey: '', geminiKey: '', famPass: '', ghToken: '', shareKey: true, shareTok: true, famLast: 0, famDirty: false };
   let s = {};
   try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) {}
   if (!s.v2) { s.theme = 'argos'; s.v2 = true; }   // Argos ist ab v2 Standard
@@ -620,12 +626,15 @@ async function loadData() {
   if (!d.flags.beispiel3) { if (!d.recipes.some(r => r.id === 'beispiel3')) d.recipes.push(exampleNarrated()); d.flags.beispiel3 = true; }
   d.recipes.forEach(r => { if (!r.reports) r.reports = []; });
   data = d;
-  await saveData();
+  await saveDataQuiet();
 }
+let famQuiet = true;   // während Start, Laden und Hochladen kein automatisches Hochladen auslösen
 async function saveData() {
   try { await IDB.set('data', data); }
-  catch (e) { alert(T('Speichern fehlgeschlagen:') + ' ' + e.message); }
+  catch (e) { alert(T('Speichern fehlgeschlagen:') + ' ' + e.message); return; }
+  if (!famQuiet) famSchedule();
 }
+async function saveDataQuiet() { const q = famQuiet; famQuiet = true; try { await saveData(); } finally { famQuiet = q; } }
 
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function live() { return data.recipes.filter(r => !r.deleted); }
@@ -1627,13 +1636,14 @@ async function famPull(silent) {
   const remote = await famDecrypt(await res.json(), settings.famPass);
   const n = mergeData(remote);
   settings.famLast = Date.now(); saveSettings();
-  await saveData();
+  await saveDataQuiet();
   return n;
 }
 
 /* Für den Verwalter: zusammenführen und über die GitHub-Schnittstelle hochladen */
-async function famPush() {
-  const tok = settings.ghToken;
+function ghTok() { return settings.ghToken || (data && data.shared && data.shared.ghToken) || ''; }
+async function famPush(auto, retry) {
+  const tok = ghTok();
   const api = `https://api.github.com/repos/${GH_REPO}/contents/${FAM_FILE}`;
   const h = { Authorization: 'Bearer ' + tok, 'X-GitHub-Api-Version': '2022-11-28' };
   let sha = null;
@@ -1647,12 +1657,14 @@ async function famPush() {
     catch (e) { throw aiFail(T('Das Familien-Passwort passt nicht zur Sammlung online. Mit falschem Passwort wird nicht hochgeladen.')); }
     mergeData(remote);
   } else if (meta.status === 404) {
+    if (auto) return false;
     if (!confirm(T('Neues Familien-Passwort festlegen? Es gibt noch keine Sammlung online – das eingegebene Passwort wird ab jetzt für alle gelten.'))) return false;
   } else throw new Error('GitHub HTTP ' + meta.status);
 
   const shared = Object.assign({}, data.shared);
   if (settings.shareKey && settings.geminiKey) shared.geminiKey = settings.geminiKey;
   if (!settings.shareKey) delete shared.geminiKey;
+  if (settings.ghToken) { if (settings.shareTok) shared.ghToken = settings.ghToken; else delete shared.ghToken; }
   const payload = {
     format: 'gisela-codex', v: 2, updated: Date.now(),
     recipes: data.recipes.filter(r => !String(r.id).startsWith('beispiel')),
@@ -1664,11 +1676,35 @@ async function famPush() {
     body: JSON.stringify({ message: 'Familien-Sammlung aktualisiert (' + new Date().toLocaleString('de-DE') + ')', content: btoa(JSON.stringify(file)), branch: 'main', ...(sha ? { sha } : {}) })
   });
   if (put.status === 401 || put.status === 403 || put.status === 404) throw aiFail(T('Der GitHub-Schlüssel ist ungültig oder hat keine Schreibrechte.'));
+  if ((put.status === 409 || put.status === 422) && !retry) return famPush(auto, true);   // jemand anderes hat gerade gleichzeitig hochgeladen
   if (!put.ok) throw new Error('GitHub HTTP ' + put.status + ' ' + (await put.text()).slice(0, 200));
   data.shared = shared;
-  settings.famLast = Date.now(); saveSettings();
-  await saveData();
+  settings.famLast = Date.now(); settings.famDirty = false; saveSettings();
+  await saveDataQuiet();
   return true;
+}
+
+/* Automatisch: nach jedem Speichern still in die Familien-Sammlung hochladen */
+let famTimer = null, famBusy = false;
+function famSchedule() {
+  if (!settings.famPass || !ghTok()) return;
+  settings.famDirty = true; saveSettings();
+  clearTimeout(famTimer); famTimer = setTimeout(famAutoSync, 2500);
+}
+async function famAutoSync() {
+  if (famBusy) { clearTimeout(famTimer); famTimer = setTimeout(famAutoSync, 3000); return; }
+  if (!settings.famDirty || !settings.famPass || !ghTok() || !navigator.onLine) return;
+  famBusy = true;
+  try { if (await famPush(true)) toast(T('☁ Für die ganze Familie gespeichert')); }
+  catch (e) { toast(T('⚠ Noch nicht in der Familien-Sammlung – wird beim nächsten Öffnen nachgeholt.'), true); console.warn('Familien-Sammlung:', e.message); }
+  finally { famBusy = false; }
+}
+window.addEventListener('online', () => famAutoSync());
+function toast(msg, warn) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.className = 'show' + (warn ? ' warn' : '');
+  clearTimeout(t._h); t._h = setTimeout(() => { t.className = ''; }, 3500);
 }
 
 function showFamily() {
@@ -1679,13 +1715,14 @@ function showFamily() {
     <div class="panel">
       <h3>${T('👪 Familien-Sammlung (online)')}</h3>
       <p><b>${T('So funktioniert’s')}:</b> ${T('Alle Rezepte der Familie liegen verschlüsselt auf GitHub. Wer das Familien-Passwort kennt, sieht sie auf jedem Gerät – auch der Bruder in den USA. Ohne Passwort sieht niemand etwas.')}</p>
-      <p class="hint">${T('Neue Rezepte, Fotos und Kochberichte schickt jeder als „💾 Sicherung“ an den Verwalter (z. B. per WhatsApp). Der lädt sie mit „📂 Sicherung laden“ und tippt auf „⬆ Hochladen“ – fertig, alle haben sie beim nächsten Öffnen.')}</p>
+      <p class="hint">${T('Wer verbunden ist, speichert ganz normal – neue Rezepte, Fotos und Kochberichte kommen automatisch in die Sammlung, alle haben sie beim nächsten Öffnen.')}</p>
       <label class="field">${T('Familien-Passwort')}</label>
       <input type="password" id="fam-pass" value="${esc(settings.famPass)}" autocomplete="off">
       <div class="actions" style="margin-top:10px">
         <button id="fam-pull">${settings.famLast ? T('Jetzt aktualisieren') : T('Verbinden & laden')}</button>
         ${settings.famPass ? `<button class="light" onclick="settings.famPass='';settings.famLast=0;saveSettings();showFamily()">${T('Trennen')}</button>` : ''}
       </div>
+      ${settings.famPass && ghTok() ? `<p class="hint"><span class="ok">☁</span> ${T('Automatisch an: Jedes gespeicherte Rezept kommt von selbst in die Familien-Sammlung.')}${settings.famDirty ? ' ' + T('(Etwas wartet noch aufs Hochladen.)') : ''}</p>` : ''}
       <p class="hint" id="fam-status">${settings.famLast ? `<span class="ok">✓</span> ${T('Verbunden. Zuletzt geladen:')} ${fmtDateTime(settings.famLast)} · ${n} ${T('Rezepte in der Sammlung')}` : T('Noch nicht verbunden.')}</p>
     </div>
 
@@ -1697,6 +1734,8 @@ function showFamily() {
       <input type="password" id="gh-token" value="${esc(settings.ghToken)}" placeholder="github_pat_…" autocomplete="off">
       <label style="display:flex;gap:8px;margin-top:10px;align-items:flex-start"><input type="checkbox" id="share-key" ${settings.shareKey ? 'checked' : ''} style="margin-top:6px">
         <span>${T('Gemini-Schlüssel mit der Familie teilen (verschlüsselt) – dann muss sonst niemand einen eintragen')}</span></label>
+      <label style="display:flex;gap:8px;margin-top:10px;align-items:flex-start"><input type="checkbox" id="share-tok" ${settings.shareTok ? 'checked' : ''} style="margin-top:6px">
+        <span>${T('Speichern für die Familie freischalten (verschlüsselt) – dann landet jedes neue Rezept von jedem automatisch in der Sammlung')}</span></label>
       <div class="actions" style="margin-top:12px">
         <button class="ai" id="fam-push">${T('⬆ Alles in die Familien-Sammlung hochladen')}</button>
       </div>
@@ -1724,7 +1763,7 @@ function showFamily() {
     catch (e) { $('#invite-out').textContent = link; }
   };
   $('#fam-push').onclick = async () => {
-    settings.famPass = $('#fam-pass').value; settings.ghToken = $('#gh-token').value.trim(); settings.shareKey = $('#share-key').checked; saveSettings();
+    settings.famPass = $('#fam-pass').value; settings.ghToken = $('#gh-token').value.trim(); settings.shareKey = $('#share-key').checked; settings.shareTok = $('#share-tok').checked; saveSettings();
     if (!settings.famPass) { alert(T('Bitte zuerst das Familien-Passwort eintragen.')); return; }
     if (!settings.ghToken) { alert(T('Bitte den GitHub-Schlüssel eintragen.')); return; }
     const b = $('#fam-push'); b.disabled = true; b.innerHTML = `<span class="busy"></span> ${T('Lädt hoch …')}`;
@@ -1872,10 +1911,10 @@ function showHelp() {
       <div class="easy">
       <p><b>1. Do I need to save?</b><br>Just tap <b>Save</b> when a recipe is done. It stays on <i>this</i> phone or PC, even after closing the page – like a notebook kept inside this device.</p>
       <p><b>2. What is the “backup”?</b><br>Tap <b>💾 Save backup</b>. A file appears in “Downloads”, e.g. <i>GISELA-Codex-Sicherung-2026-12-19.json</i>. It holds <i>everything</i>: recipes, photos, “cooked by …”. It is not meant for reading – only for keeping and sending. Best once a month.</p>
-      <p><b>3. What is it good for?</b><br>• New phone or browser data deleted? → <b>📂 Load backup</b>, pick the file, everything is back.<br>• To share recipes, send the file (WhatsApp, e-mail) to Frederic, who uploads it to the family collection.<br>• Loading never deletes anything – new recipes are just added.</p>
+      <p><b>3. What is it good for?</b><br>• New phone or browser data deleted? → <b>📂 Load backup</b>, pick the file, everything is back.<br>• Loading never deletes anything – new recipes are just added.</p>
       <p><b>4. I want a PDF or paper.</b><br>Open a recipe → <b>🖨️ Print</b>. In the print window choose <b>“Save as PDF”</b> as printer/destination → Save. Or choose a real printer. Whole book: <b>🖨️ Print collection</b> in the overview.</p>
       <p><b>5. What is the family collection?</b><br>A shared recipe cupboard on the internet, locked with the <b>family password</b>. Everyone who knows it sees all recipes on any device; strangers only see scrambled data. Tap <b>👪 Family collection</b> → enter password → <b>Connect &amp; load</b>.</p>
-      <p><b>6. How does my new recipe reach the others?</b><br>Only Frederic can upload. So: <b>💾 Save backup</b> → send the file to Frederic → he taps <b>⬆ Upload</b> → next time everyone has it.</p>
+      <p><b>6. How does my new recipe reach the others?</b><br>By itself. When connected to the family collection, just tap <b>Save</b> – “☁ Saved for the whole family” appears briefly. Everyone has it next time. Without internet it is done later.</p>
       </div>
 
       <h3>Which AI?</h3>
@@ -1910,11 +1949,11 @@ function showHelp() {
     <div class="easy">
       <p><b>1. Muss ich speichern?</b><br>Nein, nicht extra. Wenn ein Rezept fertig ist, auf <b>Speichern</b> tippen – dann bleibt es auf <i>diesem</i> Handy oder PC, auch wenn man die Seite zumacht. Wie ein Notizbuch, das in diesem Gerät liegt.</p>
       <p><b>2. Was ist die „Sicherung“?</b><br>Unten auf <b>💾 Sicherung speichern</b> tippen. Dann landet eine Datei bei „Downloads“, z. B. <i>GISELA-Codex-Sicherung-2026-12-19.json</i>. In dieser Datei steckt <i>alles</i>: Rezepte, Fotos, „gekocht von …“. Man kann sie nicht wie einen Brief lesen – sie ist nur zum Aufheben und Weiterschicken da. Am besten einmal im Monat machen, oder wenn viele neue Rezepte dazugekommen sind.</p>
-      <p><b>3. Wozu ist die Sicherung gut?</b><br>• Neues Handy oder Browser-Verlauf gelöscht? → <b>📂 Sicherung laden</b>, Datei auswählen, alles ist wieder da.<br>• Rezepte an die Familie geben: die Datei per WhatsApp oder E-Mail an Frederic schicken. Er lädt sie in die Familien-Sammlung hoch.<br>• Beim Laden wird nichts gelöscht – neue Rezepte kommen einfach dazu.</p>
+      <p><b>3. Wozu ist die Sicherung gut?</b><br>• Neues Handy oder Browser-Verlauf gelöscht? → <b>📂 Sicherung laden</b>, Datei auswählen, alles ist wieder da.<br>• Beim Laden wird nichts gelöscht – neue Rezepte kommen einfach dazu.</p>
       <p><b>4. Ich will ein PDF oder Papier.</b><br>Rezept öffnen → <b>🖨️ Drucken</b>. Es öffnet sich das Druckfenster. Bei „Drucker“ (oder „Ziel“) <b>„Als PDF speichern“</b> auswählen und auf Speichern tippen – fertig ist das PDF. Oder einen echten Drucker auswählen, dann kommt es auf Papier. Für das ganze Rezeptbuch: in der Übersicht <b>🖨️ Sammlung drucken</b>.</p>
       <p><b>5. Was ist die Familien-Sammlung?</b><br>Ein gemeinsamer Rezept-Schrank im Internet, abgeschlossen mit dem <b>Familien-Passwort</b>. Wer das Passwort kennt (Mama, Juliane, der Bruder in Amerika …), sieht alle Rezepte – auf jedem Gerät. Fremde sehen nur Zeichensalat.<br>
       <b>So geht's:</b> unten auf <b>👪 Familien-Sammlung</b> tippen → Familien-Passwort eintippen → <b>Verbinden &amp; laden</b>. Fertig, die Rezepte der Familie sind da. Das Passwort merkt sich das Gerät.</p>
-      <p><b>6. Wie kommt mein neues Rezept zu den anderen?</b><br>Nur Frederic kann hochladen (er hat den „Schlüssel“ dafür). Also: <b>💾 Sicherung speichern</b> → Datei an Frederic schicken → er tippt auf <b>⬆ Hochladen</b> → beim nächsten Öffnen haben es alle.</p>
+      <p><b>6. Wie kommt mein neues Rezept zu den anderen?</b><br>Von ganz allein. Wer mit der Familien-Sammlung verbunden ist, tippt einfach auf <b>Speichern</b> – unten erscheint kurz „☁ Für die ganze Familie gespeichert“. Beim nächsten Öffnen haben es alle. Ohne Internet wird es nachgeholt, sobald wieder Internet da ist.</p>
     </div>
 
     <h3>Welche KI?</h3>
@@ -1936,12 +1975,15 @@ function showHelp() {
   if (readInvite()) {
     try { const n = await famPull(false); showList(); alert(T('Willkommen! Die Familien-Sammlung ist verbunden.') + ' ' + n + ' ' + T('Rezepte geladen. Ab jetzt einfach diese Seite öffnen – alles ist eingerichtet.')); }
     catch (e) { alert(e.userMsg ? e.message : T('Der Einladungs-Link hat nicht funktioniert. Bitte Frederic fragen.')); settings.famPass = ''; saveSettings(); }
+    famQuiet = false;
     return;
   }
   // Familien-Sammlung still im Hintergrund aktualisieren
   if (settings.famPass) {
     try { const n = await famPull(true); if (n && currentView === showList) showList(); } catch (e) { console.warn('Familien-Sammlung:', e.message); }
   }
+  famQuiet = false;
+  if (settings.famDirty) famAutoSync();
 })();
 </script>
 </body>
