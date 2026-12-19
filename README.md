@@ -7,7 +7,13 @@ Familien-Rezeptbuch zum **Einsprechen**: Rezepte frei erzählen oder Feld für F
 
 **➡ App öffnen:** https://vrilyassluxion.github.io/GISELA-Codex/
 
-## Funktionen (v3)
+## Funktionen (v4)
+- 🔎 **Filter** nach Zeit, Kosten und Kalorien, **Sortieren** (schnellste, günstigste, neueste, meistgekocht, beste Bewertung), ❤️ **Lieblinge**, 🎲 **„Was koche ich heute?“**
+- 🍽 **Portionen umrechnen** – die Mengen vorne in den Zutaten rechnen sich um
+- 👩‍🍳 **Kochmodus**: großer Text, Schritt für Schritt, Bildschirm bleibt an, ⏲ Timer direkt im Schritt, 🔊 Vorlesen
+- 🛒 **Einkaufsliste** zum Abhaken, Teilen und Drucken · 📅 **Essensplan** für die Woche
+- 🥕 **„Was koche ich mit …?“** – Rezepte aus dem, was noch da ist, oder eine KI-Idee
+- 🔗 **Konten & Links**, 🧩 **Funktionen-Vergleich** mit anderen Rezept-Apps und den eigenen Programmen, 📊 Tabelle für Excel
 - 🧭 **Leiste links** mit allen Bereichen (am Handy als Reihe zum Wischen), Titel im Kasten
 - ⏱ **Auswahl-Menüs** für Portionen, Vorbereitung, Koch-/Backzeit, Gesamtzeit, Kosten und Kalorien – eigene Angaben weiter möglich
 - ☁ **Automatisch für alle speichern**: Wer mit der Familien-Sammlung verbunden ist, speichert ganz normal – das Rezept landet von selbst in der Sammlung

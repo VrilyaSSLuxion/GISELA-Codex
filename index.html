@@ -285,12 +285,51 @@
   .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 40; display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
   .zoom img { max-width: 96vw; max-height: 96vh; border-radius: 8px; }
 
+  /* ---------- v4 ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; align-items: center; }
+  .filters select { width: auto; padding: 6px 10px; font-size: .85em; border-radius: 999px; }
+  .filters select.on { border-color: var(--accent); background: var(--soft); }
+  .card { position: relative; }
+  .card .fav { position: absolute; top: 6px; right: 6px; background: none; border: none; font-size: 1.2em; padding: 2px 6px; cursor: pointer; }
+  .card .fav:hover { background: none; transform: scale(1.15); }
+  .card h3 { padding-right: 30px; }
+  .scaler { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; margin: 2px 0 8px; }
+  .scaler button { padding: 2px 12px; font-size: 1.05em; }
+  ul.shop { list-style: none; padding: 0; margin: 4px 0 12px; }
+  ul.shop li { display: flex; gap: 10px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  ul.shop li.done { color: var(--muted); text-decoration: line-through; }
+  ul.shop .box { width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--ok); font-weight: 700; }
+  .pday { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .pday .pdname { width: 170px; font-weight: 600; }
+  .pday.today .pdname { color: var(--title); }
+  .pday select { flex: 1; min-width: 180px; width: auto; }
+  .cook { position: fixed; inset: 0; z-index: 45; background: var(--bg); background-image: var(--bg-image); color: var(--ink); display: flex; flex-direction: column; padding: 14px 20px; overflow: auto; }
+  .cook-top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .cook-top b { color: var(--title); font-size: 1.1em; }
+  .cook-bar { height: 5px; background: var(--line); border-radius: 9px; margin: 10px 0; overflow: hidden; }
+  .cook-bar span { display: block; height: 100%; background: var(--header-initial); transition: width .3s; }
+  .cook-step { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(1.4em, 4vw, 2.3em); line-height: 1.4; padding: 16px 4%; }
+  .cook-ing { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; max-width: 700px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+  .cook-tools, .cook-nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .cook-nav button { min-width: 160px; }
+  #timers { text-align: center; }
+  .timer { display: inline-flex; gap: 8px; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px 6px 14px; margin: 4px; font-size: 1.05em; font-variant-numeric: tabular-nums; }
+  .timer.ring { background: var(--rec); color: #fff; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .55; } }
+  .linkcard { display: flex; gap: 14px; align-items: flex-start; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+  .linkcard .ic { font-size: 1.5em; width: 1.6em; text-align: center; flex: none; }
+  .linkcard a { word-break: break-all; }
+  table.cmp td.c, table.cmp th.c { text-align: center; white-space: nowrap; }
+  table.cmp tr td:last-child, table.cmp tr th:last-child { background: var(--soft); }
+  .navbtn .badge { margin-left: auto; background: var(--header-initial); color: #16161b; border-radius: 999px; font-size: .8em; padding: 0 7px; }
+  @media (max-width: 600px) { .pday .pdname { width: 100%; } .cook-nav button { min-width: 0; flex: 1; } }
+
   #printArea { display: none; }
 
   @media print {
     @page { margin: 18mm 16mm; }
     body { background: #fff !important; color: #000; font-size: 12pt; }
-    header, main, aside.side, .noprint, .modal-bg { display: none !important; }
+    header, main, aside.side, .noprint, .modal-bg, #cook, #toast { display: none !important; }
     .shell { display: block; padding: 0; }
     #printArea { display: block; }
     .p-cover { text-align: center; padding-top: 26vh; page-break-after: always; }
@@ -560,15 +599,27 @@ const NAMES = {
    Geplant für später (wie beim ARGOS-Tracker / ABEM Vault)
    ========================================================= */
 const PLANNED = [
-  { bereich: 'Als Nächstes', funktion: 'Filter nach Zeit und Kosten', status: 'Als Nächstes', idee: 'Nutzer',
-    beschreibung: 'In der Rezeptliste auswählen: „unter 30 Minuten“, „unter 10 €“, „unter 500 kcal“ – passend zu den neuen Auswahl-Menüs.',
-    en: ['Next', 'Filter by time and cost', 'Next', 'User', 'In the recipe list choose “under 30 minutes”, “under 10 €”, “under 500 kcal” – matching the new drop-downs.'] },
+  { bereich: 'Als Nächstes', funktion: 'Eigenes Logo (wie ARGOS und ABEM Vault)', status: 'Als Nächstes', idee: 'Nutzer',
+    beschreibung: 'Zeichen der ABEM Vault, Ringschrift „GISELA CODEX“ – Vorschau liegt vor, Entwurf wird ausgesucht.',
+    en: ['Next', 'Own logo (like ARGOS and ABEM Vault)', 'Next', 'User', 'ABEM Vault symbol with the ring text “GISELA CODEX” – preview ready, draft being chosen.'] },
+  { bereich: 'Als Nächstes', funktion: 'Rezept aus einer Webseite holen', status: 'Idee', idee: 'Claude',
+    beschreibung: 'Link zu einem Rezept einfügen → die KI übernimmt Zutaten und Schritte (wie Paprika und Mealie). Fremde Fotos werden nicht kopiert.',
+    en: ['Next', 'Import a recipe from a website', 'Idea', 'Claude', 'Paste a recipe link → the AI takes over ingredients and steps (like Paprika and Mealie). Other people’s photos are not copied.'] },
+  { bereich: 'Später', funktion: 'Erinnerungen', status: 'Idee', idee: 'Claude',
+    beschreibung: 'Wie bei der All Accounts App: „Morgen steht Rouladen im Essensplan – Fleisch auftauen“.',
+    en: ['Later', 'Reminders', 'Idea', 'Claude', 'Like the All Accounts App: “Roulades tomorrow – thaw the meat”.'] },
+  { bereich: 'Später', funktion: 'Foto vom Kühlschrank', status: 'Idee', idee: 'Nutzer',
+    beschreibung: 'Aus dem Projekt Resteverwertung: Foto machen → die KI erkennt die Zutaten → passende Rezepte.',
+    en: ['Later', 'Fridge photo', 'Idea', 'User', 'From the leftovers project: take a photo → the AI recognises the ingredients → matching recipes.'] },
+  { bereich: 'Später', funktion: 'Essensplan und Einkaufsliste für die ganze Familie', status: 'Idee', idee: 'Claude',
+    beschreibung: 'Bisher bleiben Plan und Liste auf dem Gerät. Später gemeinsam über die Familien-Sammlung.',
+    en: ['Later', 'Meal plan and shopping list for the whole family', 'Idea', 'Claude', 'For now plan and list stay on the device. Later shared via the family collection.'] },
+  { bereich: 'Fertig', funktion: 'Filter, Lieblinge, Portionen, Kochmodus, Einkaufsliste, Essensplan, Reste', status: 'Fertig (v4)', idee: 'Nutzer',
+    beschreibung: 'Alles, was andere Rezept-Apps haben: Filter nach Zeit/Kosten/Kalorien, Portionen umrechnen, Kochmodus mit Timer, Einkaufsliste, Wochenplan, „Was koche ich mit …?“, Konten & Links, Funktionen-Vergleich.',
+    en: ['Done', 'Filters, favourites, servings, cook mode, shopping list, meal plan, leftovers', 'Done (v4)', 'User', 'Everything other recipe apps have: filters, scaling, cook mode with timers, shopping list, weekly plan, “What can I cook with …?”, accounts & links, comparison.'] },
   { bereich: 'Später', funktion: 'Eigener Online-Server mit Anmeldung (Supabase)', status: 'Idee', idee: 'Nutzer',
     beschreibung: 'Jeder meldet sich mit eigenem Namen an, Änderungen sind sofort live sichtbar, Rechte pro Person. Das automatische Speichern für alle läuft schon über GitHub (v2.3) – Supabase wäre der nächste Schritt, wenn die Familie wächst. Supabase ist ein Online-Dienst, nicht der eigene PC.',
     en: ['Later', 'Own online server with login (Supabase)', 'Idea', 'User', 'Everyone signs in with their own name, changes are live instantly, rights per person. Automatic saving for everyone already works via GitHub (v2.3) – Supabase would be the next step. Supabase is an online service, not your own PC.'] },
-  { bereich: 'Später', funktion: 'Essensplan für die Woche', status: 'Idee', idee: 'Claude',
-    beschreibung: 'Rezepte auf Wochentage ziehen, daraus die Einkaufsliste (wie Paprika/Mealie).',
-    en: ['Later', 'Weekly meal plan', 'Idea', 'Claude', 'Put recipes on weekdays and build the shopping list from it (like Paprika/Mealie).'] },
   { bereich: 'Fertig', funktion: 'Leiste links, Auswahl-Menüs, Reiter Über/Änderungen', status: 'Fertig (v3)', idee: 'Nutzer',
     beschreibung: 'Alle Bereiche in einer Leiste links wie beim ARGOS-Tracker, Titel im Kasten, Auswahl-Menüs für Zeiten, Kosten und Kalorien.',
     en: ['Done', 'Sidebar, drop-downs, About/Changes tabs', 'Done (v3)', 'User', 'All sections in a sidebar like ARGOS-Tracker, title in a box, drop-downs for times, cost and calories.'] },
@@ -581,21 +632,12 @@ const PLANNED = [
   { bereich: 'Später', funktion: 'App aufs Handy installieren', status: 'Geplant', idee: 'Claude',
     beschreibung: 'Symbol auf dem Startbildschirm, öffnet ohne Browser-Leiste, funktioniert auch offline (PWA).',
     en: ['Later', 'Install the app on the phone', 'Planned', 'Claude', 'Icon on the home screen, opens without the browser bar, also works offline (PWA).'] },
-  { bereich: 'Später', funktion: 'Einkaufsliste', status: 'Idee', idee: 'Claude',
-    beschreibung: 'Rezepte auswählen → Zutaten werden zu einer Einkaufsliste zusammengefasst (zum Abhaken oder Drucken).',
-    en: ['Later', 'Shopping list', 'Idea', 'Claude', 'Pick recipes → ingredients are combined into a shopping list (to tick off or print).'] },
-  { bereich: 'Später', funktion: 'Portionen umrechnen', status: 'Idee', idee: 'Claude',
-    beschreibung: 'Aus 4 Personen 6 machen – Mengen werden automatisch umgerechnet.',
-    en: ['Later', 'Scale servings', 'Idea', 'Claude', 'Turn 4 servings into 6 – amounts are recalculated automatically.'] },
   { bereich: 'Später', funktion: 'Genauere Nährwerte', status: 'Idee', idee: 'Claude',
     beschreibung: 'Kalorien und Nährwerte aus einer Lebensmittel-Datenbank statt KI-Schätzung.',
     en: ['Later', 'More accurate nutrition', 'Idea', 'Claude', 'Calories and nutrition from a food database instead of an AI estimate.'] },
   { bereich: 'Später', funktion: 'Fotos als eigene Dateien', status: 'Idee', idee: 'Claude',
     beschreibung: 'Wenn es sehr viele Fotos werden: Fotos getrennt speichern, damit die Familien-Sammlung schnell lädt.',
     en: ['Later', 'Photos as separate files', 'Idea', 'Claude', 'If there are very many photos: store them separately so the family collection loads quickly.'] },
-  { bereich: 'Später', funktion: 'Zusammenlegen mit „Resteverwertung“', status: 'Idee', idee: 'Nutzer',
-    beschreibung: 'Rezepte aus Resten (eigenes Projekt) mit dem GISELA Codex verbinden: „Was kann ich aus dem kochen, was noch da ist?“',
-    en: ['Later', 'Merge with “leftovers” project', 'Idea', 'User', 'Connect leftover recipes (separate project) with GISELA Codex: “What can I cook with what is left?”'] },
   { bereich: 'Fertig', funktion: 'Familien-Sammlung verschlüsselt auf GitHub', status: 'Fertig (v2)', idee: 'Nutzer',
     beschreibung: 'Alle Rezepte mit Familien-Passwort online, auch für den Bruder in den USA.',
     en: ['Done', 'Encrypted family collection on GitHub', 'Done (v2)', 'User', 'All recipes online with a family password, also for the brother in the USA.'] },
@@ -656,7 +698,7 @@ const GH_REPO = 'VrilyaSSLuxion/GISELA-Codex';
    ========================================================= */
 const SETTINGS_KEY = 'gisela-einstellungen-v1';
 function loadSettings() {
-  const def = { theme: 'argos', aiProvider: 'gemini', apiKey: '', geminiKey: '', famPass: '', ghToken: '', shareKey: true, shareTok: true, famLast: 0, famDirty: false };
+  const def = { theme: 'argos', aiProvider: 'gemini', apiKey: '', geminiKey: '', famPass: '', ghToken: '', shareKey: true, shareTok: true, famLast: 0, famDirty: false, favs: [] };
   let s = {};
   try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) {}
   if (!s.v2) { s.theme = 'argos'; s.v2 = true; }   // Argos ist ab v2 Standard
@@ -819,7 +861,7 @@ function applyTheme() {
   if (t) document.querySelector('meta[name=theme-color]').content = t.meta;
 }
 let currentView = () => showList();
-const APP_VERSION = 'v3';
+const APP_VERSION = 'v4';
 function setTheme(id) { settings.theme = id; saveSettings(); applyTheme(); renderHeader(); closeMenus(); if ($('.themes')) showLook(); }
 function setLang(l) { LANG = l; localStorage.setItem('gisela-lang', l); renderHeader(); closeMenus(); currentView(); }
 function view(fn) { fn(); }
@@ -829,6 +871,9 @@ const NAV = [
   ['h', 'Rezepte'],
   ['list', '📖', 'Alle Rezepte', 'showList()'],
   ['new', '＋', 'Neues Rezept', 'showForm()', 'primary'],
+  ['pantry', '🥕', 'Was koche ich mit …?', 'showPantry()'],
+  ['plan', '📅', 'Essensplan', 'showPlan()'],
+  ['shop', '🛒', 'Einkaufsliste', 'showShop()'],
   ['print', '🖨️', 'Sammlung drucken', 'printCollection()'],
   ['h', 'Familie & Daten'],
   ['family', '👪', 'Familien-Sammlung', 'showFamily()'],
@@ -841,6 +886,8 @@ const NAV = [
   ['planned', '🗺', 'Geplant', 'showPlanned()'],
   ['changes', '📝', 'Änderungen', 'showChanges()'],
   ['similar', '🔍', 'Ähnliche Programme', 'showSimilar()'],
+  ['compare', '🧩', 'Funktionen-Vergleich', 'showCompare()'],
+  ['links', '🔗', 'Konten & Links', 'showLinks()'],
   ['names', '📜', 'Programmname', 'showNames()'],
   ['about', 'ℹ️', 'Über GISELA Codex', 'showAbout()']
 ];
@@ -848,18 +895,20 @@ function renderNav() {
   const el = $('#side'); if (!el || !data) return;
   const n = live().filter(r => !String(r.id).startsWith('beispiel')).length;
   el.innerHTML = NAV.map(x => x[0] === 'h' ? `<h4>${T(x[1])}</h4>` :
-    `<button class="navbtn ${x[4] || ''} ${navKey === x[0] ? 'on' : ''}" onclick="${x[3]}"><span class="ic">${x[1]}</span>${T(x[2])}</button>`).join('') +
+    `<button class="navbtn ${x[4] || ''} ${navKey === x[0] ? 'on' : ''}" onclick="${x[3]}"><span class="ic">${x[1]}</span>${T(x[2])}${x[0] === 'shop' && shopOpen() ? `<span class="badge">${shopOpen()}</span>` : ''}</button>`).join('') +
     `<div class="side-foot">${APP_VERSION} · ${n} ${T('eigene Rezepte')}<br>${settings.famPass && settings.famLast ? '👪 ' + T('Familie verbunden') + (settings.famPass && ghTok() ? ' · ☁ ' + T('automatisch') : '') : T('Nur auf diesem Gerät')}</div>`;
 }
 
 /* =========================================================
    Liste / Startseite
    ========================================================= */
-let filter = { q: '', cats: [], author: '' };
+let filter = { q: '', cats: [], author: '', time: '', cost: '', kcal: '', sort: 'name', fav: false };
 
 function filteredRecipes() {
   const q = filter.q.trim().toLowerCase();
-  return sortedRecipes(live().filter(r => {
+  return sortRecipes(live().filter(r => {
+    if (filter.fav && !isFav(r.id)) return false;
+    if (!inBucket(totalMinutes(r), filter.time) || !inBucket(toEuro(r), filter.cost) || !inBucket(toKcal(r), filter.kcal)) return false;
     if (filter.cats.length && !filter.cats.every(c => (r.categories || []).includes(c))) return false;
     if (filter.author && r.author !== filter.author) return false;
     if (q) {
@@ -893,6 +942,8 @@ function showList() {
       <button class="chip ${filter.author ? '' : 'on'}" onclick="setAuthor('')">${T('Allen')}</button>
       ${authors.map(a => `<button class="chip ${filter.author === a ? 'on' : ''}" onclick="setAuthor(${esc(JSON.stringify(a))})">${esc(a)}</button>`).join('')}
     </div>` : ''}
+    ${filterBar()}
+    <div class="meta" id="count" style="margin:-6px 0 8px"></div>
     <div class="list" id="list"></div>
 `;
   $('#q').addEventListener('input', e => { filter.q = e.target.value; renderList(); });
@@ -905,19 +956,22 @@ function renderList() {
     $('#list').innerHTML = `<div class="empty">${T('Noch keine Rezepte.')}<br><br><button class="big" onclick="showForm()">${T('🎤 Erstes Rezept diktieren')}</button></div>`;
     return;
   }
-  if (!list.length) { $('#list').innerHTML = `<div class="empty">${T('Kein Rezept passt zu dieser Auswahl.')}</div>`; return; }
+  const nAll = live().length;
+  $('#count').textContent = list.length === nAll ? nAll + ' ' + T('Rezepte') : list.length + ' ' + OF() + ' ' + nAll + ' ' + T('Rezepten passen');
+  if (!list.length) { $('#list').innerHTML = `<div class="empty">${T('Kein Rezept passt zu dieser Auswahl.')}<br><br><button class="light" onclick="resetFilter()">${T('Filter zurücksetzen')}</button></div>`; return; }
   $('#list').innerHTML = list.map(r => {
     const parent = r.variantOf && byId(r.variantOf);
     const nVar = variantsOf(r.id).length;
     const nRep = liveReports(r).length;
     const img = heroPhoto(r);
     return `<div class="card" onclick="showRecipe('${r.id}')">
+      <button class="fav" title="${T('Liebling')}" onclick="toggleFav('${r.id}', event)">${isFav(r.id) ? '❤️' : '🤍'}</button>
       ${img ? `<img class="thumb" src="${img}" alt="">` : ''}
       <div class="cbody">
         <h3>${esc(r.title)}</h3>
         ${parent ? `<div class="variant-of">${T('Variante von')} „${esc(parent.title)}“</div>` : ''}
         <div>${(r.categories || []).map(c => `<span class="tag">${esc(T(c))}</span>`).join('')}</div>
-        <div class="meta">${r.author ? T('von') + ' ' + esc(r.author) : ''}${r.time ? ' · ⏱ ' + esc(r.time) : ''}${nVar ? ` · ${nVar} ${nVar > 1 ? T('Varianten') : T('Variante')}` : ''}${nRep ? ` · 👩‍🍳 ${nRep === 1 ? T('1× gekocht') : nRep + ' ' + T('mal gekocht')}` : ''}</div>
+        <div class="meta">${r.author ? T('von') + ' ' + esc(r.author) : ''}${r.time ? ' · ⏱ ' + esc(r.time) : ''}${r.cost ? ' · 💶 ' + esc(r.cost) : ''}${nVar ? ` · ${nVar} ${nVar > 1 ? T('Varianten') : T('Variante')}` : ''}${nRep ? ` · 👩‍🍳 ${nRep === 1 ? T('1× gekocht') : nRep + ' ' + T('mal gekocht')}` : ''}</div>
       </div>
     </div>`;
   }).join('');
@@ -943,11 +997,11 @@ function factsHtml(r, forPrint) {
   return `<div class="facts">${f.map(x => `<div class="fact"><small>${x[0]} ${T(x[1])}</small>${esc(x[2])}</div>`).join('')}</div>`;
 }
 
-function recipeBody(r, forPrint) {
-  const ing = lines(r.ingredients), steps = lines(r.steps);
+function recipeBody(r, forPrint, factor = 1, beforeIng = '') {
+  const ing = lines(r.ingredients).map(l => scaleLine(l, factor)), steps = lines(r.steps);
   const parent = r.variantOf && byId(r.variantOf);
   const img = heroPhoto(r);
-  const ingHtml = ing.length ? `<h4>${T('Zutaten')}</h4><ul>${ing.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '';
+  const ingHtml = ing.length ? `<h4>${T('Zutaten')}</h4>${beforeIng}<ul>${ing.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '';
   const stepHtml = steps.length ? `<h4>${T('Zubereitung')}</h4><ol>${steps.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : '';
   return `
     ${img && !forPrint ? `<img class="hero" src="${img}" alt="" onclick="zoomImg(this.src)">` : ''}
@@ -971,14 +1025,17 @@ function showRecipe(id) {
   $('#app').innerHTML = `
     <div class="actions noprint" style="margin:0 0 14px">
       <button class="light" onclick="showList()">${T('← Zurück')}</button>
-      <button onclick="printRecipes(['${r.id}'])">${T('🖨️ Drucken')}</button>
+      <button onclick="startCook('${r.id}')">${T('👩‍🍳 Kochmodus')}</button>
+      <button class="light" onclick="addToShop('${r.id}', scaleFactor(byId('${r.id}')))">${T('🛒 Auf die Einkaufsliste')}</button>
+      <button class="light" onclick="toggleFav('${r.id}')">${isFav(r.id) ? '❤️ ' + T('Liebling') : '🤍 ' + T('Als Liebling merken')}</button>
+      <button class="light" onclick="printRecipes(['${r.id}'])">${T('🖨️ Drucken')}</button>
       <button class="light" onclick="showForm('${r.id}')">${T('✏️ Bearbeiten')}</button>
       <button class="light" onclick="newVariant('${r.id}')">${T('➕ Eigene Version / Variante')}</button>
       <button class="ai" onclick="aiVariantDialog('${r.id}')">${T('✨ KI-Variante')}</button>
       <button class="danger" onclick="deleteRecipe('${r.id}')">${T('🗑 Löschen')}</button>
     </div>
     <div class="recipe">
-      ${recipeBody(r, false)}
+      ${recipeBody(r, false, scaleFactor(r), scalerHtml(r))}
       ${parent || vars.length ? `<div class="variants">
         ${parent ? `<div>${T('Original')}: <a onclick="showRecipe('${parent.id}')">${esc(parent.title)}</a></div>` : ''}
         ${vars.length ? `<div>${LANG === 'en' ? 'Variants' : 'Varianten'}: ${vars.map(v => `<a onclick="showRecipe('${v.id}')">${esc(v.title)}</a>${v.author ? ` <span class="meta">(${esc(v.author)})</span>` : ''}`).join(' · ')}</div>` : ''}
@@ -1966,6 +2023,11 @@ function showBackup() {
       <button class="light" onclick="printCollection()">${T('🖨️ Sammlung drucken')}</button>
     </div>
     <div class="panel">
+      <h3>${T('📊 Als Tabelle (Excel)')}</h3>
+      <p>${T('Alle Rezepte als Tabelle zum Öffnen in Excel oder LibreOffice – zum Durchsehen, Sortieren oder Ausdrucken als Liste. Fotos sind nicht dabei. Zum Wiederherstellen bitte die Sicherung oben nehmen.')}</p>
+      <button class="light" onclick="exportCSV()">${T('📊 Tabelle speichern')}</button>
+    </div>
+    <div class="panel">
       <h3>${T('👪 Familien-Sammlung')}</h3>
       <p>${settings.famPass && settings.famLast ? `<span class="ok">✓</span> ${T('Verbunden – jedes gespeicherte Rezept kommt automatisch in die Familien-Sammlung. Eine Sicherung ist trotzdem ab und zu gut.')}` : T('Noch nicht verbunden. Mit der Familien-Sammlung sind alle Rezepte zusätzlich verschlüsselt online.')}</p>
       <button class="light" onclick="showFamily()">${T('👪 Familien-Sammlung')}</button>
@@ -1973,6 +2035,8 @@ function showBackup() {
 }
 
 const CHANGES = [
+  { v: 'v4', d: '19.12.2026', de: ['Filter in der Rezeptliste: Zeit, Kosten, Kalorien – und Sortieren (schnellste, günstigste, neueste, meistgekocht, beste Bewertung)', '❤️ Lieblinge und 🎲 „Was koche ich heute?“', 'Portionen umrechnen: aus 4 Personen 6 machen, die Mengen rechnen sich um', '👩‍🍳 Kochmodus: großer Text, Schritt für Schritt, Bildschirm bleibt an, Timer direkt im Schritt, Vorlesen', '🛒 Einkaufsliste zum Abhaken, Teilen (z. B. WhatsApp) und Drucken', '📅 Essensplan für die Woche – alle Zutaten mit einem Tipp auf die Einkaufsliste', '🥕 „Was koche ich mit …?“: Rezepte aus dem, was noch da ist, oder eine KI-Idee', '🔗 Konten & Links, 🧩 Funktionen-Vergleich mit anderen Rezept-Apps und den eigenen Programmen', '📊 Alle Rezepte als Tabelle für Excel'],
+    en: ['Filters in the recipe list: time, cost, calories – and sorting', '❤️ Favourites and 🎲 “What shall I cook today?”', 'Scale servings: amounts are recalculated', '👩‍🍳 Cook mode: large text, step by step, screen stays on, timers, read aloud', '🛒 Shopping list to tick off, share and print', '📅 Weekly meal plan – all ingredients to the shopping list in one tap', '🥕 “What can I cook with …?”: recipes from what is left, or an AI idea', '🔗 Accounts & links, 🧩 feature comparison', '📊 All recipes as a table for Excel'] },
   { v: 'v3', d: '19.12.2026', de: ['Leiste links mit allen Bereichen (Rezepte, Familie, Sichern, Aussehen, KI, Hilfe, Geplant, Änderungen, Ähnliche Programme, Programmname, Über)', 'Titel „GISELA Codex“ im Kasten in der Titelleiste', 'Auswahl-Menüs bei Portionen, Vorbereitung, Koch-/Backzeit, Gesamtzeit, Kosten und Kalorien – eigene Angaben gehen weiter', 'Neue Reiter „Über GISELA Codex“ (wie die Idee entstanden ist), „Änderungen“ und „Ähnliche Programme“', 'Eigene Seiten „Aussehen & Sprache“ und „Sichern & Laden“'],
     en: ['Sidebar on the left with all sections', '“GISELA Codex” title in a box in the title bar', 'Drop-down menus for servings, prep, cooking/baking time, total time, cost and calories – own values still possible', 'New tabs “About”, “Changes” and “Similar apps”', 'Own pages “Look & language” and “Backup & restore”'] },
   { v: 'v2.3', d: '19.12.2026', de: ['Jedes gespeicherte Rezept kommt automatisch in die Familien-Sammlung – auch von Gisela, ohne Sicherung zu verschicken', 'Meldung „☁ Für die ganze Familie gespeichert“, ohne Internet wird nachgeholt'], en: ['Every saved recipe goes into the family collection automatically', 'Message “☁ Saved for the whole family”; retried later when offline'] },
@@ -2001,7 +2065,7 @@ const SIMILAR = [
   ['Cookidoo (Thermomix)', 'App + Web', 'Abo ca. 5 €/Monat', 'Schritt-für-Schritt-Kochen mit dem Gerät.', 'Nur mit Thermomix sinnvoll, Abo.', '—'],
   ['KptnCook', 'App', 'kostenlos / Abo', 'Schöne Schritt-Fotos, Einkaufsliste.', 'Nur fertige Rezepte, keine eigenen Familienrezepte.', 'Idee: Schritt-Fotos'],
   ['Google Keep / Notizen', 'App', 'kostenlos', 'Schnell etwas aufschreiben oder einsprechen.', 'Keine Ordnung, keine Varianten, kein Rezeptbuch.', '—'],
-  ['GISELA Codex', 'Web (Handy + PC)', 'kostenlos', 'Einfach erzählen, KI ordnet, Varianten für Kinder/koscher, verschlüsselte Familien-Sammlung, Rezeptbuch drucken.', 'Noch keine Einkaufsliste und kein Essensplan (siehe „Geplant“).', '—']
+  ['GISELA Codex', 'Web (Handy + PC)', 'kostenlos', 'Einfach erzählen, KI ordnet, Varianten für Kinder/koscher, verschlüsselte Familien-Sammlung, Rezeptbuch drucken.', 'Noch kein Import von Webseiten (siehe „Geplant“). Vergleich Funktion für Funktion unter „Funktionen-Vergleich“.', '—']
 ];
 function showSimilar() {
   setView(showSimilar, 'similar');
@@ -2025,7 +2089,7 @@ function showAbout() {
       <h4>How the idea came about</h4>
       <p>Gisela has cooked for the family for decades – much of it was never written down, it is in her head. Typing is tedious, a recipe app with forms is too complicated. So the idea: she just tells it, like explaining it to someone in the kitchen, and the app does the rest. Juliane cooks for her kids and needs variants (less salt, organic); the brother lives in the USA and should be able to cook along.</p>
       <h4>How the app came about</h4>
-      <p>Started on 29 Nov 2026 on the old Lenovo M700, built in one long chat with Claude Code on 18–19 Dec 2026: v1 (dictation, AI sorting, categories, printing) → v2 (Argos design, photos & “cooked by”, Gemini for free, encrypted family collection) → invite link and automatic saving → v3 (sidebar, drop-downs, these tabs).</p>
+      <p>Started on 29 Nov 2026 on the old Lenovo M700, built in one long chat with Claude Code on 18–19 Dec 2026: v1 (dictation, AI sorting, categories, printing) → v2 (Argos design, photos & “cooked by”, Gemini for free, encrypted family collection) → invite link and automatic saving → v3 (sidebar, drop-downs, these tabs) → v4 (filters, favourites, scaling, cook mode with timers, shopping list, meal plan, “what can I cook with …?”, accounts & links, comparison).</p>
       <h4>The name</h4>
       <p>Like ARGOS and ABEM Vault, every letter stands for a Latin word: Gustus (taste), Ingredientia (ingredients), Sapor (flavour), Esca (food), Liber (book), Ars (art). Codex = bound book, Atlas Culinarius = atlas of cooking. All other suggestions are under “Program name”.</p>
       <h4>Principles</h4>
@@ -2044,6 +2108,7 @@ function showAbout() {
         <li><b>18.12.2026 – v2:</b> Argos-Design als Standard, Deutsch/Englisch, Fotos und „gekocht von …“ wie bei Chefkoch, KI-Varianten, Zeiten/Kosten/Kalorien, Google Gemini kostenlos, verschlüsselte Familien-Sammlung.</li>
         <li><b>19.12.2026:</b> Link auf der Homepage, einfache Erklärung, Gemini eingerichtet (mit dem Gmail-Konto, weil Google beim anderen Konto keine kostenlose Stufe erlaubt), Einladungs-Link und automatisches Speichern für die ganze Familie.</li>
         <li><b>19.12.2026 – v3:</b> Leiste links, Titel im Kasten, Auswahl-Menüs, Reiter Über/Änderungen/Ähnliche Programme.</li>
+        <li><b>19.12.2026 – v4:</b> Alles, was andere Rezept-Apps können: Filter nach Zeit und Kosten, Lieblinge, Portionen umrechnen, Kochmodus mit Timer, Einkaufsliste, Essensplan, „Was koche ich mit …?“ (Idee aus dem Projekt Resteverwertung), Konten & Links, Funktionen-Vergleich.</li>
       </ul>
       <h4>Der Name</h4>
       <p>Wie bei ARGOS und ABEM Vault steht jeder Buchstabe für ein lateinisches Wort: <b>G</b>ustus (Geschmack), <b>I</b>ngredientia (Zutaten), <b>S</b>apor (Würze), <b>E</b>sca (Speise), <b>L</b>iber (Buch), <b>A</b>rs (Kunst). <b>Codex</b> heißt gebundenes Buch, <b>Atlas Culinarius</b> „Atlas der Kochkunst“. Alle anderen Vorschläge stehen unter „Programmname“.</p>
@@ -2095,6 +2160,508 @@ function showPlanned() {
 }
 
 /* =========================================================
+   v4: Filter & Sortierung, Lieblinge, Portionen umrechnen,
+   Einkaufsliste, Essensplan, Kochmodus mit Timer,
+   „Was koche ich mit …?“, Konten & Links, Funktionen-Vergleich
+   ========================================================= */
+
+/* ---------- Angaben als Zahl lesen (Minuten, Euro, kcal) ---------- */
+function OF() { return LANG === 'en' ? 'of' : 'von'; }
+function normNum(s) {
+  return String(s || '').toLowerCase()
+    .replace(/anderthalb|eineinhalb/g, '1.5')
+    .replace(/(\d)\s*½/g, '$1.5').replace(/(\d)\s*¼/g, '$1.25').replace(/(\d)\s*¾/g, '$1.75')
+    .replace(/½/g, '0.5').replace(/¼/g, '0.25').replace(/¾/g, '0.75')
+    .replace(/halbe?n?\s+stunde/g, '0.5 stunde').replace(/\beine?\s+stunde/g, '1 stunde')
+    .replace(/(\d),(\d)/g, '$1.$2');
+}
+/* „unter 30“ zählt als knapp 30, „über 2 Stunden“ als etwas mehr; bei Spannen zählt der obere Wert */
+function edge(s, v) { return /unter|bis |weniger/.test(s) ? v * 0.97 : /über|mehr als/.test(s) ? v * 1.03 : v; }
+function toMinutes(raw) {
+  const s = normNum(raw);
+  if (!s.trim()) return null;
+  if (/kein/.test(s)) return 0;
+  if (/nacht|vortag/.test(s)) return 24 * 60;
+  const re = /(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(std|stunden?|h\b|min)?/g;
+  const parts = []; let m;
+  while ((m = re.exec(s))) parts.push({ v: parseFloat(m[2] || m[1]), u: m[3] || '' });
+  if (!parts.length) return null;
+  let last = '';
+  for (let i = parts.length - 1; i >= 0; i--) { if (parts[i].u) last = parts[i].u; else parts[i].u = last; }
+  const total = parts.reduce((t, p) => t + (/^(std|stunde|h)/.test(p.u) ? p.v * 60 : p.u ? p.v : (p.v <= 5 ? p.v * 60 : p.v)), 0);
+  return Math.round(edge(s, total));
+}
+function totalMinutes(r) {
+  const t = toMinutes(r.time); if (t !== null) return t;
+  const a = toMinutes(r.prepTime), b = toMinutes(r.cookTime);
+  return a === null && b === null ? null : (a || 0) + (b || 0);
+}
+function firstNum(raw) {
+  const s = normNum(raw);
+  const m = s.match(/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?/);
+  return m ? edge(s, parseFloat(m[2] || m[1])) : null;
+}
+function servingsOf(r) { const m = normNum(r.servings).match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; }
+function toEuro(r) {
+  const v = firstNum(r.cost); if (v === null) return null;
+  return /portion|person|stück/.test(normNum(r.cost)) ? v * (servingsOf(r) || 4) : v;
+}
+function toKcal(r) { return firstNum(r.calories); }
+function avgStars(r) { const s = liveReports(r).map(p => p.rating).filter(Boolean); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : 0; }
+
+/* ---------- Filter & Sortierung ---------- */
+const F_TIME = [['', 'Zeit: alle'], [15, 'bis 15 Minuten'], [30, 'bis 30 Minuten'], [45, 'bis 45 Minuten'], [60, 'bis 1 Stunde'], [120, 'bis 2 Stunden'], [-120, 'über 2 Stunden']];
+const F_COST = [['', 'Kosten: alle'], [5, 'bis 5 €'], [10, 'bis 10 €'], [20, 'bis 20 €'], [-20, 'über 20 €']];
+const F_KCAL = [['', 'Kalorien: alle'], [400, 'bis 400 kcal'], [600, 'bis 600 kcal'], [-600, 'über 600 kcal']];
+const F_SORT = [['name', 'Sortieren: A–Z'], ['fast', 'Schnellste zuerst'], ['cheap', 'Günstigste zuerst'], ['light', 'Wenigste Kalorien zuerst'], ['new', 'Neueste zuerst'], ['cooked', 'Am häufigsten gekocht'], ['stars', 'Beste Bewertung']];
+function inBucket(v, b) { if (b === '' || b === undefined) return true; if (v === null) return false; return b > 0 ? v <= b : v > -b; }
+function sortRecipes(list) {
+  const base = sortedRecipes(list);
+  const key = { fast: totalMinutes, cheap: toEuro, light: toKcal, new: r => -(r.created || 0), cooked: r => -liveReports(r).length, stars: r => -avgStars(r) }[filter.sort];
+  if (!key) return base;
+  return base.sort((a, b) => { const x = key(a), y = key(b); return (x === null) - (y === null) || (x || 0) - (y || 0); });
+}
+function filterBar() {
+  const sel = (k, opts) => `<select onchange="setF('${k}', this.value)" class="${filter[k] !== '' && filter[k] !== 'name' ? 'on' : ''}">${opts.map(([v, l]) => `<option value="${v}" ${String(filter[k]) === String(v) ? 'selected' : ''}>${T(l)}</option>`).join('')}</select>`;
+  return `<div class="filters">
+    ${sel('time', F_TIME)}${sel('cost', F_COST)}${sel('kcal', F_KCAL)}${sel('sort', F_SORT)}
+    <button class="chip ${filter.fav ? 'on' : ''}" onclick="setF('fav', ${!filter.fav})">❤️ ${T('Lieblinge')}</button>
+    <button class="chip" onclick="randomRecipe()">🎲 ${T('Was koche ich heute?')}</button>
+  </div>`;
+}
+function setF(k, v) { filter[k] = (k === 'sort' || k === 'fav' || v === '') ? v : Number(v); showList(); }
+function resetFilter() { filter = { q: '', cats: [], author: '', time: '', cost: '', kcal: '', sort: 'name', fav: false }; showList(); }
+function randomRecipe() {
+  const l = filteredRecipes(); if (!l.length) { alert(T('Kein Rezept passt zu dieser Auswahl.')); return; }
+  showRecipe(l[Math.floor(Math.random() * l.length)].id);
+}
+
+/* ---------- Lieblinge (nur auf diesem Gerät) ---------- */
+function isFav(id) { return (settings.favs || []).includes(id); }
+function toggleFav(id, ev) {
+  if (ev) ev.stopPropagation();
+  settings.favs = isFav(id) ? settings.favs.filter(x => x !== id) : (settings.favs || []).concat(id);
+  saveSettings(); currentView();
+}
+
+/* ---------- Portionen umrechnen ---------- */
+const FRAC = { '½': .5, '¼': .25, '¾': .75, '⅓': 1 / 3, '⅔': 2 / 3 };
+const QTY = '(?:\\d+\\/\\d+|\\d+(?:[.,]\\d+)?(?:\\s*[½¼¾⅓⅔])?|[½¼¾⅓⅔])';
+const QTY_RE = new RegExp('^(ca\\.\\s*|etwa\\s*)?(' + QTY + ')(\\s*[–-]\\s*(' + QTY + '))?');
+function parseQty(t) {
+  t = t.trim().replace(',', '.'); let m;
+  if ((m = t.match(/^(\d+)\/(\d+)$/))) return m[1] / m[2];
+  if ((m = t.match(/^(\d*(?:\.\d+)?)\s*([½¼¾⅓⅔])$/))) return (parseFloat(m[1]) || 0) + FRAC[m[2]];
+  return parseFloat(t);
+}
+function fmtQty(v) {
+  if (v >= 100) return String(Math.round(v / 5) * 5);
+  if (v >= 10) return String(Math.round(v));
+  const w = Math.floor(v), f = v - w;
+  const fr = [[0, ''], [.25, '¼'], [1 / 3, '⅓'], [.5, '½'], [2 / 3, '⅔'], [.75, '¾'], [1, '']].reduce((a, b) => Math.abs(b[0] - f) < Math.abs(a[0] - f) ? b : a);
+  const whole = fr[0] === 1 ? w + 1 : w;
+  return whole ? whole + fr[1] : (fr[1] || '¼');
+}
+function scaleLine(line, f) {
+  if (!f || f === 1) return line;
+  return line.replace(QTY_RE, (all, pre, a, rng, b) => (pre || '') + fmtQty(parseQty(a) * f) + (b ? '–' + fmtQty(parseQty(b) * f) : ''));
+}
+const scaleN = {};
+function scaleFactor(r) { const b = servingsOf(r); return b && scaleN[r.id] ? scaleN[r.id] / b : 1; }
+function scalerHtml(r) {
+  const b = servingsOf(r); if (!b || !lines(r.ingredients).length) return '';
+  const n = scaleN[r.id] || b;
+  const unit = String(r.servings).replace(/^\D*\d+(?:[.,]\d+)?\s*/, '');
+  return `<div class="scaler noprint">🍽 <button class="light small" onclick="scaleBy('${r.id}', -1)">−</button><b>${n}</b> ${esc(unit)}<button class="light small" onclick="scaleBy('${r.id}', 1)">＋</button>
+    ${n !== b ? `<span class="hint">${T('umgerechnet, Original')}: ${esc(r.servings)} · <a onclick="scaleBy('${r.id}', 0)">${T('zurück')}</a></span>` : `<span class="hint">${T('Mengen umrechnen')}</span>`}</div>`;
+}
+function scaleBy(id, d) {
+  const r = byId(id), b = servingsOf(r);
+  scaleN[id] = d === 0 ? b : Math.max(1, (scaleN[id] || b) + d);
+  showRecipe(id);
+}
+
+/* ---------- Einkaufsliste (bleibt auf diesem Gerät) ---------- */
+const SHOP_KEY = 'gisela-einkauf-v1';
+function shopLoad() { try { return JSON.parse(localStorage.getItem(SHOP_KEY)) || []; } catch (e) { return []; } }
+function shopSave(l) { localStorage.setItem(SHOP_KEY, JSON.stringify(l)); renderNav(); }
+function shopOpen() { return shopLoad().filter(i => !i.done).length; }
+function addToShop(id, factor, quiet) {
+  const r = byId(id); if (!r) return 0;
+  const items = lines(r.ingredients).filter(t => !/:$/.test(t));
+  const l = shopLoad();
+  items.forEach(t => l.push({ id: uid(), text: scaleLine(t, factor || 1), done: false, from: r.title }));
+  shopSave(l);
+  if (!quiet) toast(items.length ? '🛒 ' + items.length + ' ' + T('Zutaten auf der Einkaufsliste') : T('Dieses Rezept hat keine Zutaten.'), !items.length);
+  return items.length;
+}
+function showShop() {
+  setView(showShop, 'shop'); stopDictation();
+  const l = shopLoad(), groups = {};
+  l.forEach(i => { const g = i.from || T('Eigene Einträge'); (groups[g] = groups[g] || []).push(i); });
+  $('#app').innerHTML = `<div class="panel"><h3>🛒 ${T('Einkaufsliste')}</h3>
+    <p class="hint">${T('Zutaten kommen über „🛒 Auf die Einkaufsliste“ im Rezept oder aus dem Essensplan hierher. Antippen = abhaken. Die Liste bleibt auf diesem Gerät.')}</p>
+    <div class="toolbar"><input type="text" id="shop-new" placeholder="${esc(T('Eigenen Eintrag hinzufügen, z. B. Milch'))}"><button onclick="shopAdd()">＋ ${T('Hinzufügen')}</button></div>
+    ${l.length ? Object.keys(groups).map(g => `<h4>${esc(g)}</h4><ul class="shop">${groups[g].map(i => `<li class="${i.done ? 'done' : ''}" onclick="shopToggle('${i.id}')"><span class="box">${i.done ? '✓' : ''}</span><span style="flex:1">${esc(i.text)}</span><button class="light small" title="${T('Entfernen')}" onclick="shopDel('${i.id}', event)">✕</button></li>`).join('')}</ul>`).join('')
+      : `<div class="empty">${T('Die Einkaufsliste ist leer.')}</div>`}
+    <div class="actions">
+      <button onclick="shopShare()" ${l.length ? '' : 'disabled'}>📤 ${T('Teilen / kopieren')}</button>
+      <button class="light" onclick="shopPrint()" ${l.length ? '' : 'disabled'}>🖨️ ${T('Drucken')}</button>
+      <button class="light" onclick="shopClear(true)" ${l.some(i => i.done) ? '' : 'disabled'}>${T('Abgehakte entfernen')}</button>
+      <button class="danger" onclick="shopClear(false)" ${l.length ? '' : 'disabled'}>🗑 ${T('Alles löschen')}</button>
+    </div></div>`;
+  $('#shop-new').addEventListener('keydown', e => { if (e.key === 'Enter') shopAdd(); });
+}
+function shopAdd() { const v = $('#shop-new').value.trim(); if (!v) return; const l = shopLoad(); l.push({ id: uid(), text: v, done: false, from: '' }); shopSave(l); showShop(); $('#shop-new').focus(); }
+function shopToggle(id) { const l = shopLoad(); const i = l.find(x => x.id === id); if (i) i.done = !i.done; shopSave(l); showShop(); }
+function shopDel(id, ev) { ev.stopPropagation(); shopSave(shopLoad().filter(x => x.id !== id)); showShop(); }
+function shopClear(onlyDone) {
+  if (!onlyDone && !confirm(T('Die ganze Einkaufsliste löschen?'))) return;
+  shopSave(onlyDone ? shopLoad().filter(i => !i.done) : []); showShop();
+}
+function shopText() { return T('Einkaufsliste') + ':\n' + shopLoad().filter(i => !i.done).map(i => '• ' + i.text).join('\n'); }
+async function shopShare() {
+  const text = shopText();
+  try { if (navigator.share) { await navigator.share({ title: T('Einkaufsliste'), text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('📋 ' + T('Einkaufsliste kopiert – z. B. in WhatsApp einfügen')); }
+  catch (e) { prompt(T('Zum Kopieren markieren:'), text); }
+}
+function shopPrint() {
+  const l = shopLoad().filter(i => !i.done);
+  $('#printArea').innerHTML = `<section class="p-recipe"><h2>🛒 ${T('Einkaufsliste')}</h2><p class="p-meta">${fmtDate(Date.now())}</p>
+    <ul style="list-style:none;padding:0;font-size:13pt;line-height:1.9">${l.map(i => `<li>☐ ${esc(i.text)}${i.from ? ` <span style="color:#888;font-size:9pt">(${esc(i.from)})</span>` : ''}</li>`).join('')}</ul></section>`;
+  window.print();
+}
+
+/* ---------- Essensplan (Woche, bleibt auf diesem Gerät) ---------- */
+const PLAN_KEY = 'gisela-plan-v1';
+let planWeek = 0;
+function planLoad() { try { return JSON.parse(localStorage.getItem(PLAN_KEY)) || {}; } catch (e) { return {}; } }
+function planSave(p) { localStorage.setItem(PLAN_KEY, JSON.stringify(p)); }
+function isoDay(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function weekDays(off) {
+  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7 + off * 7);
+  return [...Array(7)].map((_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return x; });
+}
+function showPlan() {
+  setView(showPlan, 'plan'); stopDictation();
+  const p = planLoad(), days = weekDays(planWeek), recs = sortedRecipes(live()), today = isoDay(new Date());
+  const loc = LANG === 'en' ? 'en-GB' : 'de-DE';
+  const planned = days.filter(d => p[isoDay(d)] && byId(p[isoDay(d)])).length;
+  $('#app').innerHTML = `<div class="panel"><h3>📅 ${T('Essensplan')}</h3>
+    <p class="hint">${T('Für jeden Tag ein Rezept auswählen. Mit einem Tipp kommen alle Zutaten der Woche auf die Einkaufsliste. Der Plan bleibt auf diesem Gerät.')}</p>
+    <div class="actions" style="margin:6px 0 10px;align-items:center">
+      <button class="light small" onclick="planWeek--; showPlan()">‹ ${T('Woche davor')}</button>
+      <b>${days[0].toLocaleDateString(loc, { day: 'numeric', month: 'numeric' })} – ${days[6].toLocaleDateString(loc, { day: 'numeric', month: 'numeric', year: 'numeric' })}</b>
+      <button class="light small" onclick="planWeek++; showPlan()">${T('Woche danach')} ›</button>
+      ${planWeek ? `<button class="light small" onclick="planWeek = 0; showPlan()">${T('Diese Woche')}</button>` : ''}
+    </div>
+    ${days.map(d => { const k = isoDay(d), id = p[k] && byId(p[k]) ? p[k] : '';
+      return `<div class="pday ${k === today ? 'today' : ''}"><div class="pdname">${d.toLocaleDateString(loc, { weekday: 'long' })} <span class="meta">${d.toLocaleDateString(loc, { day: 'numeric', month: 'numeric' })}</span></div>
+        <select onchange="planSet('${k}', this.value)"><option value="">— ${T('nichts geplant')} —</option>${recs.map(r => `<option value="${r.id}" ${id === r.id ? 'selected' : ''}>${esc(r.title)}</option>`).join('')}</select>
+        ${id ? `<button class="light small" onclick="showRecipe('${id}')">${T('ansehen')}</button>` : ''}</div>`; }).join('')}
+    <div class="actions">
+      <button onclick="planShop()" ${planned ? '' : 'disabled'}>🛒 ${T('Zutaten der Woche auf die Einkaufsliste')}</button>
+      <button class="light" onclick="planRandom()" ${recs.length ? '' : 'disabled'}>🎲 ${T('Leere Tage zufällig füllen')}</button>
+      <button class="light" onclick="planClear()" ${planned ? '' : 'disabled'}>🗑 ${T('Woche leeren')}</button>
+    </div></div>`;
+}
+function planSet(k, id) { const p = planLoad(); if (id) p[k] = id; else delete p[k]; planSave(p); showPlan(); }
+function planRandom() {
+  const p = planLoad(), recs = live(); if (!recs.length) return;
+  const used = new Set(Object.values(p));
+  weekDays(planWeek).forEach(d => {
+    const k = isoDay(d); if (p[k] && byId(p[k])) return;
+    const free = recs.filter(r => !used.has(r.id)), pool = free.length ? free : recs;
+    const r = pool[Math.floor(Math.random() * pool.length)]; p[k] = r.id; used.add(r.id);
+  });
+  planSave(p); showPlan();
+}
+function planClear() { const p = planLoad(); weekDays(planWeek).forEach(d => delete p[isoDay(d)]); planSave(p); showPlan(); }
+function planShop() {
+  const p = planLoad(); let n = 0;
+  weekDays(planWeek).forEach(d => { const id = p[isoDay(d)]; if (id && byId(id)) n += addToShop(id, 1, true); });
+  toast('🛒 ' + n + ' ' + T('Zutaten auf der Einkaufsliste'));
+}
+
+/* ---------- Kochmodus: groß, Schritt für Schritt, Bildschirm bleibt an, Timer ---------- */
+let cook = null, wakeLock = null, timers = [], timerTick = null, audioCtx = null;
+async function keepAwake() { try { if (cook && 'wakeLock' in navigator && document.visibilityState === 'visible') { wakeLock = await navigator.wakeLock.request('screen'); if (cook) renderCook(); } } catch (e) {} }
+document.addEventListener('visibilitychange', keepAwake);
+document.addEventListener('keydown', e => {
+  if (!cook) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); cookGo(1); }
+  else if (e.key === 'ArrowLeft') cookGo(-1);
+  else if (e.key === 'Escape') endCook();
+});
+function startCook(id) {
+  const r = byId(id), steps = lines(r.steps);
+  if (!steps.length) { alert(T('Dieses Rezept hat noch keine Zubereitungsschritte.')); return; }
+  cook = { id, i: 0, steps, ing: lines(r.ingredients).map(t => scaleLine(t, scaleFactor(r))), title: r.title, showIng: false };
+  renderCook(); keepAwake();
+}
+function stepTimers(s) {
+  const out = [], re = /(\d+(?:\.\d+)?)(?:\s*[–-]\s*\d+(?:\.\d+)?)?\s*(stunden?|std|minuten|min)/g; let m;
+  const t = normNum(s);
+  while ((m = re.exec(t))) { const v = Math.round(parseFloat(m[1]) * (/^st/.test(m[2]) ? 60 : 1)); if (v > 0 && !out.includes(v)) out.push(v); }
+  return out.slice(0, 3);
+}
+function fmtMin(m) { return m >= 60 ? (Math.floor(m / 60) + ' ' + T('Std.') + (m % 60 ? ' ' + m % 60 + ' ' + T('Min.') : '')) : m + ' ' + T('Min.'); }
+function renderCook() {
+  let el = $('#cook');
+  if (!el) { el = document.createElement('div'); el.id = 'cook'; el.className = 'cook'; document.body.appendChild(el); }
+  const s = cook.steps[cook.i], last = cook.i === cook.steps.length - 1;
+  el.innerHTML = `
+    <div class="cook-top"><b>👩‍🍳 ${esc(cook.title)}</b><span class="meta">${T('Schritt')} ${cook.i + 1} ${OF()} ${cook.steps.length}${wakeLock && !wakeLock.released ? ' · ' + T('Bildschirm bleibt an') : ''}</span><button class="light" onclick="endCook()">✕ ${T('Beenden')}</button></div>
+    <div class="cook-bar"><span style="width:${(cook.i + 1) / cook.steps.length * 100}%"></span></div>
+    ${cook.showIng ? `<div class="cook-ing"><h4>${T('Zutaten')}</h4><ul>${cook.ing.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
+    <div class="cook-step">${esc(s)}</div>
+    <div id="timers"></div>
+    <div class="cook-tools">
+      ${stepTimers(s).map(m => `<button class="ai" onclick="startTimer(${m}, ${cook.i + 1})">⏲ ${fmtMin(m)} ${T('Timer')}</button>`).join('')}
+      <button class="light" onclick="speakStep()">🔊 ${T('Vorlesen')}</button>
+      <button class="light" onclick="cook.showIng = !cook.showIng; renderCook()">🥕 ${cook.showIng ? T('Zutaten ausblenden') : T('Zutaten zeigen')}</button>
+    </div>
+    <div class="cook-nav">
+      <button class="light big" onclick="cookGo(-1)" ${cook.i === 0 ? 'disabled' : ''}>← ${T('Zurück')}</button>
+      <button class="big" onclick="${last ? 'endCook()' : 'cookGo(1)'}">${last ? '✓ ' + T('Fertig – guten Appetit!') : T('Weiter') + ' →'}</button>
+    </div>`;
+  renderTimers();
+}
+function cookGo(d) { if (!cook) return; const n = cook.i + d; if (n < 0 || n >= cook.steps.length) return; cook.i = n; try { speechSynthesis.cancel(); } catch (e) {} renderCook(); }
+function endCook() {
+  if (timers.some(t => !t.done) && !confirm(T('Es läuft noch ein Timer. Kochmodus trotzdem beenden?'))) return;
+  cook = null; timers = []; clearInterval(timerTick); timerTick = null;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null;
+  const el = $('#cook'); if (el) el.remove();
+}
+function speakStep() {
+  if (!('speechSynthesis' in window)) { alert(T('Vorlesen geht in diesem Browser leider nicht.')); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(cook.steps[cook.i]); u.lang = 'de-DE'; u.rate = .95;
+  speechSynthesis.speak(u);
+}
+function startTimer(min, step) {
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
+  timers.push({ id: uid(), label: T('Schritt') + ' ' + step + ' · ' + fmtMin(min), end: Date.now() + min * 60000, done: false });
+  if (!timerTick) timerTick = setInterval(renderTimers, 1000);
+  renderTimers();
+}
+function beep() {
+  try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {}
+  if (!audioCtx) return;
+  [0, .5, 1].forEach(t => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination); g.gain.setValueAtTime(.25, audioCtx.currentTime + t); o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + .3); });
+}
+function renderTimers() {
+  const el = $('#timers'); const now = Date.now();
+  timers.forEach(t => { if (!t.done && now >= t.end) { t.done = true; beep(); } });
+  if (el) el.innerHTML = timers.map(t => { const left = Math.max(0, Math.round((t.end - now) / 1000));
+    return `<span class="timer ${t.done ? 'ring' : ''}">⏲ ${esc(t.label)} · <b>${t.done ? T('Fertig!') : Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0')}</b><button class="light small" onclick="stopTimer('${t.id}')">✕</button></span>`; }).join('');
+}
+function stopTimer(id) { timers = timers.filter(t => t.id !== id); renderTimers(); }
+
+/* ---------- „Was koche ich mit …?“ (Idee aus dem Projekt Resteverwertung) ---------- */
+let pantry = '';
+function pantryWords() { return pantry.toLowerCase().split(/[,;\n]+|\s+und\s+/).map(w => w.trim()).filter(w => w.length >= 3); }
+function stem(w) { return w.length > 4 ? w.replace(/(en|n|e|s)$/, '') : w; }
+function showPantry() {
+  setView(showPantry, 'pantry'); stopDictation();
+  $('#app').innerHTML = `<div class="panel"><h3>🥕 ${T('Was koche ich mit …?')}</h3>
+    <p class="hint">${T('Aufschreiben, was noch da ist – mit Komma getrennt. Die Rezepte aus der Sammlung mit den meisten Treffern stehen oben. Oder die KI macht einen neuen Vorschlag daraus.')}</p>
+    <div class="toolbar"><input type="search" id="pantry" placeholder="${esc(T('z. B. Zwiebeln, Hackfleisch, Tomaten, Nudeln'))}" value="${esc(pantry)}">
+      <button class="ai" id="btn-pantry-ai" onclick="pantryAI()">✨ ${T('KI-Idee daraus')}</button></div>
+    <div id="pantry-res"></div></div>`;
+  $('#pantry').addEventListener('input', e => { pantry = e.target.value; renderPantry(); });
+  renderPantry();
+}
+function renderPantry() {
+  const words = pantryWords(), el = $('#pantry-res');
+  if (!words.length) { el.innerHTML = `<div class="empty">${T('Noch nichts eingegeben.')}</div>`; return; }
+  const res = live().map(r => {
+    const low = lines(r.ingredients).map(l => l.toLowerCase());
+    const hits = words.filter(w => low.some(l => l.includes(stem(w))));
+    const rest = low.filter(l => !words.some(w => l.includes(stem(w)))).length;
+    return { r, hits, rest };
+  }).filter(x => x.hits.length).sort((a, b) => b.hits.length - a.hits.length || a.rest - b.rest);
+  el.innerHTML = res.length ? `<div class="list">${res.map(({ r, hits, rest }) => `<div class="card" onclick="showRecipe('${r.id}')"><div class="cbody">
+      <h3>${esc(r.title)}</h3>
+      <div class="meta"><span class="ok">✓ ${hits.length} ${OF()} ${words.length}:</span> ${esc(hits.join(', '))}${rest ? ` · ${T('dazu noch')} ${rest} ${T('weitere Zutaten')}` : ''}${r.time ? ' · ⏱ ' + esc(r.time) : ''}</div></div></div>`).join('')}</div>`
+    : `<div class="empty">${T('Kein Rezept aus der Sammlung passt. Die KI kann eine Idee machen.')}</div>`;
+}
+const PANTRY_SYSTEM = `Du bist eine erfahrene deutsche Hausköchin. Schlage EIN einfaches, bewährtes Hausrezept vor, das hauptsächlich aus den vorhandenen Zutaten besteht.
+- Übliche Vorräte (Salz, Pfeffer, Öl, Butter, Mehl, Zucker, Gewürze, Brühe) dürfen dazukommen. Alles andere nur, wenn es unbedingt nötig ist – dann in notes unter „Fehlt noch:“ nennen.
+- Mengen realistisch für die angegebene oder 2–4 Personen, Zahlen als Ziffern, Einheiten abgekürzt (g, ml, EL, TL).
+- Schritte kurz, klar und in der richtigen Reihenfolge; Garzeiten realistisch.
+- notes beginnt mit: „Idee der KI aus dem, was da war – bitte beim Kochen abschmecken und prüfen.“
+- costEstimate und caloriesPerServing grob schätzen, mit „ca.“. Passende Kategorien aus der Liste.`;
+async function pantryAI() {
+  if (!pantryWords().length) { alert(T('Bitte zuerst aufschreiben, was noch da ist.')); return; }
+  const btn = $('#btn-pantry-ai'), old = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = `<span class="busy"></span> ${T('KI überlegt …')}`;
+  const rec = await askAI(PANTRY_SYSTEM, 'Vorhanden: ' + pantry);
+  btn.disabled = false; btn.innerHTML = old;
+  if (!rec) return;
+  const j = v => Array.isArray(v) ? v.join('\n') : (v || '');
+  showForm(null, {
+    id: '', title: rec.title || '', author: localStorage.getItem('gisela-last-author') || 'Gisela', categories: rec.categories || [],
+    servings: rec.servings || '', prepTime: rec.prepTime || '', cookTime: rec.cookTime || '', time: rec.totalTime || '', difficulty: rec.difficulty || '',
+    cost: rec.costEstimate || '', calories: rec.caloriesPerServing || '', ingredients: j(rec.ingredients), steps: j(rec.steps), notes: rec.notes || '',
+    variantOf: '', reports: [], transcript: '', photo: ''
+  });
+  toast('✨ ' + T('Vorschlag der KI – ansehen, anpassen und speichern'));
+}
+
+/* ---------- Tabelle für Excel (Idee aus der All Accounts App) ---------- */
+function exportCSV() {
+  const cols = [['Name', r => r.title], ['Von', r => r.author], ['Kategorien', r => (r.categories || []).join(', ')], ['Portionen', r => r.servings],
+    ['Vorbereitung', r => r.prepTime], ['Koch-/Backzeit', r => r.cookTime], ['Gesamtzeit', r => r.time], ['Schwierigkeit', r => r.difficulty],
+    ['Kosten', r => r.cost], ['Kalorien', r => r.calories], ['Zutaten', r => r.ingredients], ['Zubereitung', r => r.steps], ['Tipps', r => r.notes],
+    ['Mal gekocht', r => liveReports(r).length], ['Lieblingsrezept', r => isFav(r.id) ? 'ja' : '']];
+  const q = v => '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"';
+  const csv = '﻿' + [cols.map(c => q(T(c[0]))).join(';')].concat(sortedRecipes(live()).map(r => cols.map(c => q(c[1](r))).join(';'))).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'GISELA-Codex-Rezepte-' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- Konten & Links (wie beim ARGOS-Tracker) ---------- */
+const LINKS = [
+  ['h', 'Meine Seiten'],
+  ['🌐', 'Homepage', 'https://vrilyassluxion.github.io/', 'Startseite mit allen Projekten – GISELA Codex steht in der Gruppe „Familie & Küche“.'],
+  ['📜', 'GISELA Codex online', 'https://vrilyassluxion.github.io/GISELA-Codex/', 'Diese App. Den Link kann man der Familie schicken (für die Familien-Sammlung besser den Einladungs-Link nehmen).'],
+  ['🐙', 'GitHub-Profil', 'https://github.com/VrilyaSSLuxion', 'Alle Projekte auf GitHub.'],
+  ['📦', 'Projektseite / Repository', 'https://github.com/VrilyaSSLuxion/GISELA-Codex', 'Quellcode, Beschreibung (README) und Chat-Zusammenfassung.'],
+  ['🏷', 'Gesicherte Versionen', 'https://github.com/VrilyaSSLuxion/GISELA-Codex/tags', 'Jede fertige Version (v3, v4 …) ist hier festgehalten und kann wiederhergestellt werden.'],
+  ['📝', 'Verlauf aller Änderungen', 'https://github.com/VrilyaSSLuxion/GISELA-Codex/commits/main', 'Jede Änderung – auch das automatische Speichern der Familien-Sammlung.'],
+  ['h', 'Schlüssel & Konten für die App'],
+  ['🔑', 'Google AI Studio (Gemini-Schlüssel)', 'https://aistudio.google.com/apikey', 'Kostenloser Schlüssel für die KI. Mit dem Google-Konto anmelden, bei dem „Kostenlose Stufe“ steht.', 'gemini'],
+  ['🎟', 'GitHub-Schlüssel (Token)', 'https://github.com/settings/personal-access-tokens', 'Erlaubt der App, die verschlüsselte Familien-Sammlung hochzuladen. Nur für GISELA-Codex freigegeben.', 'token'],
+  ['🤖', 'Claude (Anthropic)', 'https://console.anthropic.com/', 'Nur nötig, wenn in den KI-Einstellungen Claude gewählt ist. Kostet Guthaben.', 'claude']
+];
+function linkState(k) {
+  const own = { gemini: settings.geminiKey, token: settings.ghToken, claude: settings.apiKey }[k];
+  const fam = { gemini: data.shared && data.shared.geminiKey, token: data.shared && data.shared.ghToken, claude: '' }[k];
+  return own ? `<span class="ok">✓ ${T('auf diesem Gerät eingerichtet')}</span>` : fam ? `<span class="ok">✓ ${T('kommt verschlüsselt aus der Familien-Sammlung')}</span>` : `<span class="meta">— ${T('auf diesem Gerät nicht eingerichtet')}</span>`;
+}
+function showLinks() {
+  setView(showLinks, 'links'); stopDictation();
+  $('#app').innerHTML = `<div class="panel"><h3>🔗 ${T('Konten & Links')}</h3>
+    <p class="hint">${T('Alle wichtigen Seiten an einem Ort. Hier stehen nur Links – keine Schlüssel und keine Passwörter.')}</p>
+    ${LINKS.map(x => x[0] === 'h' ? `<h4 style="margin-top:18px">${T(x[1])}</h4>` : `<div class="linkcard"><span class="ic">${x[0]}</span><div style="flex:1;min-width:0">
+      <b>${T(x[1])}</b><br><a href="${x[2]}" target="_blank" rel="noopener">${esc(x[2].replace(/^https:\/\//, '').replace(/\/$/, ''))}</a>
+      <div class="hint">${T(x[3])}</div>${x[4] ? `<div style="font-size:.85em;margin-top:2px">${linkState(x[4])}</div>` : ''}</div></div>`).join('')}
+    <div class="actions"><button class="light" onclick="showFamily()">👪 ${T('Familien-Sammlung & Einladungs-Link')}</button><button class="light" onclick="showSettings()">✨ ${T('KI-Einstellungen')}</button></div>
+  </div>`;
+}
+
+/* ---------- Funktionen-Vergleich ---------- */
+const CMP_APPS = ['Chefkoch', 'Paprika', 'Mealie', 'Cookidoo', 'KptnCook', 'GISELA Codex'];
+const CMP = [
+  ['Eigene Rezepte aufschreiben', '◐', '✓', '✓', '◐', '—', '✓'],
+  ['Rezept einfach erzählen, KI ordnet es', '—', '—', '◐', '—', '—', '✓'],
+  ['Varianten per KI (Kinder, vegan, koscher …)', '—', '—', '—', '—', '—', '✓'],
+  ['Fotos & „nachgekocht von …“', '✓', '◐', '✓', '✓', '◐', '✓'],
+  ['Lieblinge / Favoriten', '✓', '✓', '✓', '✓', '✓', '✓'],
+  ['Filter nach Zeit, Kosten, Kalorien', '✓', '◐', '◐', '✓', '✓', '✓'],
+  ['Portionen umrechnen', '✓', '✓', '✓', '✓', '✓', '✓'],
+  ['Einkaufsliste', '✓', '✓', '✓', '✓', '✓', '✓'],
+  ['Essensplan für die Woche', '◐', '✓', '✓', '✓', '◐', '✓'],
+  ['Kochmodus (groß, Bildschirm bleibt an)', '✓', '✓', '✓', '✓', '✓', '✓'],
+  ['Timer direkt im Schritt', '◐', '✓', '◐', '✓', '✓', '✓'],
+  ['Schritte vorlesen', '—', '—', '—', '◐', '—', '✓'],
+  ['„Was koche ich mit dem, was da ist?“', '◐', '—', '◐', '—', '◐', '✓'],
+  ['Familie teilt eine Sammlung', '—', '◐', '✓', '—', '—', '✓'],
+  ['Verschlüsselt (nur die Familie kann lesen)', '—', '—', '—', '—', '—', '✓'],
+  ['Rezeptbuch drucken / PDF', '◐', '✓', '◐', '—', '—', '✓'],
+  ['Tabelle für Excel', '—', '◐', '◐', '—', '—', '✓'],
+  ['Rezept aus einer Webseite holen', '—', '✓', '✓', '—', '—', '—'],
+  ['Genaue Nährwerte aus Datenbank', '✓', '◐', '◐', '✓', '✓', '◐'],
+  ['Als App aufs Handy installieren / offline', '✓', '✓', '◐', '✓', '✓', '◐'],
+  ['Kostenlos und ohne Werbung', '—', '—', '✓', '—', '◐', '✓']
+];
+const OWN = [
+  ['ARGOS-Tracker', 'Leiste links, Farbwelten, Deutsch/Englisch, Reiter Über · Änderungen · Geplant · Ähnliche Programme · Konten & Links, Logo im Ring', '✓'],
+  ['ABEM Vault', 'Zeichen im Logo, Verschlüsselung (AES-GCM mit Passwort), lateinisches Kürzel als Programmname', '✓'],
+  ['A3 – All Accounts App', 'Suche & Filter, Kosten im Blick, Sicherung in einer Datei, Gast-Profil → Einladungs-Link, Excel → Tabelle', '✓'],
+  ['A3 – All Accounts App', 'Erinnerungen (z. B. „morgen steht Rouladen im Essensplan – Fleisch auftauen“)', 'Idee'],
+  ['Resteverwertung (Idee)', '„Was koche ich mit …?“ – Rezepte aus dem, was noch da ist, plus KI-Vorschlag', '✓'],
+  ['Resteverwertung (Idee)', 'Foto vom Kühlschrank → KI erkennt die Zutaten', 'Idee'],
+  ['Homepage (Fear & Greed)', 'Eigene Karte in der Gruppe „Familie & Küche“', '✓']
+];
+function showCompare() {
+  setView(showCompare, 'compare'); stopDictation();
+  const cell = v => `<td class="c ${v === '✓' ? 'ok' : ''}">${v}</td>`;
+  $('#app').innerHTML = `<div class="panel"><h3>🧩 ${T('Funktionen-Vergleich')}</h3>
+    <p class="hint">${T('Was andere Rezept-Programme können – und was davon im GISELA Codex steckt. ✓ = ja · ◐ = teilweise, nur im Abo oder umständlich · — = nein. Ungefährer Stand Dezember 2026, ohne Gewähr.')}</p>
+    <div class="scrollx"><table class="sim cmp"><thead><tr><th>${T('Funktion')}</th>${CMP_APPS.map(a => `<th class="c">${esc(a)}</th>`).join('')}</tr></thead>
+    <tbody>${CMP.map(r => `<tr><td>${esc(T(r[0]))}</td>${r.slice(1).map(cell).join('')}</tr>`).join('')}</tbody></table></div>
+    <h3 style="margin-top:22px">${T('Aus meinen eigenen Programmen übernommen')}</h3>
+    <div class="scrollx"><table class="sim"><thead><tr><th>${T('Programm')}</th><th>${T('Was')}</th><th>${T('Im GISELA Codex')}</th></tr></thead>
+    <tbody>${OWN.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(T(r[1]))}</td><td class="${r[2] === '✓' ? 'ok' : ''}">${r[2] === '✓' ? '✓' : esc(T(r[2]))}</td></tr>`).join('')}</tbody></table></div>
+    <p class="hint" style="margin-top:14px">${T('Noch offen (steht unter „Geplant“): Rezept aus einer Webseite holen, App aufs Handy installieren, genaue Nährwerte, Erinnerungen, Foto vom Kühlschrank.')}</p>
+  </div>`;
+}
+
+Object.assign(EN, {
+  'Was koche ich mit …?': 'What can I cook with …?', 'Essensplan': 'Meal plan', 'Einkaufsliste': 'Shopping list', 'Funktionen-Vergleich': 'Feature comparison', 'Konten & Links': 'Accounts & links',
+  'Zeit: alle': 'Time: all', 'bis 15 Minuten': 'up to 15 minutes', 'bis 30 Minuten': 'up to 30 minutes', 'bis 45 Minuten': 'up to 45 minutes', 'bis 1 Stunde': 'up to 1 hour', 'bis 2 Stunden': 'up to 2 hours', 'über 2 Stunden': 'over 2 hours',
+  'Kosten: alle': 'Cost: all', 'bis 5 €': 'up to €5', 'bis 10 €': 'up to €10', 'bis 20 €': 'up to €20', 'über 20 €': 'over €20',
+  'Kalorien: alle': 'Calories: all', 'bis 400 kcal': 'up to 400 kcal', 'bis 600 kcal': 'up to 600 kcal', 'über 600 kcal': 'over 600 kcal',
+  'Sortieren: A–Z': 'Sort: A–Z', 'Schnellste zuerst': 'Quickest first', 'Günstigste zuerst': 'Cheapest first', 'Wenigste Kalorien zuerst': 'Fewest calories first', 'Neueste zuerst': 'Newest first', 'Am häufigsten gekocht': 'Most often cooked', 'Beste Bewertung': 'Best rated',
+  'Lieblinge': 'Favourites', 'Liebling': 'Favourite', 'Als Liebling merken': 'Mark as favourite', 'Was koche ich heute?': 'What shall I cook today?', 'Filter zurücksetzen': 'Reset filters', 'Rezepten passen': 'recipes match',
+  'umgerechnet, Original': 'scaled, original', 'zurück': 'reset', 'Mengen umrechnen': 'scale amounts',
+  '👩‍🍳 Kochmodus': '👩‍🍳 Cook mode', '🛒 Auf die Einkaufsliste': '🛒 Add to shopping list',
+  'Zutaten auf der Einkaufsliste': 'ingredients on the shopping list', 'Dieses Rezept hat keine Zutaten.': 'This recipe has no ingredients.', 'Eigene Einträge': 'Own items',
+  'Zutaten kommen über „🛒 Auf die Einkaufsliste“ im Rezept oder aus dem Essensplan hierher. Antippen = abhaken. Die Liste bleibt auf diesem Gerät.': 'Ingredients arrive via “🛒 Add to shopping list” in a recipe or from the meal plan. Tap = tick off. The list stays on this device.',
+  'Eigenen Eintrag hinzufügen, z. B. Milch': 'Add your own item, e.g. milk', 'Hinzufügen': 'Add', 'Entfernen': 'Remove', 'Die Einkaufsliste ist leer.': 'The shopping list is empty.',
+  'Teilen / kopieren': 'Share / copy', 'Drucken': 'Print', 'Abgehakte entfernen': 'Remove ticked', 'Alles löschen': 'Delete all', 'Die ganze Einkaufsliste löschen?': 'Delete the whole shopping list?',
+  'Einkaufsliste kopiert – z. B. in WhatsApp einfügen': 'Shopping list copied – paste it e.g. into WhatsApp', 'Zum Kopieren markieren:': 'Select to copy:',
+  'Für jeden Tag ein Rezept auswählen. Mit einem Tipp kommen alle Zutaten der Woche auf die Einkaufsliste. Der Plan bleibt auf diesem Gerät.': 'Pick a recipe for each day. One tap puts all ingredients of the week on the shopping list. The plan stays on this device.',
+  'Woche davor': 'Previous week', 'Woche danach': 'Next week', 'Diese Woche': 'This week', 'nichts geplant': 'nothing planned', 'ansehen': 'view',
+  'Zutaten der Woche auf die Einkaufsliste': 'Week’s ingredients to shopping list', 'Leere Tage zufällig füllen': 'Fill empty days at random', 'Woche leeren': 'Clear week',
+  'Dieses Rezept hat noch keine Zubereitungsschritte.': 'This recipe has no steps yet.', 'Std.': 'h', 'Min.': 'min', 'Schritt': 'Step', 'Bildschirm bleibt an': 'screen stays on', 'Beenden': 'Close',
+  'Timer': 'timer', 'Vorlesen': 'Read aloud', 'Zutaten zeigen': 'Show ingredients', 'Zutaten ausblenden': 'Hide ingredients', 'Zurück': 'Back', 'Weiter': 'Next', 'Fertig – guten Appetit!': 'Done – enjoy your meal!',
+  'Es läuft noch ein Timer. Kochmodus trotzdem beenden?': 'A timer is still running. Close cook mode anyway?', 'Vorlesen geht in diesem Browser leider nicht.': 'Reading aloud does not work in this browser.', 'Fertig!': 'Done!',
+  'Aufschreiben, was noch da ist – mit Komma getrennt. Die Rezepte aus der Sammlung mit den meisten Treffern stehen oben. Oder die KI macht einen neuen Vorschlag daraus.': 'Write down what you still have, separated by commas. Recipes with the most matches come first. Or let the AI suggest something new.',
+  'z. B. Zwiebeln, Hackfleisch, Tomaten, Nudeln': 'e.g. onions, minced meat, tomatoes, pasta', 'KI-Idee daraus': 'AI idea from this', 'Noch nichts eingegeben.': 'Nothing entered yet.',
+  'dazu noch': 'plus', 'weitere Zutaten': 'more ingredients', 'Kein Rezept aus der Sammlung passt. Die KI kann eine Idee machen.': 'No recipe in the collection matches. The AI can suggest one.',
+  'Bitte zuerst aufschreiben, was noch da ist.': 'Please first write down what you have.', 'KI überlegt …': 'AI is thinking …', 'Vorschlag der KI – ansehen, anpassen und speichern': 'AI suggestion – check, adjust and save',
+  '📊 Als Tabelle (Excel)': '📊 As a table (Excel)', '📊 Tabelle speichern': '📊 Save table',
+  'Alle Rezepte als Tabelle zum Öffnen in Excel oder LibreOffice – zum Durchsehen, Sortieren oder Ausdrucken als Liste. Fotos sind nicht dabei. Zum Wiederherstellen bitte die Sicherung oben nehmen.': 'All recipes as a table for Excel or LibreOffice – to browse, sort or print as a list. No photos. To restore, use the backup above.',
+  'Von': 'By', 'Kategorien': 'Categories', 'Portionen': 'Servings', 'Vorbereitung': 'Prep', 'Koch-/Backzeit': 'Cook/bake time', 'Gesamtzeit': 'Total time', 'Schwierigkeit': 'Difficulty', 'Kosten': 'Cost', 'Kalorien': 'Calories', 'Zutaten': 'Ingredients', 'Zubereitung': 'Method', 'Tipps': 'Tips', 'Mal gekocht': 'Times cooked', 'Lieblingsrezept': 'Favourite',
+  'Meine Seiten': 'My pages', 'Homepage': 'Homepage', 'GISELA Codex online': 'GISELA Codex online', 'GitHub-Profil': 'GitHub profile', 'Projektseite / Repository': 'Project page / repository', 'Gesicherte Versionen': 'Saved versions', 'Verlauf aller Änderungen': 'History of all changes',
+  'Schlüssel & Konten für die App': 'Keys & accounts for the app', 'Google AI Studio (Gemini-Schlüssel)': 'Google AI Studio (Gemini key)', 'GitHub-Schlüssel (Token)': 'GitHub key (token)', 'Claude (Anthropic)': 'Claude (Anthropic)',
+  'Startseite mit allen Projekten – GISELA Codex steht in der Gruppe „Familie & Küche“.': 'Start page with all projects – GISELA Codex is in the “Family & kitchen” group.',
+  'Diese App. Den Link kann man der Familie schicken (für die Familien-Sammlung besser den Einladungs-Link nehmen).': 'This app. You can send the link to the family (for the family collection better use the invite link).',
+  'Alle Projekte auf GitHub.': 'All projects on GitHub.', 'Quellcode, Beschreibung (README) und Chat-Zusammenfassung.': 'Source code, description (README) and chat summary.',
+  'Jede fertige Version (v3, v4 …) ist hier festgehalten und kann wiederhergestellt werden.': 'Every finished version (v3, v4 …) is kept here and can be restored.',
+  'Jede Änderung – auch das automatische Speichern der Familien-Sammlung.': 'Every change – including the automatic saving of the family collection.',
+  'Kostenloser Schlüssel für die KI. Mit dem Google-Konto anmelden, bei dem „Kostenlose Stufe“ steht.': 'Free key for the AI. Sign in with the Google account that shows “Free tier”.',
+  'Erlaubt der App, die verschlüsselte Familien-Sammlung hochzuladen. Nur für GISELA-Codex freigegeben.': 'Lets the app upload the encrypted family collection. Only allowed for GISELA-Codex.',
+  'Nur nötig, wenn in den KI-Einstellungen Claude gewählt ist. Kostet Guthaben.': 'Only needed if Claude is chosen in the AI settings. Needs credit.',
+  'auf diesem Gerät eingerichtet': 'set up on this device', 'kommt verschlüsselt aus der Familien-Sammlung': 'comes encrypted from the family collection', 'auf diesem Gerät nicht eingerichtet': 'not set up on this device',
+  'Alle wichtigen Seiten an einem Ort. Hier stehen nur Links – keine Schlüssel und keine Passwörter.': 'All important pages in one place. Only links here – no keys and no passwords.',
+  'Familien-Sammlung & Einladungs-Link': 'Family collection & invite link',
+  'Was andere Rezept-Programme können – und was davon im GISELA Codex steckt. ✓ = ja · ◐ = teilweise, nur im Abo oder umständlich · — = nein. Ungefährer Stand Dezember 2026, ohne Gewähr.': 'What other recipe apps can do – and what of it is in GISELA Codex. ✓ = yes · ◐ = partly, subscription only or awkward · — = no. Approximate, December 2026, no guarantee.',
+  'Aus meinen eigenen Programmen übernommen': 'Taken from my own programs', 'Was': 'What', 'Im GISELA Codex': 'In GISELA Codex', 'Idee': 'Idea',
+  'Noch offen (steht unter „Geplant“): Rezept aus einer Webseite holen, App aufs Handy installieren, genaue Nährwerte, Erinnerungen, Foto vom Kühlschrank.': 'Still open (see “Planned”): import a recipe from a website, install as phone app, exact nutrition, reminders, fridge photo.',
+  'Eigene Rezepte aufschreiben': 'Write own recipes', 'Rezept einfach erzählen, KI ordnet es': 'Just tell a recipe, AI sorts it', 'Varianten per KI (Kinder, vegan, koscher …)': 'AI variants (kids, vegan, kosher …)',
+  'Fotos & „nachgekocht von …“': 'Photos & “cooked by …”', 'Lieblinge / Favoriten': 'Favourites', 'Filter nach Zeit, Kosten, Kalorien': 'Filter by time, cost, calories', 'Portionen umrechnen': 'Scale servings',
+  'Essensplan für die Woche': 'Weekly meal plan', 'Kochmodus (groß, Bildschirm bleibt an)': 'Cook mode (large, screen stays on)', 'Timer direkt im Schritt': 'Timer right in the step', 'Schritte vorlesen': 'Read steps aloud',
+  '„Was koche ich mit dem, was da ist?“': '“What can I cook with what I have?”', 'Familie teilt eine Sammlung': 'Family shares one collection', 'Verschlüsselt (nur die Familie kann lesen)': 'Encrypted (only the family can read)',
+  'Rezeptbuch drucken / PDF': 'Print recipe book / PDF', 'Tabelle für Excel': 'Table for Excel', 'Rezept aus einer Webseite holen': 'Import recipe from a website', 'Genaue Nährwerte aus Datenbank': 'Exact nutrition from a database',
+  'Als App aufs Handy installieren / offline': 'Install as phone app / offline', 'Kostenlos und ohne Werbung': 'Free and without ads',
+  'Leiste links, Farbwelten, Deutsch/Englisch, Reiter Über · Änderungen · Geplant · Ähnliche Programme · Konten & Links, Logo im Ring': 'Sidebar, colour themes, German/English, tabs About · Changes · Planned · Similar apps · Accounts & links, ring logo',
+  'Zeichen im Logo, Verschlüsselung (AES-GCM mit Passwort), lateinisches Kürzel als Programmname': 'Logo symbol, encryption (AES-GCM with password), Latin acronym as program name',
+  'Suche & Filter, Kosten im Blick, Sicherung in einer Datei, Gast-Profil → Einladungs-Link, Excel → Tabelle': 'Search & filters, costs at a glance, backup in one file, guest profile → invite link, Excel → table',
+  'Erinnerungen (z. B. „morgen steht Rouladen im Essensplan – Fleisch auftauen“)': 'Reminders (e.g. “roulades tomorrow – thaw the meat”)',
+  '„Was koche ich mit …?“ – Rezepte aus dem, was noch da ist, plus KI-Vorschlag': '“What can I cook with …?” – recipes from what is left, plus AI suggestion',
+  'Foto vom Kühlschrank → KI erkennt die Zutaten': 'Photo of the fridge → AI recognises the ingredients', 'Eigene Karte in der Gruppe „Familie & Küche“': 'Own card in the “Family & kitchen” group'
+});
+
+/* =========================================================
    Hilfe
    ========================================================= */
 function showHelp() {
@@ -2115,6 +2682,14 @@ function showHelp() {
       <p>Open a recipe → <b>📷 I cooked it</b>: choose who cooked, add a photo, stars and a few words.</p>
       <h3>Own versions & AI variants</h3>
       <p><b>➕ Own version / variant</b> copies the recipe to change it yourself (e.g. a kids’ version). <b>✨ AI variant</b> lets the AI rewrite it (kids, low salt, organic, vegan, kosher …). Original and variant stay linked.</p>
+      <h3>New in v4: cooking, shopping, planning</h3>
+      <ul>
+        <li><b>Filters:</b> choose time, cost and calories above the recipe list; sort by quickest or cheapest. <b>❤️</b> marks a favourite, <b>🎲</b> suggests one.</li>
+        <li><b>Servings:</b> tap <b>＋</b>/<b>−</b> next to the ingredients – amounts are recalculated.</li>
+        <li><b>👩‍🍳 Cook mode:</b> large text, step by step, the screen stays on, <b>⏲ timer</b> buttons for times in a step, <b>🔊 read aloud</b>.</li>
+        <li><b>🛒 Shopping list</b>, <b>📅 meal plan</b> and <b>🥕 “What can I cook with …?”</b> are in the sidebar.</li>
+      </ul>
+      <p class="hint">Shopping list, meal plan and favourites stay on each device.</p>
       <h3>Saving, backup, PDF – explained simply</h3>
       <div class="easy">
       <p><b>1. Do I need to save?</b><br>Just tap <b>Save</b> when a recipe is done. It stays on <i>this</i> phone or PC, even after closing the page – like a notebook kept inside this device.</p>
@@ -2149,6 +2724,17 @@ function showHelp() {
 
     <h3>Eigene Version & KI-Variante</h3>
     <p><b>➕ Eigene Version / Variante</b> kopiert das Rezept zum selbst Abändern (z. B. eine Kinder-Version mit weniger Salz). <b>✨ KI-Variante</b> lässt die KI umschreiben (Kinder, wenig Salz, Bio, vegan, koscher …). Original und Variante bleiben verknüpft.</p>
+
+    <h3>Neu in v4: Kochen, Einkaufen, Planen</h3>
+    <ul>
+      <li><b>Filter:</b> In der Rezeptliste oben „Zeit“, „Kosten“ und „Kalorien“ auswählen, z. B. „bis 30 Minuten“. Mit „Sortieren“ stehen die schnellsten oder günstigsten Rezepte oben. <b>❤️</b> auf einer Karte merkt ein Lieblingsrezept, <b>🎲</b> schlägt eins vor.</li>
+      <li><b>Portionen:</b> Im Rezept bei den Zutaten auf <b>＋</b> oder <b>−</b> tippen – die Mengen vorne rechnen sich um.</li>
+      <li><b>👩‍🍳 Kochmodus:</b> Rezept öffnen → <b>Kochmodus</b>. Großer Text, ein Schritt nach dem anderen, der Bildschirm geht nicht aus. Steht eine Zeit im Schritt („20 Minuten“), gibt es einen <b>⏲ Timer</b>-Knopf, der piept. <b>🔊 Vorlesen</b> liest den Schritt vor.</li>
+      <li><b>🛒 Einkaufsliste:</b> Im Rezept <b>„Auf die Einkaufsliste“</b>. In der Liste antippen = abhaken. <b>📤 Teilen</b> schickt sie z. B. per WhatsApp.</li>
+      <li><b>📅 Essensplan:</b> Für jeden Tag ein Rezept auswählen, dann <b>„Zutaten der Woche auf die Einkaufsliste“</b>.</li>
+      <li><b>🥕 Was koche ich mit …?</b> Aufschreiben, was noch da ist – passende Rezepte erscheinen. Oder <b>✨ KI-Idee daraus</b>.</li>
+    </ul>
+    <p class="hint">Einkaufsliste, Essensplan und Lieblinge bleiben auf dem jeweiligen Gerät – sie gehen nicht in die Familien-Sammlung.</p>
 
     <h3>Drucken & PDF</h3>
     <p>Einzelnes Rezept über <b>🖨️ Drucken</b>, die ganze Sammlung mit Titelblatt und Inhaltsverzeichnis über <b>„🖨️ Sammlung drucken“</b> (vorher z. B. nur „Für Kinder“ antippen). Im Druckfenster „Als PDF speichern“ wählen – dann hat man ein PDF.</p>

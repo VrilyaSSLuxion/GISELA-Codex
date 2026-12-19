@@ -33,6 +33,7 @@ Weitere Wünsche:
 | 19.12. | – | **Einrichtung mit dem Nutzer, Schritt für Schritt:** Das erste Google-Konto bekam „Kostenlose Stufe nicht verfügbar“, auch ein neues Projekt ging nicht. Mit dem **Gmail-Konto** gab es sofort die kostenlose Stufe. Neue Gemini-Schlüssel beginnen mit „AQ.“. Danach ein GitHub-Schlüssel (fine-grained, nur Repo GISELA-Codex, Contents: Read and write), die Familien-Sammlung angelegt und hochgeladen, die Verschlüsselung geprüft. |
 | 19.12. | v2.3 | **Automatisch für alle speichern:** Jedes gespeicherte Rezept wird still in die Familien-Sammlung hochgeladen, auch von Gisela, ohne Sicherung zu verschicken. Das Speichern-Recht wird dafür verschlüsselt mit der Familie geteilt (abschaltbar). |
 | 19.12. | v3 | **Leiste links** wie beim ARGOS-Tracker, Titel im Kasten, **Auswahl-Menüs** für Portionen, Zeiten, Kosten und Kalorien, neue Reiter „Über GISELA Codex“, „Änderungen“, „Ähnliche Programme“, eigene Seiten „Aussehen & Sprache“ und „Sichern & Laden“. |
+| 19.12. | v4 | Wunsch: „Alles, was andere Programme haben“. **Filter** nach Zeit/Kosten/Kalorien und Sortieren, **Lieblinge**, **Portionen umrechnen**, **Kochmodus** mit Timer und Vorlesen, **Einkaufsliste**, **Essensplan**, **„Was koche ich mit …?“** (Idee aus dem Projekt Resteverwertung), **Konten & Links**, **Funktionen-Vergleich** (Chefkoch, Paprika, Mealie, Cookidoo, KptnCook und die eigenen Programme ARGOS-Tracker, ABEM Vault, All Accounts App), **Tabelle für Excel**. Logo im Stil von ARGOS/ABEM Vault: zwei Entwürfe als Vorschau (`logo/`, erzeugt mit `make_logo.py`). |
 
 ## 4. Wichtige Entscheidungen
 - **Technik:** eine einzige `index.html` (HTML/CSS/JS), GitHub Pages aus `main`. Daten liegen im Browser (IndexedDB), Einstellungen in localStorage.
@@ -46,16 +47,18 @@ Weitere Wünsche:
 
 ## 5. Offen und geplant (Stand 19.12.2026)
 Vollständige Liste im Reiter „🗺 Geplant“ der App. Die wichtigsten Punkte:
-1. Filter in der Liste nach Zeit, Kosten und Kalorien („unter 30 Minuten“, „unter 10 €“).
-2. Einkaufsliste und Essensplan für die Woche.
-3. Portionen umrechnen, genauere Nährwerte.
-4. App aufs Handy installieren (PWA), auch offline.
-5. Eigener Server mit Anmeldung (Supabase), wenn die Familie wächst.
+1. Logo-Entwurf aussuchen, dann einbauen (Titelleiste, Browser-Symbol, Handy-Symbol).
+2. App aufs Handy installieren (PWA), auch offline.
+3. Rezept aus einer Webseite holen (Link einfügen, KI übernimmt Zutaten und Schritte).
+4. Erinnerungen, Foto vom Kühlschrank, Essensplan und Einkaufsliste für die ganze Familie.
+5. Genauere Nährwerte, eigener Server mit Anmeldung (Supabase), wenn die Familie wächst.
+
+Einkaufsliste, Essensplan und Lieblinge bleiben bewusst auf dem jeweiligen Gerät (localStorage), sie gehen nicht in die Familien-Sammlung.
 
 Noch nicht getestet: den Einladungs-Link am Handy (zuerst selbst ausprobieren, dann an Gisela, Juliane und den Bruder schicken), das echte Mikrofon am Handy, den Ausdruck auf Papier.
 
 ## 6. So arbeitest du weiter
 1. Repository herunterladen (**Code → Download ZIP**) oder `git clone https://github.com/VrilyaSSLuxion/GISELA-Codex`.
-2. Den Ordner mit Claude Code (oder einer anderen KI) öffnen und sagen: *„Lies README.md und CHAT-ZUSAMMENFASSUNG.md. Wir machen mit Version 4 weiter: …“*
+2. Den Ordner mit Claude Code (oder einer anderen KI) öffnen und sagen: *„Lies README.md und CHAT-ZUSAMMENFASSUNG.md. Wir machen mit Version 5 weiter: …“*
 3. Vor jedem eigenen Hochladen `git pull` ausführen. Die App schreibt selbst Commits („Familien-Sammlung aktualisiert …“).
 4. Jede Änderung im Reiter „Änderungen“ (`CHANGES` in index.html, Deutsch und Englisch) und in „Geplant“ (`PLANNED`) eintragen.
