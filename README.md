@@ -7,7 +7,12 @@ Familien-Rezeptbuch zum **Einsprechen**: Rezepte frei erzählen oder Feld für F
 
 **➡ App öffnen:** https://vrilyassluxion.github.io/GISELA-Codex/
 
-## Funktionen (v2)
+## Funktionen (v3)
+- 🧭 **Leiste links** mit allen Bereichen (am Handy als Reihe zum Wischen), Titel im Kasten
+- ⏱ **Auswahl-Menüs** für Portionen, Vorbereitung, Koch-/Backzeit, Gesamtzeit, Kosten und Kalorien – eigene Angaben weiter möglich
+- ☁ **Automatisch für alle speichern**: Wer mit der Familien-Sammlung verbunden ist, speichert ganz normal – das Rezept landet von selbst in der Sammlung
+- 🔗 **Einladungs-Link**: einmal antippen, Familien-Sammlung und KI sind eingerichtet
+- ℹ️ Reiter **Über GISELA Codex**, 📝 **Änderungen**, 🔍 **Ähnliche Programme**
 - 🎤 **Rezept frei erzählen**: einfach drauflos sprechen, danach „✨ Mit KI ordnen“ (oder „Ohne KI aufteilen“). Die Original-Erzählung bleibt beim Rezept gespeichert.
 - 📝 **Beispiel-Erzählung** (Rinderrouladen) zeigt, was aus einer gesprochenen Erzählung wird
 - 🎤 **Feld für Feld diktieren** mit Sprachbefehlen („neue Zeile“, „nächster Schritt“, „Komma“, „Satzende“)
@@ -26,7 +31,8 @@ Familien-Rezeptbuch zum **Einsprechen**: Rezepte frei erzählen oder Feld für F
 ## Wo sind die Daten?
 - Auf jedem Gerät im Browser (IndexedDB).
 - Die **Familien-Sammlung** liegt als `sammlung.enc.json` in diesem Repository, **verschlüsselt** mit dem Familien-Passwort (PBKDF2 + AES-GCM). Ohne Passwort ist sie nicht lesbar.
-- KI-Schlüssel und GitHub-Schlüssel werden nur lokal auf dem Gerät gespeichert. Ein Gemini-Schlüssel kann optional verschlüsselt in der Familien-Sammlung geteilt werden.
+- KI-Schlüssel und GitHub-Schlüssel stehen nie im Code. Sie liegen lokal auf dem Gerät und können optional **verschlüsselt** in der Familien-Sammlung geteilt werden (Gemini-Schlüssel, Speichern-Recht für die Familie).
+- Wie die App entstanden ist: [CHAT-ZUSAMMENFASSUNG.md](CHAT-ZUSAMMENFASSUNG.md)
 
 ## Technik
 Eine einzige Datei `index.html` (HTML, CSS, JavaScript), kein Build nötig. Lokal starten:

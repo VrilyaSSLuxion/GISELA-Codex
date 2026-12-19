@@ -84,7 +84,8 @@
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     border-bottom: 2px solid var(--header-line); position: relative;
   }
-  .brand { flex: 1; min-width: 260px; cursor: pointer; }
+  .brand { flex: 0 1 auto; min-width: 260px; cursor: pointer; border: 2px solid var(--header-initial); border-radius: 14px; padding: 8px 18px 8px 14px; background: rgba(0,0,0,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+  .hspace { flex: 1; }
   .brand .nm { font-family: var(--font-head); font-size: 1.55em; font-weight: 700; color: var(--header-title); letter-spacing: .03em; line-height: 1.1; }
   .brand .nm span { font-weight: 400; }
   .brand .atlas { font-family: var(--font-head); font-style: italic; font-size: .82em; opacity: .9; margin: 1px 0 4px; }
@@ -107,7 +108,32 @@
   .menu .sw span { flex: 1; }
   .menu b.code { display: inline-block; min-width: 30px; color: var(--title); }
 
-  main { max-width: 920px; margin: 0 auto; padding: 18px; }
+  .shell { display: flex; gap: 22px; max-width: 1320px; margin: 0 auto; padding: 18px; align-items: flex-start; }
+  main { flex: 1; min-width: 0; max-width: 940px; }
+  aside.side { width: 236px; flex: none; position: sticky; top: 12px; display: flex; flex-direction: column; gap: 6px; max-height: calc(100vh - 24px); overflow-y: auto; padding: 2px; }
+  .side h4 { margin: 12px 6px 2px; font-size: .66em; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: inherit; }
+  .navbtn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--card); border: 1.5px solid var(--line); color: var(--ink); padding: 9px 12px; border-radius: 10px; font-size: .8em; font-weight: 600; line-height: 1.25; }
+  .navbtn:hover { border-color: var(--accent); background: var(--hover); }
+  .navbtn.on { border-color: var(--header-initial); color: var(--title); background: var(--soft); box-shadow: inset 3px 0 0 var(--header-initial); }
+  .navbtn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .navbtn.primary:hover { background: var(--accent-dark); }
+  .navbtn .ic { width: 1.4em; text-align: center; flex: none; }
+  .side-foot { font-size: .7em; color: var(--muted); padding: 10px 6px 4px; line-height: 1.45; }
+  @media (max-width: 880px) {
+    .shell { flex-direction: column; padding: 10px; gap: 10px; }
+    aside.side { position: static; width: 100%; flex-direction: row; overflow-x: auto; max-height: none; padding-bottom: 6px; }
+    .navbtn { width: auto; flex: none; white-space: nowrap; }
+    .side h4, .side-foot { display: none; }
+    .brand { min-width: 0; flex: 1 1 auto; }
+  }
+  .combo { display: flex; flex-direction: column; gap: 6px; }
+  .combo input { font-size: .9em; padding: 7px 12px; }
+  table.sim { width: 100%; border-collapse: collapse; font-size: .82em; }
+  table.sim th, table.sim td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+  table.sim th { color: var(--title); }
+  .ver { border-left: 3px solid var(--header-initial); padding: 2px 0 2px 14px; margin: 14px 0; }
+  .ver h4 { margin: 0 0 4px; color: var(--title); }
+  .ver ul { margin: 4px 0; padding-left: 20px; }
 
   button {
     font: inherit; border: none; border-radius: 10px; padding: 10px 18px;
@@ -264,7 +290,8 @@
   @media print {
     @page { margin: 18mm 16mm; }
     body { background: #fff !important; color: #000; font-size: 12pt; }
-    header, main, .noprint, .modal-bg { display: none !important; }
+    header, main, aside.side, .noprint, .modal-bg { display: none !important; }
+    .shell { display: block; padding: 0; }
     #printArea { display: block; }
     .p-cover { text-align: center; padding-top: 26vh; page-break-after: always; }
     .p-cover h1 { font-size: 34pt; margin: 0 0 6px; color: #5e2370; font-family: Georgia, serif; }
@@ -305,6 +332,7 @@
     <div class="atlas">Atlas Culinarius</div>
     <div class="acro" id="acro"></div>
   </div>
+  <div class="hspace"></div>
   <div class="hbtns">
     <div class="menuwrap">
       <button class="light" id="themeBtn" onclick="toggleMenu('themeMenu')" title="Design">🎨 ▾</button>
@@ -317,13 +345,14 @@
         <button onclick="setLang('en')"><b class="code">EN</b>English</button>
       </div>
     </div>
-    <button class="light" onclick="view(showSettings)" title="⚙️">⚙️</button>
-    <button class="light" onclick="showHelp()" id="helpBtn">Hilfe</button>
-    <button class="light" onclick="showForm()" id="newBtn">＋ Neues Rezept</button>
   </div>
 </header>
 
-<main id="app"><div class="empty"><span class="busy"></span></div></main>
+<div class="shell">
+  <aside class="side noprint" id="side"></aside>
+  <main id="app"><div class="empty"><span class="busy"></span></div></main>
+</div>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(this)">
 <div id="printArea"></div>
 
 <script>
@@ -434,6 +463,19 @@ const EN = {
   'Speichern für die Familie freischalten (verschlüsselt) – dann landet jedes neue Rezept von jedem automatisch in der Sammlung': 'Enable saving for the family (encrypted) – then every new recipe from anyone goes into the collection automatically',
   'Automatisch an: Jedes gespeicherte Rezept kommt von selbst in die Familien-Sammlung.': 'Automatic: every saved recipe goes into the family collection by itself.',
   '(Etwas wartet noch aufs Hochladen.)': '(Something is still waiting to be uploaded.)',
+  'Rezepte': 'Recipes', 'Alle Rezepte': 'All recipes', 'Sammlung drucken': 'Print collection', 'Familien-Sammlung': 'Family collection', 'Geplant': 'Planned', 'Familie & Daten': 'Family & data', 'Sichern & Laden': 'Backup & restore', 'Einstellungen': 'Settings',
+  'Aussehen & Sprache': 'Look & language', 'KI-Einstellungen': 'AI settings', 'Programm': 'Program', 'Änderungen': 'Changes', 'Ähnliche Programme': 'Similar apps',
+  'Über GISELA Codex': 'About GISELA Codex', 'eigene Rezepte': 'own recipes', 'Familie verbunden': 'family connected', 'automatisch': 'automatic', 'Nur auf diesem Gerät': 'Only on this device',
+  '▾ auswählen …': '▾ choose …', '✏️ eigene Angabe': '✏️ own value', '🌐 Sprache': '🌐 Language', 'Die Rezepte selbst bleiben in der Sprache, in der sie erzählt wurden.': 'The recipes themselves stay in the language they were told in.',
+  '💾 Sichern & Laden': '💾 Backup & restore', '🖨️ Drucken & PDF': '🖨️ Print & PDF',
+  'Alles wird automatisch auf diesem Gerät gespeichert. Die Sicherung ist eine Datei (.json) mit allen Rezepten, Fotos und Kochberichten – zum Aufheben, für ein neues Handy oder zum Weitergeben.': 'Everything is saved automatically on this device. The backup is a file (.json) with all recipes, photos and reports – to keep, for a new phone or to pass on.',
+  'Beim Laden wird nichts gelöscht – neue und geänderte Rezepte kommen dazu.': 'Loading never deletes anything – new and changed recipes are added.',
+  'Die ganze Sammlung als Rezeptbuch mit Titelblatt und Inhaltsverzeichnis. Im Druckfenster „Als PDF speichern“ wählen, dann entsteht ein PDF.': 'The whole collection as a recipe book with cover and contents. Choose “Save as PDF” in the print window to get a PDF.',
+  'Verbunden – jedes gespeicherte Rezept kommt automatisch in die Familien-Sammlung. Eine Sicherung ist trotzdem ab und zu gut.': 'Connected – every saved recipe goes into the family collection automatically. A backup now and then is still a good idea.',
+  'Noch nicht verbunden. Mit der Familien-Sammlung sind alle Rezepte zusätzlich verschlüsselt online.': 'Not connected yet. With the family collection all recipes are also online, encrypted.',
+  '📝 Änderungen': '📝 Changes', 'Was in welcher Version dazugekommen ist – neueste zuerst.': 'What was added in which version – newest first.',
+  '🔍 Ähnliche Programme': '🔍 Similar apps', 'Was es schon gibt – und was wir uns davon abschauen könnten. Preise ungefähr, Stand Dezember 2026.': 'What already exists – and what we could learn from it. Prices approximate, as of December 2026.',
+  'Art': 'Type', 'Kosten': 'Cost', 'Stärken': 'Strengths', 'Fehlt dort': 'Missing there', 'Für uns': 'For us',
   'Familien-Passwort': 'Family password', 'Verbinden & laden': 'Connect & load', 'Jetzt aktualisieren': 'Refresh now', 'Trennen': 'Disconnect',
   'Verbunden. Zuletzt geladen:': 'Connected. Last loaded:', 'Rezepte in der Sammlung': 'recipes in the collection', 'Noch nicht verbunden.': 'Not connected yet.',
   'Falsches Familien-Passwort.': 'Wrong family password.', 'Es gibt noch keine Familien-Sammlung online. Der Verwalter muss sie zuerst hochladen.': 'There is no family collection online yet. The admin must upload it first.',
@@ -518,9 +560,21 @@ const NAMES = {
    Geplant für später (wie beim ARGOS-Tracker / ABEM Vault)
    ========================================================= */
 const PLANNED = [
-  { bereich: 'Als Nächstes', funktion: 'Eigener Online-Server mit Anmeldung (Supabase)', status: 'Als Nächstes', idee: 'Nutzer',
-    beschreibung: 'Wie bei Chefkoch: Jeder meldet sich an und lädt Rezepte, Fotos und Kochberichte direkt hoch – sofort für alle sichtbar, ohne dass der Verwalter Sicherungen sammeln muss. Supabase ist ein Online-Dienst (läuft rund um die Uhr, nicht auf dem eigenen PC), der kostenlose Tarif reicht. Braucht einmal ein Supabase-Konto.',
-    en: ['Next', 'Own online server with login (Supabase)', 'Next', 'User', 'Like Chefkoch: everyone signs in and uploads recipes, photos and reports directly – instantly visible to all, no need for the admin to collect backups. Supabase is an online service (runs 24/7, not on your own PC); the free plan is enough. Needs a Supabase account once.'] },
+  { bereich: 'Als Nächstes', funktion: 'Filter nach Zeit und Kosten', status: 'Als Nächstes', idee: 'Nutzer',
+    beschreibung: 'In der Rezeptliste auswählen: „unter 30 Minuten“, „unter 10 €“, „unter 500 kcal“ – passend zu den neuen Auswahl-Menüs.',
+    en: ['Next', 'Filter by time and cost', 'Next', 'User', 'In the recipe list choose “under 30 minutes”, “under 10 €”, “under 500 kcal” – matching the new drop-downs.'] },
+  { bereich: 'Später', funktion: 'Eigener Online-Server mit Anmeldung (Supabase)', status: 'Idee', idee: 'Nutzer',
+    beschreibung: 'Jeder meldet sich mit eigenem Namen an, Änderungen sind sofort live sichtbar, Rechte pro Person. Das automatische Speichern für alle läuft schon über GitHub (v2.3) – Supabase wäre der nächste Schritt, wenn die Familie wächst. Supabase ist ein Online-Dienst, nicht der eigene PC.',
+    en: ['Later', 'Own online server with login (Supabase)', 'Idea', 'User', 'Everyone signs in with their own name, changes are live instantly, rights per person. Automatic saving for everyone already works via GitHub (v2.3) – Supabase would be the next step. Supabase is an online service, not your own PC.'] },
+  { bereich: 'Später', funktion: 'Essensplan für die Woche', status: 'Idee', idee: 'Claude',
+    beschreibung: 'Rezepte auf Wochentage ziehen, daraus die Einkaufsliste (wie Paprika/Mealie).',
+    en: ['Later', 'Weekly meal plan', 'Idea', 'Claude', 'Put recipes on weekdays and build the shopping list from it (like Paprika/Mealie).'] },
+  { bereich: 'Fertig', funktion: 'Leiste links, Auswahl-Menüs, Reiter Über/Änderungen', status: 'Fertig (v3)', idee: 'Nutzer',
+    beschreibung: 'Alle Bereiche in einer Leiste links wie beim ARGOS-Tracker, Titel im Kasten, Auswahl-Menüs für Zeiten, Kosten und Kalorien.',
+    en: ['Done', 'Sidebar, drop-downs, About/Changes tabs', 'Done (v3)', 'User', 'All sections in a sidebar like ARGOS-Tracker, title in a box, drop-downs for times, cost and calories.'] },
+  { bereich: 'Fertig', funktion: 'Automatisch für alle speichern + Einladungs-Link', status: 'Fertig (v2.3)', idee: 'Nutzer',
+    beschreibung: 'Gisela öffnet den Link einmal, danach landet jedes gespeicherte Rezept von selbst in der Familien-Sammlung.',
+    en: ['Done', 'Automatic saving for everyone + invite link', 'Done (v2.3)', 'User', 'Gisela opens the link once, then every saved recipe goes into the family collection by itself.'] },
   { bereich: 'Als Nächstes', funktion: 'Kommentare & Bewertungen live', status: 'Geplant', idee: 'Nutzer',
     beschreibung: 'Berichte, Sterne und Fragen zu einem Rezept direkt von jedem Gerät aus (kommt mit dem eigenen Server).',
     en: ['Next', 'Live comments & ratings', 'Planned', 'User', 'Reports, stars and questions on a recipe directly from any device (comes with the own server).'] },
@@ -572,6 +626,28 @@ const THEMES = [
   { id: 'gross',  name: 'Große Schrift (für Oma)', colors: ['#fffdf5', '#1b5e20', '#000000'], meta: '#1b5e20' }
 ];
 const DIFFICULTIES = ['leicht', 'mittel', 'schwer'];
+const PICK = {
+  servings: ['1 Person', '2 Personen', '3 Personen', '4 Personen', '5 Personen', '6 Personen', '8 Personen', '10 Personen', '12 Personen', '1 Blech', '1 Kuchen (12 Stücke)', '1 Topf (Familie)'],
+  prepTime: ['unter 10 Minuten', '10 Minuten', '15 Minuten', '20 Minuten', '30 Minuten', '45 Minuten', '1 Stunde', '1½ Stunden', '2 Stunden', 'über 2 Stunden', 'am Vortag (über Nacht)'],
+  cookTime: ['kein Kochen/Backen', 'unter 10 Minuten', '10 Minuten', '15 Minuten', '20 Minuten', '25 Minuten', '30 Minuten', '40 Minuten', '45 Minuten', '1 Stunde', '1¼ Stunden', '1½ Stunden', '2 Stunden', '2½ Stunden', '3 Stunden', 'über 3 Stunden'],
+  time: ['unter 15 Minuten', 'unter 30 Minuten', '30–45 Minuten', 'ca. 1 Stunde', '1–1½ Stunden', '1½–2 Stunden', '2–3 Stunden', 'über 3 Stunden', 'mit Wartezeit über Nacht'],
+  cost: ['unter 5 €', 'ca. 5 €', '5–10 €', '10–15 €', '15–20 €', '20–30 €', '30–50 €', 'über 50 €', 'unter 2 € pro Portion', '2–4 € pro Portion', 'über 4 € pro Portion'],
+  calories: ['unter 200 kcal', '200–300 kcal', '300–400 kcal', '400–500 kcal', '500–600 kcal', '600–800 kcal', 'über 800 kcal']
+};
+/* Auswahl-Menü + Textfeld: auswählen füllt das Feld, eigene Angaben gehen weiter (auch die KI schreibt ins Feld) */
+function comboField(key, label, hint) {
+  const v = editing[key] || '';
+  const opts = PICK[key];
+  return `<label class="field" for="f-${key}">${label}</label><div class="combo">
+    <select id="s-${key}" onchange="pickCombo('${key}')"><option value="">${T('▾ auswählen …')}</option>${opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}<option value="__own">${T('✏️ eigene Angabe')}</option></select>
+    <input type="text" id="f-${key}" value="${esc(v)}" placeholder="${esc(hint)}" oninput="syncCombo('${key}')"></div>`;
+}
+function pickCombo(key) {
+  const sel = $('#s-' + key), inp = $('#f-' + key);
+  if (sel.value === '__own') { inp.value = ''; inp.focus(); return; }
+  if (sel.value) inp.value = sel.value;
+}
+function syncCombo(key) { const sel = $('#s-' + key), inp = $('#f-' + key); if (sel) sel.value = PICK[key].includes(inp.value) ? inp.value : ''; }
 const FAM_FILE = 'sammlung.enc.json';
 const GH_REPO = 'VrilyaSSLuxion/GISELA-Codex';
 
@@ -723,10 +799,9 @@ function zoomImg(src) {
    Kopfzeile, Design- & Sprachumschalter
    ========================================================= */
 function renderHeader() {
+  renderNav();
   $('#acro').innerHTML = ACRO.map(([w, de, en]) => `<span class="w"><span><b>${w[0]}</b>${w.slice(1)}</span><small>${LANG === 'en' ? en : de}</small></span>`).join('');
   $('#langBtn').textContent = LANG.toUpperCase() + ' ▾';
-  $('#helpBtn').textContent = T('Hilfe');
-  $('#newBtn').textContent = T('＋ Neues Rezept');
   $('#themeBtn').title = T('Design');
   document.documentElement.lang = LANG;
   $('#themeMenu').innerHTML = THEMES.map(t => `<button class="${settings.theme === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')"><span class="sw">${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}</span>${esc(T(t.name))}</button>`).join('');
@@ -744,9 +819,38 @@ function applyTheme() {
   if (t) document.querySelector('meta[name=theme-color]').content = t.meta;
 }
 let currentView = () => showList();
-function setTheme(id) { settings.theme = id; saveSettings(); applyTheme(); renderHeader(); closeMenus(); if ($('.themes')) showSettings(); }
+const APP_VERSION = 'v3';
+function setTheme(id) { settings.theme = id; saveSettings(); applyTheme(); renderHeader(); closeMenus(); if ($('.themes')) showLook(); }
 function setLang(l) { LANG = l; localStorage.setItem('gisela-lang', l); renderHeader(); closeMenus(); currentView(); }
-function view(fn) { currentView = fn; fn(); }
+function view(fn) { fn(); }
+let navKey = 'list';
+function setView(fn, key) { currentView = fn; navKey = key; renderNav(); }
+const NAV = [
+  ['h', 'Rezepte'],
+  ['list', '📖', 'Alle Rezepte', 'showList()'],
+  ['new', '＋', 'Neues Rezept', 'showForm()', 'primary'],
+  ['print', '🖨️', 'Sammlung drucken', 'printCollection()'],
+  ['h', 'Familie & Daten'],
+  ['family', '👪', 'Familien-Sammlung', 'showFamily()'],
+  ['backup', '💾', 'Sichern & Laden', 'showBackup()'],
+  ['h', 'Einstellungen'],
+  ['look', '🎨', 'Aussehen & Sprache', 'showLook()'],
+  ['ai', '✨', 'KI-Einstellungen', 'showSettings()'],
+  ['h', 'Programm'],
+  ['help', '❓', 'Hilfe', 'showHelp()'],
+  ['planned', '🗺', 'Geplant', 'showPlanned()'],
+  ['changes', '📝', 'Änderungen', 'showChanges()'],
+  ['similar', '🔍', 'Ähnliche Programme', 'showSimilar()'],
+  ['names', '📜', 'Programmname', 'showNames()'],
+  ['about', 'ℹ️', 'Über GISELA Codex', 'showAbout()']
+];
+function renderNav() {
+  const el = $('#side'); if (!el || !data) return;
+  const n = live().filter(r => !String(r.id).startsWith('beispiel')).length;
+  el.innerHTML = NAV.map(x => x[0] === 'h' ? `<h4>${T(x[1])}</h4>` :
+    `<button class="navbtn ${x[4] || ''} ${navKey === x[0] ? 'on' : ''}" onclick="${x[3]}"><span class="ic">${x[1]}</span>${T(x[2])}</button>`).join('') +
+    `<div class="side-foot">${APP_VERSION} · ${n} ${T('eigene Rezepte')}<br>${settings.famPass && settings.famLast ? '👪 ' + T('Familie verbunden') + (settings.famPass && ghTok() ? ' · ☁ ' + T('automatisch') : '') : T('Nur auf diesem Gerät')}</div>`;
+}
 
 /* =========================================================
    Liste / Startseite
@@ -767,7 +871,7 @@ function filteredRecipes() {
 }
 
 function showList() {
-  currentView = showList;
+  setView(showList, 'list');
   stopDictation();
   const used = CATEGORIES.filter(c => live().some(r => (r.categories || []).includes(c)));
   const extra = [...new Set(live().flatMap(r => r.categories || []))].filter(c => !CATEGORIES.includes(c));
@@ -778,7 +882,7 @@ function showList() {
     ${settings.famPass && settings.famLast ? `<div class="hint" style="margin-bottom:8px">👪 ${T('Familien-Sammlung verbunden')} · ${fmtDateTime(settings.famLast)}</div>` : ''}
     <div class="toolbar">
       <input type="search" id="q" placeholder="${esc(T('🔍 Rezept oder Zutat suchen …'))}" value="${esc(filter.q)}">
-      <button class="light" onclick="printCollection()">${T('🖨️ Sammlung drucken')}</button>
+      <button onclick="showForm()">${T('＋ Neues Rezept')}</button>
     </div>
     ${cats.length ? `<div class="chips">
       <button class="chip ${filter.cats.length ? '' : 'on'}" onclick="setCat('')">${T('Alle')}</button>
@@ -790,14 +894,7 @@ function showList() {
       ${authors.map(a => `<button class="chip ${filter.author === a ? 'on' : ''}" onclick="setAuthor(${esc(JSON.stringify(a))})">${esc(a)}</button>`).join('')}
     </div>` : ''}
     <div class="list" id="list"></div>
-    <div class="actions noprint">
-      <button class="light" onclick="exportData()">${T('💾 Sicherung speichern')}</button>
-      <button class="light" onclick="$('#importFile').click()">${T('📂 Sicherung laden')}</button>
-      <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(this)">
-      <button class="light" onclick="view(showFamily)">${T('👪 Familien-Sammlung')}</button>
-      <button class="light" onclick="view(showNames)">${T('📜 Programmname')}</button>
-      <button class="light" onclick="view(showPlanned)">${T('🗺 Geplant')}</button>
-    </div>`;
+`;
   $('#q').addEventListener('input', e => { filter.q = e.target.value; renderList(); });
   renderList();
 }
@@ -865,7 +962,7 @@ function recipeBody(r, forPrint) {
 }
 
 function showRecipe(id) {
-  currentView = () => showRecipe(id);
+  setView(() => showRecipe(id), 'list');
   stopDictation();
   const r = byId(id); if (!r) return showList();
   const vars = variantsOf(id);
@@ -993,7 +1090,7 @@ async function deleteReport(rid, pid) {
 let editing = null, editPhoto = '';
 
 function showForm(id, preset) {
-  currentView = () => showForm(id, preset);
+  setView(() => showForm(id, preset), id ? 'list' : 'new');
   stopDictation();
   editing = id ? Object.assign({}, byId(id)) : (preset || {
     id: '', title: '', author: localStorage.getItem('gisela-last-author') || 'Gisela', categories: [],
@@ -1037,20 +1134,20 @@ function showForm(id, preset) {
           <option value="__new">${T('+ andere Person …')}</option>
         </select>
       </div>
-      <div>${dictField('servings', T('Portionen'), 'input', T('z. B. 4 Personen'))}</div>
+      <div>${comboField('servings', T('Portionen'), T('z. B. 4 Personen'))}</div>
       <div>
         <label class="field">${T('Schwierigkeit')}</label>
         <select id="f-difficulty"><option value="">—</option>${DIFFICULTIES.map(d => `<option value="${d}" ${editing.difficulty === d ? 'selected' : ''}>${T(d)}</option>`).join('')}</select>
       </div>
     </div>
     <div class="row">
-      <div>${plainField('prepTime', T('Vorbereitung'), T('z. B. 20 Minuten'))}</div>
-      <div>${plainField('cookTime', T('Koch-/Backzeit'), T('z. B. 1 Stunde'))}</div>
-      <div>${plainField('time', T('Gesamtzeit'), T('z. B. 1 Stunde'))}</div>
+      <div>${comboField('prepTime', T('Vorbereitung'), T('z. B. 20 Minuten'))}</div>
+      <div>${comboField('cookTime', T('Koch-/Backzeit'), T('z. B. 1 Stunde'))}</div>
+      <div>${comboField('time', T('Gesamtzeit'), T('z. B. 1 Stunde'))}</div>
     </div>
     <div class="row">
-      <div>${plainField('cost', T('Kosten (geschätzt)'), T('z. B. ca. 12 €'))}</div>
-      <div>${plainField('calories', T('Kalorien pro Portion (geschätzt)'), T('z. B. ca. 450 kcal'))}</div>
+      <div>${comboField('cost', T('Kosten (geschätzt)'), T('z. B. ca. 12 €'))}</div>
+      <div>${comboField('calories', T('Kalorien pro Portion (geschätzt)'), T('z. B. ca. 450 kcal'))}</div>
     </div>
 
     <label class="field">${T('Kategorien')} <span class="hint">${T('(mehrere möglich)')}</span></label>
@@ -1164,6 +1261,7 @@ function fillForm(rec) {
   set('cost', rec.costEstimate); set('calories', rec.caloriesPerServing);
   set('ingredients', rec.ingredients); set('steps', rec.steps); set('notes', rec.notes);
   if (rec.difficulty && $('#f-difficulty')) $('#f-difficulty').value = rec.difficulty;
+  Object.keys(PICK).forEach(k => { if ($('#s-' + k)) syncCombo(k); });
   (rec.categories || []).forEach(c => setCategoryChecked(c, true));
   $('#f-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -1708,7 +1806,7 @@ function toast(msg, warn) {
 }
 
 function showFamily() {
-  currentView = showFamily;
+  setView(showFamily, 'family');
   stopDictation();
   const n = live().filter(r => !String(r.id).startsWith('beispiel')).length;
   $('#app').innerHTML = `
@@ -1777,22 +1875,11 @@ function showFamily() {
    Einstellungen
    ========================================================= */
 function showSettings() {
-  currentView = showSettings;
+  setView(showSettings, 'ai');
   stopDictation();
   const prov = settings.aiProvider;
   const famKeyOnly = !settings.geminiKey && data.shared && data.shared.geminiKey;
   $('#app').innerHTML = `
-    <div class="panel">
-      <h3>${T('🎨 Aussehen')}</h3>
-      <div class="themes">
-        ${THEMES.map(t => `<button class="theme-card ${settings.theme === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
-          <div class="sw">${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}</div>
-          <div class="nm">${esc(T(t.name))}</div>
-        </button>`).join('')}
-      </div>
-      <div class="hint" style="margin-top:8px">${T('Die Auswahl gilt nur für dieses Gerät – Gisela kann „Große Schrift“ nehmen, du „Argos“.')}</div>
-    </div>
-
     <div class="panel">
       <h3>${T('✨ Welche KI ordnet die Rezepte?')}</h3>
       <label class="radio ${prov === 'gemini' ? 'on' : ''}"><input type="radio" name="prov" value="gemini" ${prov === 'gemini' ? 'checked' : ''}>
@@ -1810,18 +1897,6 @@ function showSettings() {
       <input type="password" id="apikey" placeholder="sk-ant-…" value="${esc(settings.apiKey)}" autocomplete="off">
       <p class="hint">${T('Schlüssel werden nur auf diesem Gerät gespeichert und direkt an Google bzw. Anthropic geschickt.')}</p>
       <button onclick="saveKeys()">${T('Schlüssel speichern')}</button>
-    </div>
-
-    <div class="panel">
-      <h3>${T('👪 Familien-Sammlung')}</h3>
-      <button class="light" onclick="view(showFamily)">${T('👪 Familien-Sammlung')}</button>
-    </div>
-
-    <div class="panel">
-      <h3>${T('📜 Programmname')}</h3>
-      <p class="hint" style="margin-top:0">${T('Warum „GISELA Codex“? Bedeutung der Buchstaben und alle anderen Namensvorschläge.')}</p>
-      <button class="light" onclick="view(showNames)">${T('Programmname ansehen')}</button>
-      <button class="light" onclick="view(showPlanned)">${T('🗺 Geplant')}</button>
     </div>
 
     <button class="light" onclick="showList()">${T('← Zur Rezeptsammlung')}</button>`;
@@ -1844,8 +1919,141 @@ function saveKeys() {
 /* =========================================================
    Programmname & Geplant
    ========================================================= */
+
+/* =========================================================
+   Aussehen & Sprache · Sichern & Laden · Änderungen · Ähnliche Programme · Über
+   ========================================================= */
+function showLook() {
+  setView(showLook, 'look');
+  stopDictation();
+  $('#app').innerHTML = `
+    <div class="panel">
+      <h3>${T('🎨 Aussehen')}</h3>
+      <div class="themes">
+        ${THEMES.map(t => `<button class="theme-card ${settings.theme === t.id ? 'on' : ''}" onclick="setTheme('${t.id}')">
+          <div class="sw">${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}</div>
+          <div class="nm">${esc(T(t.name))}</div>
+        </button>`).join('')}
+      </div>
+      <div class="hint" style="margin-top:8px">${T('Die Auswahl gilt nur für dieses Gerät – Gisela kann „Große Schrift“ nehmen, du „Argos“.')}</div>
+    </div>
+    <div class="panel">
+      <h3>${T('🌐 Sprache')}</h3>
+      <div class="actions" style="margin-top:0">
+        <button class="${LANG === 'de' ? '' : 'light'}" onclick="setLang('de')">🇩🇪 Deutsch</button>
+        <button class="${LANG === 'en' ? '' : 'light'}" onclick="setLang('en')">🇬🇧 English</button>
+      </div>
+      <p class="hint">${T('Die Rezepte selbst bleiben in der Sprache, in der sie erzählt wurden.')}</p>
+    </div>`;
+}
+
+function showBackup() {
+  setView(showBackup, 'backup');
+  stopDictation();
+  $('#app').innerHTML = `
+    <div class="panel">
+      <h3>${T('💾 Sichern & Laden')}</h3>
+      <p>${T('Alles wird automatisch auf diesem Gerät gespeichert. Die Sicherung ist eine Datei (.json) mit allen Rezepten, Fotos und Kochberichten – zum Aufheben, für ein neues Handy oder zum Weitergeben.')}</p>
+      <div class="actions">
+        <button onclick="exportData()">${T('💾 Sicherung speichern')}</button>
+        <button class="light" onclick="$('#importFile').click()">${T('📂 Sicherung laden')}</button>
+      </div>
+      <p class="hint">${T('Beim Laden wird nichts gelöscht – neue und geänderte Rezepte kommen dazu.')}</p>
+    </div>
+    <div class="panel">
+      <h3>${T('🖨️ Drucken & PDF')}</h3>
+      <p>${T('Die ganze Sammlung als Rezeptbuch mit Titelblatt und Inhaltsverzeichnis. Im Druckfenster „Als PDF speichern“ wählen, dann entsteht ein PDF.')}</p>
+      <button class="light" onclick="printCollection()">${T('🖨️ Sammlung drucken')}</button>
+    </div>
+    <div class="panel">
+      <h3>${T('👪 Familien-Sammlung')}</h3>
+      <p>${settings.famPass && settings.famLast ? `<span class="ok">✓</span> ${T('Verbunden – jedes gespeicherte Rezept kommt automatisch in die Familien-Sammlung. Eine Sicherung ist trotzdem ab und zu gut.')}` : T('Noch nicht verbunden. Mit der Familien-Sammlung sind alle Rezepte zusätzlich verschlüsselt online.')}</p>
+      <button class="light" onclick="showFamily()">${T('👪 Familien-Sammlung')}</button>
+    </div>`;
+}
+
+const CHANGES = [
+  { v: 'v3', d: '19.12.2026', de: ['Leiste links mit allen Bereichen (Rezepte, Familie, Sichern, Aussehen, KI, Hilfe, Geplant, Änderungen, Ähnliche Programme, Programmname, Über)', 'Titel „GISELA Codex“ im Kasten in der Titelleiste', 'Auswahl-Menüs bei Portionen, Vorbereitung, Koch-/Backzeit, Gesamtzeit, Kosten und Kalorien – eigene Angaben gehen weiter', 'Neue Reiter „Über GISELA Codex“ (wie die Idee entstanden ist), „Änderungen“ und „Ähnliche Programme“', 'Eigene Seiten „Aussehen & Sprache“ und „Sichern & Laden“'],
+    en: ['Sidebar on the left with all sections', '“GISELA Codex” title in a box in the title bar', 'Drop-down menus for servings, prep, cooking/baking time, total time, cost and calories – own values still possible', 'New tabs “About”, “Changes” and “Similar apps”', 'Own pages “Look & language” and “Backup & restore”'] },
+  { v: 'v2.3', d: '19.12.2026', de: ['Jedes gespeicherte Rezept kommt automatisch in die Familien-Sammlung – auch von Gisela, ohne Sicherung zu verschicken', 'Meldung „☁ Für die ganze Familie gespeichert“, ohne Internet wird nachgeholt'], en: ['Every saved recipe goes into the family collection automatically', 'Message “☁ Saved for the whole family”; retried later when offline'] },
+  { v: 'v2.2', d: '19.12.2026', de: ['Einladungs-Link: einmal antippen, sofort mit Familien-Sammlung und KI verbunden', 'Hinweis auf das neue Gemini-Schlüsselformat (AQ.…)'], en: ['Invite link: tap once and you are connected to the family collection and the AI', 'Note on the new Gemini key format (AQ.…)'] },
+  { v: 'v2.1', d: '19.12.2026', de: ['Hilfe: Speichern, Sicherung, PDF und Familien-Sammlung ganz einfach erklärt', 'Link auf der Homepage vrilyassluxion.github.io (Gruppe „Familie & Küche“)'], en: ['Help: saving, backup, PDF and family collection explained simply', 'Link on the homepage vrilyassluxion.github.io'] },
+  { v: 'v2', d: '18.12.2026', de: ['Design Argos (Schwarz · Violett · Gold) als Standard, Design-Schalter 🎨 und Sprache DE/EN', 'Übersetzung unter jedem Wort der Abkürzung, Anfangsbuchstaben golden', 'Fotos und „Ich hab’s gekocht“ (wer, Sterne, Text) wie bei Chefkoch', 'Eigene Versionen und KI-Varianten (Kinder, wenig Salz, vegan, koscher …)', 'Neue Felder: Vorbereitung, Koch-/Backzeit, Gesamtzeit, Schwierigkeit, Kosten, Kalorien', 'KI zur Auswahl: Google Gemini (kostenlos, Standard), Chrome-KI, Claude', 'Verschlüsselte Familien-Sammlung auf GitHub', 'Beispiel „Omas Rinderrouladen“: so wird aus einer Erzählung ein Rezept'],
+    en: ['Argos design as default, design switch 🎨 and language DE/EN', 'Translation under every acronym word', 'Photos and “I cooked it” like Chefkoch', 'Own versions and AI variants', 'New fields: prep, cook, total time, difficulty, cost, calories', 'Choice of AI: Google Gemini (free, default), Chrome AI, Claude', 'Encrypted family collection on GitHub', 'Example “Grandma’s beef roulades”'] },
+  { v: 'v1', d: '18.12.2026', de: ['Erste Version: Rezepte frei erzählen oder Feld für Feld diktieren', 'KI ordnet die Erzählung in Name, Zutaten, Schritte und Tipps', 'Kategorien (Normal, Kinder, Vegan, Koscher …) und Varianten', 'Drucken einzeln oder als Rezeptbuch, Sicherung als Datei', 'Name „GISELA Codex · Atlas Culinarius“ mit allen Namensvorschlägen'],
+    en: ['First version: tell recipes freely or dictate field by field', 'AI sorts the narration into name, ingredients, steps and tips', 'Categories and variants', 'Print single or as a recipe book, backup file', 'Name “GISELA Codex · Atlas Culinarius” with all name ideas'] }
+];
+function showChanges() {
+  setView(showChanges, 'changes');
+  stopDictation();
+  const en = LANG === 'en';
+  $('#app').innerHTML = `<div class="panel"><h3>${T('📝 Änderungen')}</h3>
+    <p class="hint">${T('Was in welcher Version dazugekommen ist – neueste zuerst.')}</p>
+    ${CHANGES.map(c => `<div class="ver"><h4>${c.v} <span class="meta">· ${c.d}</span></h4><ul>${(en ? c.en : c.de).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+  </div>`;
+}
+
+const SIMILAR = [
+  ['Chefkoch', 'App + Web', 'kostenlos (Werbung) / Plus', 'Riesige Rezept-Gemeinschaft, Fotos und Bewertungen „nachgekocht“.', 'Keine Familien-Sammlung, kein Einsprechen eigener Rezepte.', 'Vorbild für „Ich hab’s gekocht“'],
+  ['Paprika Recipe Manager', 'App (iOS/Android/PC)', 'einmalig ca. 5–30 € je Gerät', 'Rezepte aus Webseiten holen, Einkaufsliste, Essensplan.', 'Kein Diktieren, Sync nur mit eigenem Konto, kein Deutsch-Fokus.', 'Ideen: Einkaufsliste, Essensplan'],
+  ['Mealie', 'selbst gehostet (Server)', 'kostenlos (Open Source)', 'Familien-Haushalte, Essensplan, Einkaufslisten.', 'Braucht eigenen Server – für Oma zu kompliziert.', 'Idee: Essensplan'],
+  ['Tandoor Recipes', 'selbst gehostet (Server)', 'kostenlos (Open Source)', 'Sehr vollständig, Nährwerte, Teilen.', 'Eigener Server nötig.', 'Idee: genaue Nährwerte'],
+  ['Cookidoo (Thermomix)', 'App + Web', 'Abo ca. 5 €/Monat', 'Schritt-für-Schritt-Kochen mit dem Gerät.', 'Nur mit Thermomix sinnvoll, Abo.', '—'],
+  ['KptnCook', 'App', 'kostenlos / Abo', 'Schöne Schritt-Fotos, Einkaufsliste.', 'Nur fertige Rezepte, keine eigenen Familienrezepte.', 'Idee: Schritt-Fotos'],
+  ['Google Keep / Notizen', 'App', 'kostenlos', 'Schnell etwas aufschreiben oder einsprechen.', 'Keine Ordnung, keine Varianten, kein Rezeptbuch.', '—'],
+  ['GISELA Codex', 'Web (Handy + PC)', 'kostenlos', 'Einfach erzählen, KI ordnet, Varianten für Kinder/koscher, verschlüsselte Familien-Sammlung, Rezeptbuch drucken.', 'Noch keine Einkaufsliste und kein Essensplan (siehe „Geplant“).', '—']
+];
+function showSimilar() {
+  setView(showSimilar, 'similar');
+  stopDictation();
+  $('#app').innerHTML = `<div class="panel"><h3>${T('🔍 Ähnliche Programme')}</h3>
+    <p class="hint">${T('Was es schon gibt – und was wir uns davon abschauen könnten. Preise ungefähr, Stand Dezember 2026.')}</p>
+    <div style="overflow-x:auto"><table class="sim"><thead><tr><th>${T('Programm')}</th><th>${T('Art')}</th><th>${T('Kosten')}</th><th>${T('Stärken')}</th><th>${T('Fehlt dort')}</th><th>${T('Für uns')}</th></tr></thead>
+    <tbody>${SIMILAR.map(r => `<tr${r[0] === 'GISELA Codex' ? ' style="background:var(--soft)"' : ''}>${r.map((c, i) => `<td>${i === 0 ? '<b>' + esc(c) + '</b>' : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  </div>`;
+}
+
+function showAbout() {
+  setView(showAbout, 'about');
+  stopDictation();
+  const en = LANG === 'en';
+  $('#app').innerHTML = en ? `<div class="panel">
+      <h3>ℹ️ About GISELA Codex</h3>
+      <p><b>GISELA Codex · Atlas Culinarius</b> – Gustus · Ingredientia · Sapor · Esca · Liber · Ars<br><span class="meta">Idea: Frederic · built with Claude (Anthropic) · ${APP_VERSION}</span></p>
+      <h4>In one sentence</h4>
+      <p>A family recipe book you simply <b>talk to</b>: Grandma tells how she cooks, the AI writes a tidy recipe – and the whole family has it, even abroad.</p>
+      <h4>How the idea came about</h4>
+      <p>Gisela has cooked for the family for decades – much of it was never written down, it is in her head. Typing is tedious, a recipe app with forms is too complicated. So the idea: she just tells it, like explaining it to someone in the kitchen, and the app does the rest. Juliane cooks for her kids and needs variants (less salt, organic); the brother lives in the USA and should be able to cook along.</p>
+      <h4>How the app came about</h4>
+      <p>Started on 29 Nov 2026 on the old Lenovo M700, built in one long chat with Claude Code on 18–19 Dec 2026: v1 (dictation, AI sorting, categories, printing) → v2 (Argos design, photos & “cooked by”, Gemini for free, encrypted family collection) → invite link and automatic saving → v3 (sidebar, drop-downs, these tabs).</p>
+      <h4>The name</h4>
+      <p>Like ARGOS and ABEM Vault, every letter stands for a Latin word: Gustus (taste), Ingredientia (ingredients), Sapor (flavour), Esca (food), Liber (book), Ars (art). Codex = bound book, Atlas Culinarius = atlas of cooking. All other suggestions are under “Program name”.</p>
+      <h4>Principles</h4>
+      <ul><li>Free to use (Gemini free tier, GitHub Pages)</li><li>Family data only encrypted online – the family password never leaves the devices</li><li>Simple enough for Grandma, large font available</li></ul>
+    </div>` : `<div class="panel">
+      <h3>ℹ️ Über GISELA Codex</h3>
+      <p><b>GISELA Codex · Atlas Culinarius</b> – Gustus · Ingredientia · Sapor · Esca · Liber · Ars<br><span class="meta">Idee: Frederic · umgesetzt mit Claude (Anthropic) · ${APP_VERSION}</span></p>
+      <h4>Worum es geht – in einem Satz</h4>
+      <p>Ein Familien-Rezeptbuch, dem man seine Rezepte einfach <b>erzählt</b>: Gisela sagt, wie sie kocht, die KI macht daraus ein ordentliches Rezept – und die ganze Familie hat es, auch im Ausland.</p>
+      <h4>Wie die Idee entstanden ist</h4>
+      <p>Gisela kocht seit Jahrzehnten für die Familie – vieles davon stand nie auf Papier, es steckt in ihrem Kopf. Abtippen ist mühsam, und eine Rezept-App mit vielen Formularfeldern ist zu kompliziert. Daher die Idee: Sie erzählt einfach, so wie sie es jemandem in der Küche erklären würde, und die App erledigt den Rest. Juliane kocht für ihre Kinder und braucht Varianten (weniger Salz, Bio), der Bruder lebt in den USA und soll mitkochen können. Dazu Kategorien wie Normal, Vegan, Für Kinder und Koscher.</p>
+      <h4>Wie die App entstanden ist</h4>
+      <ul>
+        <li><b>29.11.2026:</b> erste Idee und Start auf dem alten PC (Lenovo M700).</li>
+        <li><b>18.12.2026 – v1:</b> Erzählen oder Feld für Feld diktieren, KI ordnet, Kategorien und Varianten, Drucken als Rezeptbuch. Lange Namenssuche nach dem Muster von ARGOS und ABEM Vault → „GISELA Codex · Atlas Culinarius“.</li>
+        <li><b>18.12.2026 – v2:</b> Argos-Design als Standard, Deutsch/Englisch, Fotos und „gekocht von …“ wie bei Chefkoch, KI-Varianten, Zeiten/Kosten/Kalorien, Google Gemini kostenlos, verschlüsselte Familien-Sammlung.</li>
+        <li><b>19.12.2026:</b> Link auf der Homepage, einfache Erklärung, Gemini eingerichtet (mit dem Gmail-Konto, weil Google beim anderen Konto keine kostenlose Stufe erlaubt), Einladungs-Link und automatisches Speichern für die ganze Familie.</li>
+        <li><b>19.12.2026 – v3:</b> Leiste links, Titel im Kasten, Auswahl-Menüs, Reiter Über/Änderungen/Ähnliche Programme.</li>
+      </ul>
+      <h4>Der Name</h4>
+      <p>Wie bei ARGOS und ABEM Vault steht jeder Buchstabe für ein lateinisches Wort: <b>G</b>ustus (Geschmack), <b>I</b>ngredientia (Zutaten), <b>S</b>apor (Würze), <b>E</b>sca (Speise), <b>L</b>iber (Buch), <b>A</b>rs (Kunst). <b>Codex</b> heißt gebundenes Buch, <b>Atlas Culinarius</b> „Atlas der Kochkunst“. Alle anderen Vorschläge stehen unter „Programmname“.</p>
+      <h4>Grundregeln</h4>
+      <ul><li>Kostenlos nutzbar (Gemini kostenlose Stufe, GitHub Pages)</li><li>Familien-Daten nur verschlüsselt online – das Familien-Passwort verlässt nie die Geräte</li><li>So einfach, dass Oma es bedienen kann, auf Wunsch mit großer Schrift</li></ul>
+    </div>`;
+}
+
 function showNames() {
-  currentView = showNames;
+  setView(showNames, 'names');
   stopDictation();
   const en = LANG === 'en';
   const card = k => `<div class="namecard ${k.gewaehlt ? 'sel' : ''}">
@@ -1867,7 +2075,7 @@ function showNames() {
 let planSort = { col: null, dir: 1 };
 function sortPlan(c) { planSort = { col: c, dir: planSort.col === c ? -planSort.dir : 1 }; showPlanned(); }
 function showPlanned() {
-  currentView = showPlanned;
+  setView(showPlanned, 'planned');
   stopDictation();
   const en = LANG === 'en';
   const cols = ['bereich', 'funktion', 'beschreibung', 'status', 'idee'];
@@ -1890,7 +2098,7 @@ function showPlanned() {
    Hilfe
    ========================================================= */
 function showHelp() {
-  currentView = showHelp;
+  setView(showHelp, 'help');
   stopDictation();
   if (LANG === 'en') {
     $('#app').innerHTML = `<div class="panel">
