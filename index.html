@@ -293,6 +293,7 @@
     .report img { width: 100%; height: 200px; }
     .card img.thumb { width: 70px; height: 70px; }
   }
+.easy{border:1px solid var(--accent,#c9a24a);border-radius:12px;padding:6px 14px;margin:6px 0 14px}.easy p{margin:10px 0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -1835,9 +1836,16 @@ function showHelp() {
       <p>Open a recipe → <b>📷 I cooked it</b>: choose who cooked, add a photo, stars and a few words.</p>
       <h3>Own versions & AI variants</h3>
       <p><b>➕ Own version / variant</b> copies the recipe to change it yourself (e.g. a kids’ version). <b>✨ AI variant</b> lets the AI rewrite it (kids, low salt, organic, vegan, kosher …). Original and variant stay linked.</p>
-      <h3>Saving, PDF & the family collection</h3>
-      <p>Recipes are saved automatically in this browser on this device. <b>💾 Save backup</b> writes a file (.json) with all recipes, photos and reports – that is the backup, not a PDF. For a PDF use <b>🖨️ Print</b> → “Save as PDF”.</p>
-      <p><b>👪 Family collection</b>: everything encrypted online on GitHub, opened with the family password – on any device, anywhere.</p>
+      <h3>Saving, backup, PDF – explained simply</h3>
+      <div class="easy">
+      <p><b>1. Do I need to save?</b><br>Just tap <b>Save</b> when a recipe is done. It stays on <i>this</i> phone or PC, even after closing the page – like a notebook kept inside this device.</p>
+      <p><b>2. What is the “backup”?</b><br>Tap <b>💾 Save backup</b>. A file appears in “Downloads”, e.g. <i>GISELA-Codex-Sicherung-2026-12-19.json</i>. It holds <i>everything</i>: recipes, photos, “cooked by …”. It is not meant for reading – only for keeping and sending. Best once a month.</p>
+      <p><b>3. What is it good for?</b><br>• New phone or browser data deleted? → <b>📂 Load backup</b>, pick the file, everything is back.<br>• To share recipes, send the file (WhatsApp, e-mail) to Frederik, who uploads it to the family collection.<br>• Loading never deletes anything – new recipes are just added.</p>
+      <p><b>4. I want a PDF or paper.</b><br>Open a recipe → <b>🖨️ Print</b>. In the print window choose <b>“Save as PDF”</b> as printer/destination → Save. Or choose a real printer. Whole book: <b>🖨️ Print collection</b> in the overview.</p>
+      <p><b>5. What is the family collection?</b><br>A shared recipe cupboard on the internet, locked with the <b>family password</b>. Everyone who knows it sees all recipes on any device; strangers only see scrambled data. Tap <b>👪 Family collection</b> → enter password → <b>Connect &amp; load</b>.</p>
+      <p><b>6. How does my new recipe reach the others?</b><br>Only Frederik can upload. So: <b>💾 Save backup</b> → send the file to Frederik → he taps <b>⬆ Upload</b> → next time everyone has it.</p>
+      </div>
+
       <h3>Which AI?</h3>
       <p>⚙️ Settings: Google Gemini (free key, default), Chrome AI (no key, PC only) or Claude (paid, best quality).</p>
       <button onclick="showList()">← Back to the collection</button></div>`;
@@ -1866,9 +1874,16 @@ function showHelp() {
     <h3>Drucken & PDF</h3>
     <p>Einzelnes Rezept über <b>🖨️ Drucken</b>, die ganze Sammlung mit Titelblatt und Inhaltsverzeichnis über <b>„🖨️ Sammlung drucken“</b> (vorher z. B. nur „Für Kinder“ antippen). Im Druckfenster „Als PDF speichern“ wählen – dann hat man ein PDF.</p>
 
-    <h3>Wie wird gespeichert?</h3>
-    <p>Die Rezepte werden automatisch im Browser auf diesem Gerät gespeichert. <b>„💾 Sicherung speichern“</b> legt eine Datei (.json) mit allen Rezepten, Fotos und Berichten an – das ist die Sicherung zum Aufheben oder Verschicken, kein PDF. <b>„📂 Sicherung laden“</b> fügt so eine Datei wieder ein (auch die von jemand anderem – es wird zusammengeführt, nichts überschrieben).</p>
-    <p><b>👪 Familien-Sammlung:</b> alles verschlüsselt online auf GitHub, mit dem Familien-Passwort auf jedem Gerät und überall abrufbar.</p>
+    <h3>Speichern, Sicherung, PDF – ganz einfach erklärt</h3>
+    <div class="easy">
+      <p><b>1. Muss ich speichern?</b><br>Nein, nicht extra. Wenn ein Rezept fertig ist, auf <b>Speichern</b> tippen – dann bleibt es auf <i>diesem</i> Handy oder PC, auch wenn man die Seite zumacht. Wie ein Notizbuch, das in diesem Gerät liegt.</p>
+      <p><b>2. Was ist die „Sicherung“?</b><br>Unten auf <b>💾 Sicherung speichern</b> tippen. Dann landet eine Datei bei „Downloads“, z. B. <i>GISELA-Codex-Sicherung-2026-12-19.json</i>. In dieser Datei steckt <i>alles</i>: Rezepte, Fotos, „gekocht von …“. Man kann sie nicht wie einen Brief lesen – sie ist nur zum Aufheben und Weiterschicken da. Am besten einmal im Monat machen, oder wenn viele neue Rezepte dazugekommen sind.</p>
+      <p><b>3. Wozu ist die Sicherung gut?</b><br>• Neues Handy oder Browser-Verlauf gelöscht? → <b>📂 Sicherung laden</b>, Datei auswählen, alles ist wieder da.<br>• Rezepte an die Familie geben: die Datei per WhatsApp oder E-Mail an Frederik schicken. Er lädt sie in die Familien-Sammlung hoch.<br>• Beim Laden wird nichts gelöscht – neue Rezepte kommen einfach dazu.</p>
+      <p><b>4. Ich will ein PDF oder Papier.</b><br>Rezept öffnen → <b>🖨️ Drucken</b>. Es öffnet sich das Druckfenster. Bei „Drucker“ (oder „Ziel“) <b>„Als PDF speichern“</b> auswählen und auf Speichern tippen – fertig ist das PDF. Oder einen echten Drucker auswählen, dann kommt es auf Papier. Für das ganze Rezeptbuch: in der Übersicht <b>🖨️ Sammlung drucken</b>.</p>
+      <p><b>5. Was ist die Familien-Sammlung?</b><br>Ein gemeinsamer Rezept-Schrank im Internet, abgeschlossen mit dem <b>Familien-Passwort</b>. Wer das Passwort kennt (Mama, Juliane, der Bruder in Amerika …), sieht alle Rezepte – auf jedem Gerät. Fremde sehen nur Zeichensalat.<br>
+      <b>So geht's:</b> unten auf <b>👪 Familien-Sammlung</b> tippen → Familien-Passwort eintippen → <b>Verbinden &amp; laden</b>. Fertig, die Rezepte der Familie sind da. Das Passwort merkt sich das Gerät.</p>
+      <p><b>6. Wie kommt mein neues Rezept zu den anderen?</b><br>Nur Frederik kann hochladen (er hat den „Schlüssel“ dafür). Also: <b>💾 Sicherung speichern</b> → Datei an Frederik schicken → er tippt auf <b>⬆ Hochladen</b> → beim nächsten Öffnen haben es alle.</p>
+    </div>
 
     <h3>Welche KI?</h3>
     <p>In ⚙️ Einstellungen: Google Gemini (kostenloser Schlüssel, Standard), Chrome-KI (ohne Schlüssel, nur am PC) oder Claude (kostet, beste Qualität).</p>
