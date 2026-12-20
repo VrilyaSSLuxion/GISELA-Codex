@@ -7,7 +7,9 @@ Familien-Rezeptbuch zum **Einsprechen**: Rezepte frei erzählen oder Feld für F
 
 **➡ App öffnen:** https://vrilyassluxion.github.io/GISELA-Codex/
 
-## Funktionen (v4)
+## Funktionen (v4.1)
+- 🏅 **Eigenes Logo** im Ring (wie ARGOS-Tracker und ABEM Vault), Dateien und Generator im Ordner `logo/`
+- 📲 **Als App installierbar** (Handy und PC): Symbol auf dem Startbildschirm, ohne Browser-Leiste, öffnet auch ohne Internet (`manifest.webmanifest`, `sw.js`)
 - 🔎 **Filter** nach Zeit, Kosten und Kalorien, **Sortieren** (schnellste, günstigste, neueste, meistgekocht, beste Bewertung), ❤️ **Lieblinge**, 🎲 **„Was koche ich heute?“**
 - 🍽 **Portionen umrechnen** – die Mengen vorne in den Zutaten rechnen sich um
 - 👩‍🍳 **Kochmodus**: großer Text, Schritt für Schritt, Bildschirm bleibt an, ⏲ Timer direkt im Schritt, 🔊 Vorlesen

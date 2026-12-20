@@ -34,6 +34,7 @@ Weitere Wünsche:
 | 19.12. | v2.3 | **Automatisch für alle speichern:** Jedes gespeicherte Rezept wird still in die Familien-Sammlung hochgeladen, auch von Gisela, ohne Sicherung zu verschicken. Das Speichern-Recht wird dafür verschlüsselt mit der Familie geteilt (abschaltbar). |
 | 19.12. | v3 | **Leiste links** wie beim ARGOS-Tracker, Titel im Kasten, **Auswahl-Menüs** für Portionen, Zeiten, Kosten und Kalorien, neue Reiter „Über GISELA Codex“, „Änderungen“, „Ähnliche Programme“, eigene Seiten „Aussehen & Sprache“ und „Sichern & Laden“. |
 | 19.12. | v4 | Wunsch: „Alles, was andere Programme haben“. **Filter** nach Zeit/Kosten/Kalorien und Sortieren, **Lieblinge**, **Portionen umrechnen**, **Kochmodus** mit Timer und Vorlesen, **Einkaufsliste**, **Essensplan**, **„Was koche ich mit …?“** (Idee aus dem Projekt Resteverwertung), **Konten & Links**, **Funktionen-Vergleich** (Chefkoch, Paprika, Mealie, Cookidoo, KptnCook und die eigenen Programme ARGOS-Tracker, ABEM Vault, All Accounts App), **Tabelle für Excel**. Logo im Stil von ARGOS/ABEM Vault: zwei Entwürfe als Vorschau (`logo/`, erzeugt mit `make_logo.py`). |
+| 20.12. | v4.1 | **Logo Entwurf A** ausgewählt (oben GISELA CODEX, unten ATLAS CULINARIUS): in Titelleiste, Browser-Symbol, Druck-Deckblatt. **App installieren** (PWA mit Service Worker: immer zuerst aus dem Internet, ohne Internet die letzte Kopie; Familien-Sammlung wird nie zwischengespeichert). Anleitung unter „Konten & Links“. |
 
 ## 4. Wichtige Entscheidungen
 - **Technik:** eine einzige `index.html` (HTML/CSS/JS), GitHub Pages aus `main`. Daten liegen im Browser (IndexedDB), Einstellungen in localStorage.
@@ -45,13 +46,12 @@ Weitere Wünsche:
 - **Schlüssel im öffentlichen Code:** abgelehnt. Er wäre auslesbar, und Google sperrt solche Schlüssel. Stattdessen gibt es den Einladungs-Link und das verschlüsselte Teilen.
 - **Supabase** (eigener Online-Dienst mit Anmeldung) ist auf „später“ verschoben. Das automatische Speichern über GitHub reicht vorerst.
 
-## 5. Offen und geplant (Stand 19.12.2026)
+## 5. Offen und geplant (Stand 20.12.2026)
 Vollständige Liste im Reiter „🗺 Geplant“ der App. Die wichtigsten Punkte:
-1. Logo-Entwurf aussuchen, dann einbauen (Titelleiste, Browser-Symbol, Handy-Symbol).
-2. App aufs Handy installieren (PWA), auch offline.
-3. Rezept aus einer Webseite holen (Link einfügen, KI übernimmt Zutaten und Schritte).
-4. Erinnerungen, Foto vom Kühlschrank, Essensplan und Einkaufsliste für die ganze Familie.
-5. Genauere Nährwerte, eigener Server mit Anmeldung (Supabase), wenn die Familie wächst.
+1. App-Installation am echten Handy ausprobieren (Android und iPhone).
+2. Rezept aus einer Webseite holen (Link einfügen, KI übernimmt Zutaten und Schritte).
+3. Erinnerungen, Foto vom Kühlschrank, Essensplan und Einkaufsliste für die ganze Familie.
+4. Genauere Nährwerte, eigener Server mit Anmeldung (Supabase), wenn die Familie wächst.
 
 Einkaufsliste, Essensplan und Lieblinge bleiben bewusst auf dem jeweiligen Gerät (localStorage), sie gehen nicht in die Familien-Sammlung.
 

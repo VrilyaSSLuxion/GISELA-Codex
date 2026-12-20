@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0f">
 <title>GISELA Codex</title>
+<link rel="icon" type="image/svg+xml" href="logo/gisela-logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GISELA Codex">
 <style>
   /* ---------- Farbwelten ---------- */
   :root, [data-theme="argos"] {
@@ -86,6 +93,10 @@
   }
   .brand { flex: 0 1 auto; min-width: 260px; cursor: pointer; border: 2px solid var(--header-initial); border-radius: 14px; padding: 8px 18px 8px 14px; background: rgba(0,0,0,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
   .hspace { flex: 1; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .blogo { width: 66px; height: 66px; flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+  .brand .btxt { min-width: 0; }
+  @media (max-width: 600px) { .brand .blogo { width: 48px; height: 48px; } .brand { gap: 8px; } }
   .brand .nm { font-family: var(--font-head); font-size: 1.55em; font-weight: 700; color: var(--header-title); letter-spacing: .03em; line-height: 1.1; }
   .brand .nm span { font-weight: 400; }
   .brand .atlas { font-family: var(--font-head); font-style: italic; font-size: .82em; opacity: .9; margin: 1px 0 4px; }
@@ -332,7 +343,7 @@
     header, main, aside.side, .noprint, .modal-bg, #cook, #toast { display: none !important; }
     .shell { display: block; padding: 0; }
     #printArea { display: block; }
-    .p-cover { text-align: center; padding-top: 26vh; page-break-after: always; }
+    .p-cover { text-align: center; padding-top: 14vh; page-break-after: always; }
     .p-cover h1 { font-size: 34pt; margin: 0 0 6px; color: #5e2370; font-family: Georgia, serif; }
     .p-cover .pa { display: inline-flex; flex-direction: column; margin: 0 8px; font-size: 11pt; }
     .p-cover .pa b { color: #b08900; font-size: 16pt; }
@@ -367,9 +378,12 @@
 
 <header>
   <div class="brand" onclick="showList()">
-    <div class="nm">📜 GISELA <span>Codex</span></div>
-    <div class="atlas">Atlas Culinarius</div>
-    <div class="acro" id="acro"></div>
+    <img class="blogo" src="logo/gisela-logo.svg" alt="" onerror="this.remove()">
+    <div class="btxt">
+      <div class="nm">GISELA <span>Codex</span></div>
+      <div class="atlas">Atlas Culinarius</div>
+      <div class="acro" id="acro"></div>
+    </div>
   </div>
   <div class="hspace"></div>
   <div class="hbtns">
@@ -599,9 +613,6 @@ const NAMES = {
    Geplant für später (wie beim ARGOS-Tracker / ABEM Vault)
    ========================================================= */
 const PLANNED = [
-  { bereich: 'Als Nächstes', funktion: 'Eigenes Logo (wie ARGOS und ABEM Vault)', status: 'Als Nächstes', idee: 'Nutzer',
-    beschreibung: 'Zeichen der ABEM Vault, Ringschrift „GISELA CODEX“ – Vorschau liegt vor, Entwurf wird ausgesucht.',
-    en: ['Next', 'Own logo (like ARGOS and ABEM Vault)', 'Next', 'User', 'ABEM Vault symbol with the ring text “GISELA CODEX” – preview ready, draft being chosen.'] },
   { bereich: 'Als Nächstes', funktion: 'Rezept aus einer Webseite holen', status: 'Idee', idee: 'Claude',
     beschreibung: 'Link zu einem Rezept einfügen → die KI übernimmt Zutaten und Schritte (wie Paprika und Mealie). Fremde Fotos werden nicht kopiert.',
     en: ['Next', 'Import a recipe from a website', 'Idea', 'Claude', 'Paste a recipe link → the AI takes over ingredients and steps (like Paprika and Mealie). Other people’s photos are not copied.'] },
@@ -614,6 +625,9 @@ const PLANNED = [
   { bereich: 'Später', funktion: 'Essensplan und Einkaufsliste für die ganze Familie', status: 'Idee', idee: 'Claude',
     beschreibung: 'Bisher bleiben Plan und Liste auf dem Gerät. Später gemeinsam über die Familien-Sammlung.',
     en: ['Later', 'Meal plan and shopping list for the whole family', 'Idea', 'Claude', 'For now plan and list stay on the device. Later shared via the family collection.'] },
+  { bereich: 'Fertig', funktion: 'Eigenes Logo + App installieren', status: 'Fertig (v4.1)', idee: 'Nutzer',
+    beschreibung: 'Zeichen wie bei ARGOS und der ABEM Vault, Ringschrift „GISELA CODEX · ATLAS CULINARIUS“. Mit Symbol auf dem Startbildschirm, ohne Browser-Leiste, geht auch ohne Internet auf.',
+    en: ['Done', 'Own logo + install the app', 'Done (v4.1)', 'User', 'Symbol like ARGOS and ABEM Vault, ring text “GISELA CODEX · ATLAS CULINARIUS”. Icon on the home screen, no browser bar, also opens offline.'] },
   { bereich: 'Fertig', funktion: 'Filter, Lieblinge, Portionen, Kochmodus, Einkaufsliste, Essensplan, Reste', status: 'Fertig (v4)', idee: 'Nutzer',
     beschreibung: 'Alles, was andere Rezept-Apps haben: Filter nach Zeit/Kosten/Kalorien, Portionen umrechnen, Kochmodus mit Timer, Einkaufsliste, Wochenplan, „Was koche ich mit …?“, Konten & Links, Funktionen-Vergleich.',
     en: ['Done', 'Filters, favourites, servings, cook mode, shopping list, meal plan, leftovers', 'Done (v4)', 'User', 'Everything other recipe apps have: filters, scaling, cook mode with timers, shopping list, weekly plan, “What can I cook with …?”, accounts & links, comparison.'] },
@@ -629,9 +643,6 @@ const PLANNED = [
   { bereich: 'Als Nächstes', funktion: 'Kommentare & Bewertungen live', status: 'Geplant', idee: 'Nutzer',
     beschreibung: 'Berichte, Sterne und Fragen zu einem Rezept direkt von jedem Gerät aus (kommt mit dem eigenen Server).',
     en: ['Next', 'Live comments & ratings', 'Planned', 'User', 'Reports, stars and questions on a recipe directly from any device (comes with the own server).'] },
-  { bereich: 'Später', funktion: 'App aufs Handy installieren', status: 'Geplant', idee: 'Claude',
-    beschreibung: 'Symbol auf dem Startbildschirm, öffnet ohne Browser-Leiste, funktioniert auch offline (PWA).',
-    en: ['Later', 'Install the app on the phone', 'Planned', 'Claude', 'Icon on the home screen, opens without the browser bar, also works offline (PWA).'] },
   { bereich: 'Später', funktion: 'Genauere Nährwerte', status: 'Idee', idee: 'Claude',
     beschreibung: 'Kalorien und Nährwerte aus einer Lebensmittel-Datenbank statt KI-Schätzung.',
     en: ['Later', 'More accurate nutrition', 'Idea', 'Claude', 'Calories and nutrition from a food database instead of an AI estimate.'] },
@@ -861,7 +872,7 @@ function applyTheme() {
   if (t) document.querySelector('meta[name=theme-color]').content = t.meta;
 }
 let currentView = () => showList();
-const APP_VERSION = 'v4';
+const APP_VERSION = 'v4.1';
 function setTheme(id) { settings.theme = id; saveSettings(); applyTheme(); renderHeader(); closeMenus(); if ($('.themes')) showLook(); }
 function setLang(l) { LANG = l; localStorage.setItem('gisela-lang', l); renderHeader(); closeMenus(); currentView(); }
 function view(fn) { fn(); }
@@ -1676,7 +1687,8 @@ function printCollection() {
   const sub = filter.cats.length ? filter.cats.map(T).join(', ') : T('Alle Rezepte');
   $('#printArea').innerHTML = `
     <div class="p-cover">
-      <h1>📜 GISELA Codex</h1>
+      <img src="logo/gisela-logo.svg" alt="" style="width:46mm;height:46mm;margin-bottom:8mm" onerror="this.remove()">
+      <h1>GISELA Codex</h1>
       <p style="font-style:italic;font-size:14pt;margin-top:0">Atlas Culinarius</p>
       <div>${ACRO.map(([w, de, en]) => `<span class="pa"><span><b>${w[0]}</b>${w.slice(1)}</span><small>${LANG === 'en' ? en : de}</small></span>`).join('')}</div>
       <p style="font-size:14pt;margin-top:30px">${esc(sub)}</p>
@@ -2035,6 +2047,7 @@ function showBackup() {
 }
 
 const CHANGES = [
+  { v: 'v4.1', d: '20.12.2026', de: ['Eigenes Logo (Entwurf A): Zeichen wie bei ARGOS und der ABEM Vault, Ringschrift „GISELA CODEX · ATLAS CULINARIUS“ – in der Titelleiste, als Browser-Symbol und auf dem Deckblatt beim Drucken', '📲 App installieren: Symbol auf dem Startbildschirm, öffnet ohne Browser-Leiste, geht auch ohne Internet auf (Anleitung unter „Konten & Links“)'], en: ['Own logo (draft A): symbol like ARGOS and ABEM Vault, ring text “GISELA CODEX · ATLAS CULINARIUS” – in the title bar, as browser icon and on the print cover', '📲 Install the app: icon on the home screen, opens without browser bar, also opens offline (how-to under “Accounts & links”)'] },
   { v: 'v4', d: '19.12.2026', de: ['Filter in der Rezeptliste: Zeit, Kosten, Kalorien – und Sortieren (schnellste, günstigste, neueste, meistgekocht, beste Bewertung)', '❤️ Lieblinge und 🎲 „Was koche ich heute?“', 'Portionen umrechnen: aus 4 Personen 6 machen, die Mengen rechnen sich um', '👩‍🍳 Kochmodus: großer Text, Schritt für Schritt, Bildschirm bleibt an, Timer direkt im Schritt, Vorlesen', '🛒 Einkaufsliste zum Abhaken, Teilen (z. B. WhatsApp) und Drucken', '📅 Essensplan für die Woche – alle Zutaten mit einem Tipp auf die Einkaufsliste', '🥕 „Was koche ich mit …?“: Rezepte aus dem, was noch da ist, oder eine KI-Idee', '🔗 Konten & Links, 🧩 Funktionen-Vergleich mit anderen Rezept-Apps und den eigenen Programmen', '📊 Alle Rezepte als Tabelle für Excel'],
     en: ['Filters in the recipe list: time, cost, calories – and sorting', '❤️ Favourites and 🎲 “What shall I cook today?”', 'Scale servings: amounts are recalculated', '👩‍🍳 Cook mode: large text, step by step, screen stays on, timers, read aloud', '🛒 Shopping list to tick off, share and print', '📅 Weekly meal plan – all ingredients to the shopping list in one tap', '🥕 “What can I cook with …?”: recipes from what is left, or an AI idea', '🔗 Accounts & links, 🧩 feature comparison', '📊 All recipes as a table for Excel'] },
   { v: 'v3', d: '19.12.2026', de: ['Leiste links mit allen Bereichen (Rezepte, Familie, Sichern, Aussehen, KI, Hilfe, Geplant, Änderungen, Ähnliche Programme, Programmname, Über)', 'Titel „GISELA Codex“ im Kasten in der Titelleiste', 'Auswahl-Menüs bei Portionen, Vorbereitung, Koch-/Backzeit, Gesamtzeit, Kosten und Kalorien – eigene Angaben gehen weiter', 'Neue Reiter „Über GISELA Codex“ (wie die Idee entstanden ist), „Änderungen“ und „Ähnliche Programme“', 'Eigene Seiten „Aussehen & Sprache“ und „Sichern & Laden“'],
@@ -2089,7 +2102,7 @@ function showAbout() {
       <h4>How the idea came about</h4>
       <p>Gisela has cooked for the family for decades – much of it was never written down, it is in her head. Typing is tedious, a recipe app with forms is too complicated. So the idea: she just tells it, like explaining it to someone in the kitchen, and the app does the rest. Juliane cooks for her kids and needs variants (less salt, organic); the brother lives in the USA and should be able to cook along.</p>
       <h4>How the app came about</h4>
-      <p>Started on 29 Nov 2026 on the old Lenovo M700, built in one long chat with Claude Code on 18–19 Dec 2026: v1 (dictation, AI sorting, categories, printing) → v2 (Argos design, photos & “cooked by”, Gemini for free, encrypted family collection) → invite link and automatic saving → v3 (sidebar, drop-downs, these tabs) → v4 (filters, favourites, scaling, cook mode with timers, shopping list, meal plan, “what can I cook with …?”, accounts & links, comparison).</p>
+      <p>Started on 29 Nov 2026 on the old Lenovo M700, built in one long chat with Claude Code on 18–19 Dec 2026: v1 (dictation, AI sorting, categories, printing) → v2 (Argos design, photos & “cooked by”, Gemini for free, encrypted family collection) → invite link and automatic saving → v3 (sidebar, drop-downs, these tabs) → v4 (filters, favourites, scaling, cook mode with timers, shopping list, meal plan, “what can I cook with …?”, accounts & links, comparison) → v4.1 (own ring logo, installable app).</p>
       <h4>The name</h4>
       <p>Like ARGOS and ABEM Vault, every letter stands for a Latin word: Gustus (taste), Ingredientia (ingredients), Sapor (flavour), Esca (food), Liber (book), Ars (art). Codex = bound book, Atlas Culinarius = atlas of cooking. All other suggestions are under “Program name”.</p>
       <h4>Principles</h4>
@@ -2109,6 +2122,7 @@ function showAbout() {
         <li><b>19.12.2026:</b> Link auf der Homepage, einfache Erklärung, Gemini eingerichtet (mit dem Gmail-Konto, weil Google beim anderen Konto keine kostenlose Stufe erlaubt), Einladungs-Link und automatisches Speichern für die ganze Familie.</li>
         <li><b>19.12.2026 – v3:</b> Leiste links, Titel im Kasten, Auswahl-Menüs, Reiter Über/Änderungen/Ähnliche Programme.</li>
         <li><b>19.12.2026 – v4:</b> Alles, was andere Rezept-Apps können: Filter nach Zeit und Kosten, Lieblinge, Portionen umrechnen, Kochmodus mit Timer, Einkaufsliste, Essensplan, „Was koche ich mit …?“ (Idee aus dem Projekt Resteverwertung), Konten & Links, Funktionen-Vergleich.</li>
+        <li><b>20.12.2026 – v4.1:</b> Eigenes Logo im Ring (wie ARGOS und ABEM Vault) und die App lässt sich aufs Handy installieren.</li>
       </ul>
       <h4>Der Name</h4>
       <p>Wie bei ARGOS und ABEM Vault steht jeder Buchstabe für ein lateinisches Wort: <b>G</b>ustus (Geschmack), <b>I</b>ngredientia (Zutaten), <b>S</b>apor (Würze), <b>E</b>sca (Speise), <b>L</b>iber (Buch), <b>A</b>rs (Kunst). <b>Codex</b> heißt gebundenes Buch, <b>Atlas Culinarius</b> „Atlas der Kochkunst“. Alle anderen Vorschläge stehen unter „Programmname“.</p>
@@ -2549,6 +2563,8 @@ function showLinks() {
   setView(showLinks, 'links'); stopDictation();
   $('#app').innerHTML = `<div class="panel"><h3>🔗 ${T('Konten & Links')}</h3>
     <p class="hint">${T('Alle wichtigen Seiten an einem Ort. Hier stehen nur Links – keine Schlüssel und keine Passwörter.')}</p>
+    <div class="linkcard"><img src="logo/gisela-logo.svg" alt="" style="width:44px;height:44px;flex:none" onerror="this.remove()"><div style="flex:1;min-width:0">
+      <b>${T('App aufs Handy oder den PC installieren')}</b><div class="hint">${T('Dann gibt es ein eigenes Symbol mit dem Logo, die App öffnet ohne Browser-Leiste und geht auch ohne Internet auf.')}</div>${installHtml()}</div></div>
     ${LINKS.map(x => x[0] === 'h' ? `<h4 style="margin-top:18px">${T(x[1])}</h4>` : `<div class="linkcard"><span class="ic">${x[0]}</span><div style="flex:1;min-width:0">
       <b>${T(x[1])}</b><br><a href="${x[2]}" target="_blank" rel="noopener">${esc(x[2].replace(/^https:\/\//, '').replace(/\/$/, ''))}</a>
       <div class="hint">${T(x[3])}</div>${x[4] ? `<div style="font-size:.85em;margin-top:2px">${linkState(x[4])}</div>` : ''}</div></div>`).join('')}
@@ -2578,7 +2594,7 @@ const CMP = [
   ['Tabelle für Excel', '—', '◐', '◐', '—', '—', '✓'],
   ['Rezept aus einer Webseite holen', '—', '✓', '✓', '—', '—', '—'],
   ['Genaue Nährwerte aus Datenbank', '✓', '◐', '◐', '✓', '✓', '◐'],
-  ['Als App aufs Handy installieren / offline', '✓', '✓', '◐', '✓', '✓', '◐'],
+  ['Als App aufs Handy installieren / offline', '✓', '✓', '◐', '✓', '✓', '✓'],
   ['Kostenlos und ohne Werbung', '—', '—', '✓', '—', '◐', '✓']
 ];
 const OWN = [
@@ -2600,11 +2616,18 @@ function showCompare() {
     <h3 style="margin-top:22px">${T('Aus meinen eigenen Programmen übernommen')}</h3>
     <div class="scrollx"><table class="sim"><thead><tr><th>${T('Programm')}</th><th>${T('Was')}</th><th>${T('Im GISELA Codex')}</th></tr></thead>
     <tbody>${OWN.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(T(r[1]))}</td><td class="${r[2] === '✓' ? 'ok' : ''}">${r[2] === '✓' ? '✓' : esc(T(r[2]))}</td></tr>`).join('')}</tbody></table></div>
-    <p class="hint" style="margin-top:14px">${T('Noch offen (steht unter „Geplant“): Rezept aus einer Webseite holen, App aufs Handy installieren, genaue Nährwerte, Erinnerungen, Foto vom Kühlschrank.')}</p>
+    <p class="hint" style="margin-top:14px">${T('Noch offen (steht unter „Geplant“): Rezept aus einer Webseite holen, genaue Nährwerte, Erinnerungen, Foto vom Kühlschrank.')}</p>
   </div>`;
 }
 
 Object.assign(EN, {
+  'App aufs Handy oder den PC installieren': 'Install the app on your phone or PC',
+  'Dann gibt es ein eigenes Symbol mit dem Logo, die App öffnet ohne Browser-Leiste und geht auch ohne Internet auf.': 'You get your own icon with the logo, the app opens without the browser bar and also opens without internet.',
+  'Jetzt installieren': 'Install now',
+  'Die App ist auf diesem Gerät installiert.': 'The app is installed on this device.',
+  'Installiert ✓ – das Symbol ist jetzt auf dem Startbildschirm.': 'Installed ✓ – the icon is now on the home screen.',
+  'iPhone/iPad: in Safari unten auf „Teilen“ (Viereck mit Pfeil) tippen → „Zum Home-Bildschirm“.': 'iPhone/iPad: in Safari tap “Share” (square with arrow) → “Add to Home Screen”.',
+  'Handy (Chrome): oben rechts auf ⋮ tippen → „App installieren“ oder „Zum Startbildschirm hinzufügen“. PC (Edge/Chrome): in der Adressleiste auf das Symbol „App installieren“ klicken.': 'Phone (Chrome): tap ⋮ at the top right → “Install app” or “Add to Home screen”. PC (Edge/Chrome): click the “Install app” icon in the address bar.',
   'Was koche ich mit …?': 'What can I cook with …?', 'Essensplan': 'Meal plan', 'Einkaufsliste': 'Shopping list', 'Funktionen-Vergleich': 'Feature comparison', 'Konten & Links': 'Accounts & links',
   'Zeit: alle': 'Time: all', 'bis 15 Minuten': 'up to 15 minutes', 'bis 30 Minuten': 'up to 30 minutes', 'bis 45 Minuten': 'up to 45 minutes', 'bis 1 Stunde': 'up to 1 hour', 'bis 2 Stunden': 'up to 2 hours', 'über 2 Stunden': 'over 2 hours',
   'Kosten: alle': 'Cost: all', 'bis 5 €': 'up to €5', 'bis 10 €': 'up to €10', 'bis 20 €': 'up to €20', 'über 20 €': 'over €20',
@@ -2646,7 +2669,7 @@ Object.assign(EN, {
   'Familien-Sammlung & Einladungs-Link': 'Family collection & invite link',
   'Was andere Rezept-Programme können – und was davon im GISELA Codex steckt. ✓ = ja · ◐ = teilweise, nur im Abo oder umständlich · — = nein. Ungefährer Stand Dezember 2026, ohne Gewähr.': 'What other recipe apps can do – and what of it is in GISELA Codex. ✓ = yes · ◐ = partly, subscription only or awkward · — = no. Approximate, December 2026, no guarantee.',
   'Aus meinen eigenen Programmen übernommen': 'Taken from my own programs', 'Was': 'What', 'Im GISELA Codex': 'In GISELA Codex', 'Idee': 'Idea',
-  'Noch offen (steht unter „Geplant“): Rezept aus einer Webseite holen, App aufs Handy installieren, genaue Nährwerte, Erinnerungen, Foto vom Kühlschrank.': 'Still open (see “Planned”): import a recipe from a website, install as phone app, exact nutrition, reminders, fridge photo.',
+  'Noch offen (steht unter „Geplant“): Rezept aus einer Webseite holen, genaue Nährwerte, Erinnerungen, Foto vom Kühlschrank.': 'Still open (see “Planned”): import a recipe from a website, exact nutrition, reminders, fridge photo.',
   'Eigene Rezepte aufschreiben': 'Write own recipes', 'Rezept einfach erzählen, KI ordnet es': 'Just tell a recipe, AI sorts it', 'Varianten per KI (Kinder, vegan, koscher …)': 'AI variants (kids, vegan, kosher …)',
   'Fotos & „nachgekocht von …“': 'Photos & “cooked by …”', 'Lieblinge / Favoriten': 'Favourites', 'Filter nach Zeit, Kosten, Kalorien': 'Filter by time, cost, calories', 'Portionen umrechnen': 'Scale servings',
   'Essensplan für die Woche': 'Weekly meal plan', 'Kochmodus (groß, Bildschirm bleibt an)': 'Cook mode (large, screen stays on)', 'Timer direkt im Schritt': 'Timer right in the step', 'Schritte vorlesen': 'Read steps aloud',
@@ -2688,6 +2711,7 @@ function showHelp() {
         <li><b>Servings:</b> tap <b>＋</b>/<b>−</b> next to the ingredients – amounts are recalculated.</li>
         <li><b>👩‍🍳 Cook mode:</b> large text, step by step, the screen stays on, <b>⏲ timer</b> buttons for times in a step, <b>🔊 read aloud</b>.</li>
         <li><b>🛒 Shopping list</b>, <b>📅 meal plan</b> and <b>🥕 “What can I cook with …?”</b> are in the sidebar.</li>
+        <li><b>📲 Install as an app:</b> see the top of <b>“Accounts & links”</b>. Afterwards there is an icon with the logo on the phone.</li>
       </ul>
       <p class="hint">Shopping list, meal plan and favourites stay on each device.</p>
       <h3>Saving, backup, PDF – explained simply</h3>
@@ -2733,6 +2757,7 @@ function showHelp() {
       <li><b>🛒 Einkaufsliste:</b> Im Rezept <b>„Auf die Einkaufsliste“</b>. In der Liste antippen = abhaken. <b>📤 Teilen</b> schickt sie z. B. per WhatsApp.</li>
       <li><b>📅 Essensplan:</b> Für jeden Tag ein Rezept auswählen, dann <b>„Zutaten der Woche auf die Einkaufsliste“</b>.</li>
       <li><b>🥕 Was koche ich mit …?</b> Aufschreiben, was noch da ist – passende Rezepte erscheinen. Oder <b>✨ KI-Idee daraus</b>.</li>
+      <li><b>📲 Als App installieren:</b> Unter <b>„Konten & Links“</b> steht ganz oben, wie es geht. Danach gibt es auf dem Handy ein Symbol mit dem Logo – antippen, fertig.</li>
     </ul>
     <p class="hint">Einkaufsliste, Essensplan und Lieblinge bleiben auf dem jeweiligen Gerät – sie gehen nicht in die Familien-Sammlung.</p>
 
@@ -2755,6 +2780,28 @@ function showHelp() {
     <p class="meta">Die Spracheingabe funktioniert in Google Chrome und Microsoft Edge (PC und Android) und braucht Internet. Am iPhone das Mikrofon der Tastatur benutzen.</p>
     <button onclick="showList()">← Zur Rezeptsammlung</button>
   </div>`;
+}
+
+/* ---------- App aufs Handy / den PC installieren ---------- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (navKey === 'links') showLinks(); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast(T('Installiert ✓ – das Symbol ist jetzt auf dem Startbildschirm.')); });
+function isInstalled() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+function installHtml() {
+  if (isInstalled()) return `<div class="ok">✓ ${T('Die App ist auf diesem Gerät installiert.')}</div>`;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  return `${installEvt ? `<div class="actions" style="margin-top:6px"><button onclick="installApp()">📲 ${T('Jetzt installieren')}</button></div>` : ''}
+    <div class="hint">${ios ? T('iPhone/iPad: in Safari unten auf „Teilen“ (Viereck mit Pfeil) tippen → „Zum Home-Bildschirm“.')
+      : T('Handy (Chrome): oben rechts auf ⋮ tippen → „App installieren“ oder „Zum Startbildschirm hinzufügen“. PC (Edge/Chrome): in der Adressleiste auf das Symbol „App installieren“ klicken.')}</div>`;
+}
+async function installApp() {
+  if (!installEvt) return;
+  installEvt.prompt();
+  try { await installEvt.userChoice; } catch (e) {}
+  installEvt = null; showLinks();
+}
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
 /* =========================================================
